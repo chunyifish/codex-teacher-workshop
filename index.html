@@ -6,1054 +6,408 @@
   <title>從對話到行動：Codex AI Agent 教師實作工作坊｜國立臺北大學 師資培育中心</title>
   <style>
     :root {
-      --bg-base: #faf9f5;
-      --surface: #ffffff;
-      --surface-soft: #f3f7ef;
-      --forest-900: #0b3d24;
-      --forest-800: #0d5230;
-      --forest-700: #1b643e;
-      --forest-border: #205c3b;
-      --orange: #ea580c;
-      --orange-soft: #fff7ed;
-      --orange-border: #fdba74;
-      --lime: #9be242;
-      --lime-soft: #f4fbe9;
-      --lime-border: #9fd468;
-      --blue: #1c64dc;
-      --blue-soft: #eff6ff;
-      --blue-border: #9cc3f5;
-      --brown: #5e3f21;
-      --brown-soft: #fcf8f1;
-      --brown-border: #d5bfa6;
-      --ink: #173022;
-      --muted: #516459;
-      --line: #d6e0d2;
-      --shadow-sm: 0 4px 16px rgba(13, 61, 36, 0.06);
-      --shadow-md: 0 14px 36px rgba(13, 61, 36, 0.10);
-      --shadow-lg: 0 24px 60px rgba(11, 61, 36, 0.16);
+      color-scheme: light;
+      --paper: #faf9f6;
+      --surface: #fff;
+      --surface-soft: #f4f3f1;
+      --ink: #1a1a1a;
+      --muted: #5a5a5a;
+      --line: #e2e0d8;
+      --accent: #24476e;
+      --accent-soft: #eaf0f7;
+      --forest-900: var(--ink);
+      --forest-800: var(--accent);
+      --brown: var(--muted);
+      --brown-soft: var(--surface-soft);
+      --brown-border: var(--line);
+      --radius: 0;
+      --gutter: clamp(18px, 3.7vw, 44px);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
     body {
-      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      margin: 0;
+      background: var(--paper);
       color: var(--ink);
-      background:
-        radial-gradient(circle at 92% 4%, rgba(251, 146, 60, 0.14) 0%, rgba(251, 146, 60, 0) 30%),
-        radial-gradient(circle at 8% 28%, rgba(167, 217, 130, 0.18) 0%, rgba(167, 217, 130, 0) 28%),
-        linear-gradient(180deg, #fbfaf6 0%, #f4f8f1 48%, #edf4e7 100%);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      font: 16px/1.65 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
     }
-
+    h1, h2, h3, h4, p, dl, dd, figure, pre { margin: 0; }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    code, pre { font-family: "Consolas", "Cascadia Code", "Microsoft JhengHei", monospace; }
-
-    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; }
-
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(251, 250, 246, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+    button { color: inherit; cursor: pointer; font: inherit; }
+    summary { cursor: pointer; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
-    .navbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      height: 70px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand-divider { width: 1.5px; height: 22px; background: #c5d4c0; }
-    .brand-sub { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14.5px; font-weight: 700; color: var(--muted); }
-    .nav-links a:hover { color: var(--forest-800); }
+    code, pre { font-family: "Cascadia Code", Consolas, "Microsoft JhengHei", monospace; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(100%, 1040px); margin-inline: auto; padding-inline: var(--gutter); }
+    .skip-link { position: absolute; left: var(--gutter); top: -5rem; z-index: 20; padding: 8px 14px; background: var(--surface); }
+    .skip-link:focus { top: 8px; }
 
+    .navbar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .navbar-inner { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+    .brand { display: inline-flex; align-items: baseline; gap: 9px; font-weight: 850; white-space: nowrap; }
+    .brand > span:first-child { font-size: 20px; letter-spacing: 0.08em; }
+    .brand-sub { font-size: 14px; font-weight: 650; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); margin-left: auto; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover, .text-link:hover, .repo-links a:hover, .file-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14.5px;
-      padding: 10px 20px;
-      border: 1.5px solid transparent;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--forest-800); color: #ffffff; box-shadow: 0 6px 18px rgba(13, 82, 48, 0.20); }
-    .btn-orange { background: var(--orange); color: #ffffff; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.22); }
-    .btn-secondary { background: var(--surface); color: var(--forest-800); border-color: #c2d4be; }
-
-    /* Hero */
-    .hero { padding: 48px 0 56px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 0.96fr 1.24fr;
-      gap: 38px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--orange-border);
-      color: #9a3412;
-      font-size: 13.5px;
-      font-weight: 800;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
-    .hero h1 {
-      font-size: clamp(32px, 4vw, 46px);
-      font-weight: 900;
-      color: var(--forest-900);
-      line-height: 1.22;
-      letter-spacing: -0.015em;
-    }
-    .hero h1 .orange-accent { color: var(--orange); }
-    .hero-desc { margin-top: 16px; font-size: 16.5px; color: var(--muted); line-height: 1.75; }
-    .hero-stats { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 9px; }
-    .stat-pill {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 7px 13px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--forest-900);
-    }
-    .hero-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .poster-frame {
-      background: var(--surface);
-      border: 2px solid #d7cbbd;
-      border-radius: 22px;
-      padding: 12px;
-      box-shadow: var(--shadow-lg);
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .poster-frame:hover { transform: translateY(-4px); box-shadow: 0 28px 66px rgba(11, 61, 36, 0.20); }
-    .poster-frame img { width: 100%; display: block; border-radius: 13px; border: 1px solid #ece5db; }
-    .poster-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 6px 3px;
-      font-size: 13.5px;
-      color: var(--muted);
-      font-weight: 700;
-      flex-wrap: wrap;
-    }
-    .zoom-tag {
-      background: var(--orange-soft);
-      border: 1px solid var(--orange-border);
-      color: #9a3412;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-
-    /* Sections */
-    section { padding: 52px 0; }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 26px;
-    }
-    .section-kicker {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--orange);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .section-title { font-size: clamp(24px, 3vw, 34px); font-weight: 900; color: var(--forest-900); line-height: 1.25; }
-    .section-sub { font-size: 16px; color: var(--muted); margin-top: 6px; max-width: 720px; }
-
-    /* Pillars */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-    .pillar-card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
       gap: 10px;
-    }
-    .pillar-card.accent-green { border-top: 4px solid var(--forest-800); }
-    .pillar-card.accent-blue { border-top: 4px solid var(--blue); }
-    .pillar-card.accent-brown { border-top: 4px solid var(--brown); }
-    .pillar-card.accent-orange { border-top: 4px solid var(--orange); }
-    .pillar-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--surface-soft);
-      color: var(--forest-800);
-      font-weight: 900;
-      font-size: 14.5px;
-    }
-    .pillar-card h3 { font-size: 17.5px; font-weight: 800; color: var(--forest-900); }
-    .pillar-card p { font-size: 14.5px; color: var(--muted); }
-
-    /* Prototype Rhythm Banner */
-    .rhythm-banner {
-      margin-top: 22px;
-      background: linear-gradient(120deg, #fff8f0 0%, #f4fbe9 100%);
-      border: 1.8px solid var(--orange-border);
-      border-radius: 20px;
-      padding: 22px 26px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .rhythm-banner strong { color: #9a3412; }
-
-    /* Filter Bar */
-    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; }
-    .filter-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1.5px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 18px;
+      min-height: 42px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
       font-size: 14px;
-      font-weight: 700;
-      transition: all 0.15s ease;
+      font-weight: 680;
+      line-height: 1.4;
     }
-    .filter-btn.active { background: var(--forest-800); color: #ffffff; border-color: var(--forest-800); }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { filter: brightness(0.88); }
+    .btn-secondary, .btn-orange { border-color: var(--line); background: transparent; }
+    .btn-secondary:hover, .btn-orange:hover { background: var(--surface-soft); }
+    .text-link { color: var(--accent); font-size: 14px; font-weight: 700; }
 
-    /* Compact Filmstrip Browser Bar Layout for 20 Cards */
-    .viewer-shell {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 24px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .viewer-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #e4ece1;
-    }
-    .viewer-nav-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .viewer-counter {
-      font-family: "Consolas", monospace;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--forest-900);
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 13px;
-    }
-    .viewer-stage {
-      display: grid;
-      grid-template-columns: 1.32fr 0.92fr;
-      gap: 22px;
-      align-items: start;
-    }
-    .filmstrip-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid #e4ece1;
-    }
-    .strip-arrow {
-      width: 34px;
-      height: 76px;
-      border-radius: 12px;
-      border: 1.5px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--forest-900);
-      font-size: 18px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-    .strip-arrow:hover { background: #e6f0e1; }
-    .filmstrip {
-      display: flex;
-      align-items: stretch;
-      gap: 10px;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      padding: 4px 2px 6px;
-      flex: 1;
-    }
-    .filmstrip::-webkit-scrollbar { height: 7px; }
-    .filmstrip::-webkit-scrollbar-thumb { background: #c5d6c0; border-radius: 999px; }
-    .strip-item {
-      width: 152px;
-      flex-shrink: 0;
-      background: var(--surface-soft);
-      border: 2px solid transparent;
-      border-radius: 12px;
-      padding: 5px;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      text-align: left;
-    }
-    .strip-item:hover { transform: translateY(-2px); border-color: #a9c7a4; }
-    .strip-item.active {
-      background: #ffffff;
-      border-color: var(--orange);
-      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.16);
-    }
-    .strip-item img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 7px;
-      display: block;
-      border: 1px solid #dce6d8;
-    }
-    .strip-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--forest-900);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 0 2px;
-    }
-    .strip-sub {
-      font-size: 11px;
-      font-weight: 700;
+    section { padding: clamp(36px, 5.4vw, 68px) 0; border-top: 1px solid var(--line); }
+    .hero { border-top: 0; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(248px, 1fr); gap: clamp(30px, 6.5vw, 95px); align-items: end; }
+    .hero h1 { font-size: clamp(37px, 5vw, 62px); line-height: 1.08; font-weight: 850; letter-spacing: -0.055em; }
+    .hero h1 span { display: block; margin-top: 13px; font-size: clamp(20px, 2.6vw, 29px); line-height: 1.3; letter-spacing: -0.025em; }
+    .hero-desc { max-width: 32em; margin-top: 20px; color: var(--muted); line-height: 1.8; }
+    .hero-desc strong { color: var(--ink); font-weight: 700; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 23px; }
+    .event-facts { padding-left: 22px; border-left: 1px solid var(--line); font-size: 14px; }
+    .event-facts > div { display: grid; grid-template-columns: 3em 1fr; gap: 8px; padding-block: 8px; }
+    .event-facts > div + div { border-top: 1px solid var(--line); }
+    .event-facts dt { color: var(--muted); }
+    .event-facts dd { font-weight: 640; }
+    .event-facts time, .time-chip { font-variant-numeric: tabular-nums; }
+    .section-head { margin-bottom: 24px; }
+    .section-title { font-size: clamp(25px, 3.2vw, 35px); line-height: 1.2; font-weight: 800; letter-spacing: -0.035em; }
+    .section-sub { max-width: 43em; margin-top: 8px; color: var(--muted); }
+
+    .plain-shell, .kit-lab-shell { min-width: 0; }
+    .plain-tabs, .kit-lab-tabs { display: flex; flex-wrap: wrap; row-gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 23px; }
+    .plain-tab-btn, .kit-tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 10px clamp(9px, 2vw, 21px) 9px;
       color: var(--muted);
-      padding: 0 2px;
-    }
-
-    .stage-visual { display: flex; flex-direction: column; gap: 10px; }
-    .card-frame {
-      position: relative;
-      border-radius: 15px;
-      overflow: hidden;
-      border: 1.5px solid #cbd9c7;
-      background: #f5f9f2;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(13, 61, 36, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card-frame:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(13, 61, 36, 0.14); }
-    .card-frame img { width: 100%; display: block; }
-    .card-frame-overlay {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      background: rgba(11, 61, 36, 0.88);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 13px;
-      border-radius: 999px;
-    }
-    .stage-visual-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .file-link { font-family: "Consolas", monospace; font-weight: 700; color: var(--forest-700); text-decoration: underline; }
-
-    .stage-info { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
-    .stage-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .badge { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
-    .badge-forest { background: var(--forest-800); color: #ffffff; }
-    .badge-orange { background: var(--orange); color: #ffffff; }
-    .badge-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
-    .badge-lime { background: var(--lime-soft); color: #19471f; border: 1px solid var(--lime-border); }
-    .badge-brown { background: var(--brown-soft); color: var(--brown); border: 1px solid var(--brown-border); }
-
-    .stage-info h3 { font-size: 21px; font-weight: 900; color: var(--forest-900); line-height: 1.3; }
-    .note-box {
-      background: var(--surface-soft);
-      border-left: 4px solid var(--forest-800);
-      border-radius: 0 12px 12px 0;
-      padding: 11px 14px;
-      font-size: 14.5px;
-      color: var(--ink);
-    }
-
-    /* Two-Beat Prompt Boxes for Practice Cards */
-    .beat-box {
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .beat-orange { background: var(--orange-soft); border: 1.5px solid var(--orange-border); }
-    .beat-lime { background: var(--lime-soft); border: 1.5px solid var(--lime-border); }
-    .beat-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .beat-orange .beat-head { color: #9a3412; }
-    .beat-lime .beat-head { color: #19471f; }
-    .btn-copy {
-      background: var(--surface);
-      border: 1px solid #cbd9c7;
-      color: var(--forest-900);
-      border-radius: 8px;
-      padding: 4px 11px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .btn-copy:hover { opacity: 0.85; }
-    .beat-box pre {
-      font-size: 12.5px;
-      line-height: 1.58;
-      color: #263d30;
-      white-space: pre-wrap;
-      word-break: break-word;
-      background: rgba(255, 255, 255, 0.78);
-      border-radius: 9px;
-      padding: 9px 11px;
-    }
-
-    /* Participant Prompt Kit & Operation Manual */
-    .kit-universal-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .kit-mini-card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .kit-mini-card.warn-card {
-      background: #fffaf5;
-      border-color: var(--orange-border);
-    }
-    .kit-mini-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--forest-900);
-    }
-    .kit-mini-card pre {
-      background: var(--surface-soft);
-      border: 1px solid #dce6d8;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #21382b;
-      white-space: pre-wrap;
-    }
-    .kit-lab-shell {
-      background: var(--surface);
-      border: 1.8px solid var(--forest-border);
-      border-radius: 24px;
-      padding: 22px 24px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .kit-lab-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 14px;
-      border-bottom: 1.5px solid #e2ebe0;
-    }
-    .kit-tab-btn {
-      background: var(--surface-soft);
-      color: var(--muted);
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 16px;
       font-size: 14px;
-      font-weight: 800;
-      transition: all 0.15s ease;
+      line-height: 1.4;
+      font-weight: 690;
     }
-    .kit-tab-btn.active {
-      background: var(--forest-800);
-      color: #ffffff;
-      border-color: var(--forest-800);
-      box-shadow: 0 4px 12px rgba(13, 82, 48, 0.2);
-    }
-    .kit-lab-body {
-      display: grid;
-      grid-template-columns: 0.92fr 1.18fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .kit-steps-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .kit-steps-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--surface-soft);
-      border: 1px solid #dde7da;
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .kit-step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: var(--forest-800);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .kit-tip-box {
-      margin-top: 12px;
-      background: var(--brown-soft);
-      border: 1px solid var(--brown-border);
-      border-left: 4px solid var(--brown);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 13.5px;
-      color: var(--brown);
-      line-height: 1.55;
-    }
-    .addon-prompt-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .addon-prompt-item {
-      background: #ffffff;
-      border: 1.4px solid #b5dc87;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .addon-prompt-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--forest-900);
-    }
-    .addon-prompt-text {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-      font-family: "Consolas", "Microsoft JhengHei", monospace;
-    }
-
-    /* Plain-Language Project Analysis Section (Story-driven for Non-Coders) */
-    .plain-shell {
-      background: var(--surface);
-      border: 1.8px solid var(--line);
-      border-radius: 24px;
-      padding: 24px 26px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .plain-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 14px;
-      border-bottom: 1.5px solid #e2ebe0;
-    }
-    .plain-tab-btn {
-      background: var(--surface-soft);
-      color: var(--muted);
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-size: 14px;
-      font-weight: 800;
-      transition: all 0.15s ease;
-    }
-    .plain-tab-btn.active {
-      background: var(--brown);
-      color: #ffffff;
-      border-color: var(--brown);
-      box-shadow: 0 4px 12px rgba(94, 63, 33, 0.2);
-    }
-    .plain-hero-line {
-      background: linear-gradient(120deg, #fcf8f1 0%, #f3f8ef 100%);
-      border: 1.5px solid #dfd3c3;
-      border-left: 5px solid var(--brown);
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--forest-900);
-    }
-
+    .plain-tab-btn:hover, .kit-tab-btn:hover { color: var(--accent); background: var(--surface-soft); }
+    .plain-tab-btn.active, .kit-tab-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .plain-hero-line { display: flex; gap: 8px 15px; align-items: baseline; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
+    .plain-hero-line code { color: var(--accent); font-size: 13px; font-weight: 720; }
     .architecture {
-      margin: 0;
-      padding: clamp(12px, 2.5vw, 24px);
-      border: 1.5px solid var(--line);
-      border-radius: 18px;
-      background: #f6f8f5;
-      color: var(--forest-900);
-    }
-    .architecture figcaption { margin-bottom: 14px; }
-    .architecture figcaption h3 { font-size: clamp(19px, 2vw, 24px); margin: 0 0 5px; }
-    .architecture p { margin: 0; line-height: 1.65; }
-    .architecture figcaption p { color: #3d5348; }
-    .architecture-flow {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 26px;
-    }
-    .architecture-stage {
-      position: relative;
+      padding: clamp(13px, 2.4vw, 26px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
       min-width: 0;
-      padding: 12px;
-      border: 1px solid #91a4bb;
-      border-top: 4px solid #345e86;
-      border-radius: 12px;
-      background: #f0f6fc;
-      overflow-wrap: anywhere;
     }
-    .architecture-stage:nth-child(2) { background: #f2effa; border-color: #9987ba; border-top-color: #6a4e90; }
-    .architecture-stage:nth-child(3) { background: #eaf7f1; border-color: #7ca797; border-top-color: #22725d; }
-    .architecture-stage:nth-child(4) { background: #fff5e7; border-color: #c2a179; border-top-color: #92501b; }
+    .architecture figcaption { margin-bottom: 16px; }
+    .architecture h3 { font-size: clamp(20px, 2.6vw, 28px); line-height: 1.25; }
+    .architecture figcaption p { margin-top: 7px; color: var(--muted); font-size: 14px; }
+    .architecture-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; padding: 0; margin: 0; list-style: none; }
+    .architecture-stage { position: relative; padding: 13px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-soft); min-width: 0; overflow-wrap: anywhere; }
     .architecture-stage + .architecture-stage::before {
       content: "→";
       position: absolute;
-      top: 50%;
       right: calc(100% + 4px);
+      top: 50%;
       transform: translateY(-50%);
-      font-size: 20px;
-      font-weight: 900;
-      color: #365348;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 18px;
     }
-    .architecture-stage .architecture-layer { font-size: 13px; font-weight: 800; color: #3d5348; }
-    .architecture-stage h4 { margin: 5px 0; font-size: 17px; line-height: 1.4; }
-    .architecture-stage p { font-size: 14px; }
-    .architecture-tech {
-      display: inline-block;
-      max-width: 100%;
-      margin-top: 9px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: #fff;
-      color: #35443d;
-      font-size: 12px;
-    }
+    .architecture-layer { font-size: 13px; color: var(--accent); font-weight: 750; }
+    .architecture-stage h4 { margin: 3px 0 5px; font-size: 16px; line-height: 1.4; }
+    .architecture-stage p:not(.architecture-layer) { font-size: 14px; color: var(--muted); }
+    .architecture-tech { display: block; margin-top: 9px; color: var(--accent); font-size: 12px; }
+    .architecture-notes { display: grid; gap: 4px; margin-top: 12px; color: var(--muted); font-size: 14px; }
     .architecture-notes:empty { display: none; }
-    .plain-prototype {
-      padding: 14px 18px;
-      border: 1px solid #d8b487;
-      border-left-width: 5px;
-      border-radius: 12px;
-      color: #483321;
-      background: #fff7eb;
-    }
-    .plain-prototype h4 { margin: 0 0 4px; font-size: 17px; }
-    .plain-prototype p { margin: 0; line-height: 1.65; }
-    .architecture-notes { display: grid; gap: 7px; margin: 14px 0 0; }
-    .architecture-notes p { padding: 8px 11px; border-left: 3px solid #647f75; background: #fff; font-size: 14px; }
-    .architecture-notes strong { margin-right: 0.55em; }
-    @media (max-width: 800px) {
-      .architecture-flow { grid-template-columns: minmax(0, 1fr); gap: 23px; }
-      .architecture-stage + .architecture-stage::before {
-        content: "↓";
-        top: auto;
-        bottom: calc(100% + 1px);
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-        line-height: 21px;
-      }
-    }
-    .plain-cards-grid {
+    .architecture-notes strong { color: var(--ink); margin-right: 0.6em; }
+    .architecture-guide {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-    .plain-story-card {
-      background: var(--surface-soft);
-      border: 1.4px solid #dce6d8;
-      border-radius: 18px;
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .plain-story-card.why-card {
-      background: #fffcf7;
-      border-color: #e4d4be;
-    }
-    .plain-story-card h4 {
-      font-size: 16.5px;
-      font-weight: 900;
-      color: var(--forest-900);
-    }
-    .plain-story-card p {
-      font-size: 15px;
-      color: #273e31;
-      line-height: 1.8;
-    }
-    .plain-story-card strong {
-      color: #9a3412;
-      background: #fff3e6;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-weight: 800;
-    }
-    .plain-takeaway {
-      background: var(--lime-soft);
-      border: 1.5px solid var(--lime-border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 15px;
-      color: #16441d;
-      line-height: 1.65;
-      display: flex;
+      grid-template-columns: minmax(135px, 205px) minmax(0, 1fr);
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px 22px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 16px;
     }
-    .inline-plain-link {
-      background: #fffcf7;
-      border: 1.4px solid #e4d4be;
-      border-radius: 13px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13.5px;
-      color: var(--brown);
-    }
-
-    /* Agenda */
-    .timeline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .timeline-card {
+    .architecture-guide button {
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
       background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 18px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .timeline-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .time-chip {
-      font-family: "Consolas", monospace;
+      color: var(--accent);
       font-size: 13px;
-      font-weight: 800;
-      background: var(--brown-soft);
-      border: 1px solid var(--brown-border);
-      color: var(--brown);
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-    .card-ref-btn {
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      color: var(--blue);
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-    .timeline-card h4 { font-size: 17.5px; font-weight: 800; color: var(--forest-900); }
-    .timeline-card p { font-size: 14.5px; color: var(--muted); }
-
-    /* Prep */
-    .prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .prep-card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-    .prep-card h3 { font-size: 19px; font-weight: 800; color: var(--forest-900); margin-bottom: 14px; }
-    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
-    .check-list li { display: flex; align-items: flex-start; gap: 10px; }
-    .check-icon {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 22px; height: 22px; border-radius: 50%;
-      background: var(--lime); color: #113a1a; font-size: 13px; font-weight: 900;
-      flex-shrink: 0; margin-top: 2px;
-    }
-    .qa-item { padding: 12px 0; border-bottom: 1px solid #e4ece1; }
-    .qa-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .qa-q { font-weight: 800; color: var(--forest-900); font-size: 15px; margin-bottom: 4px; }
-    .qa-a { font-size: 14.5px; color: var(--muted); }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--line); background: rgba(255,255,255,0.75); padding: 30px 0 42px; margin-top: 20px; font-size: 14px; color: var(--muted); }
-    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .repo-links { display: flex; flex-wrap: wrap; gap: 9px; }
-    .repo-links a { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: 13px; font-family: "Consolas", monospace; font-weight: 700; color: var(--forest-800); }
-
-    /* Fullscreen Lightbox Presenter */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(10, 26, 18, 0.95);
-      backdrop-filter: blur(8px);
-      display: none;
-      flex-direction: column;
-      padding: 16px 24px;
-      color: #f0f7f2;
-    }
-    .lightbox.open { display: flex; }
-    .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 12px; flex-shrink: 0; flex-wrap: wrap; }
-    .lb-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-    .lb-pill { background: var(--orange); color: #ffffff; font-size: 12.5px; font-weight: 900; padding: 3px 11px; border-radius: 999px; }
-    .lb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .lb-btn {
-      background: rgba(255,255,255,0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13.5px;
       font-weight: 700;
     }
-    .lb-btn:hover { background: rgba(255,255,255,0.22); }
-    .lb-btn.active { background: var(--lime); color: #103a19; border-color: var(--lime); }
-
-    .lb-body { flex: 1; min-height: 0; display: flex; gap: 20px; align-items: center; justify-content: center; }
-    .lb-stage { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; min-width: 0; }
-    .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); }
-    .lb-notes {
-      width: 360px; max-height: 100%; overflow-y: auto;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 16px; padding: 18px; display: none; flex-direction: column; gap: 12px;
-      font-size: 13.5px; flex-shrink: 0;
+    .architecture-guide button:hover { border-color: var(--accent); }
+    .architecture-guide img { width: 100%; height: auto; }
+    .architecture-guide button span { display: block; padding: 4px 8px; text-align: left; }
+    .architecture-guide h4 { font-size: 16px; margin: 0 0 4px; }
+    .architecture-guide p { font-size: 14px; color: var(--muted); }
+    @media (max-width: 470px) {
+      .architecture-guide { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .architecture-guide button { max-width: 240px; }
     }
+    .plain-cards-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; }
+    .plain-story-card h4, .plain-prototype h4 { font-size: 17px; margin-bottom: 5px; }
+    .plain-story-card p, .plain-prototype p { color: var(--muted); font-size: 15px; }
+    .plain-prototype { border-left: 3px solid var(--accent); padding: 13px 16px; background: var(--accent-soft); }
+    .plain-takeaway, .inline-plain-link, .rhythm-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+    .plain-takeaway { padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .plain-takeaway strong { color: var(--ink); margin-right: 0.6em; }
+    .inline-plain-link { padding-top: 8px; color: var(--accent); font-size: 14px; }
+
+    .kit-lab-body, .viewer-stage, .prep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; min-width: 0; }
+    .kit-lab-body h3, .stage-info h3, .prep-card h3 { font-size: clamp(18px, 2.3vw, 23px); line-height: 1.35; }
+    .kit-lab-body p, .kit-tip-box, .note-box { color: var(--muted); }
+    .kit-steps-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+    .kit-steps-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+    .kit-step-num { display: grid; place-items: center; flex: 0 0 23px; font-weight: 800; color: var(--accent); }
+    .kit-tip-box, .note-box { border-left: 2px solid var(--line); padding-left: 12px; font-size: 14px; }
+    .beat-box, .addon-prompt-item, .kit-mini-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; background: var(--surface); min-width: 0; }
+    .beat-head, .kit-mini-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: 14px; font-weight: 700; }
+    .btn-copy { padding: 4px 9px; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--accent); font-size: 13px; font-weight: 680; flex-shrink: 0; }
+    .btn-copy:hover { background: var(--accent-soft); }
+    .beat-box pre, .kit-mini-card pre, .addon-prompt-text, .lb-notes pre { font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .addon-prompt-grid, .kit-universal-grid { display: grid; gap: 9px; }
+    .addon-prompt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .addon-prompt-title { font-size: 14px; margin-bottom: 5px; font-weight: 750; }
+    .addon-prompt-text { color: var(--muted); }
+    .common-prompts { margin-top: 22px; padding-block: 10px; border-block: 1px solid var(--line); }
+    .common-prompts summary { font-size: 14px; font-weight: 700; }
+    .kit-universal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+
+    .poster-link { display: inline-flex; align-items: center; gap: 11px; margin: 0 0 14px; padding: 5px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); font-size: 14px; }
+    .poster-link img { width: 76px; height: auto; object-fit: contain; }
+    .poster-link > span { padding-right: 8px; }
+    .viewer-shell { min-width: 0; }
+    .viewer-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; padding-bottom: 12px; margin-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .filter-bar, .viewer-nav-group { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .filter-btn { background: transparent; border: 1px solid transparent; border-radius: var(--radius); padding: 5px 8px; font-size: 13px; }
+    .filter-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--line); font-weight: 750; }
+    .viewer-counter { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+    .viewer-stage { grid-template-columns: 1.35fr 1fr; }
+    .stage-visual, .stage-info { display: grid; align-content: start; gap: 9px; min-width: 0; }
+    .card-frame { position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+    .card-frame img { width: 100%; }
+    .card-frame-overlay { position: absolute; right: 6px; bottom: 6px; padding: 3px 7px; background: var(--surface); border-radius: var(--radius); font-size: 12px; }
+    .stage-visual-bar, .stage-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); }
+    .file-link { color: var(--accent); overflow-wrap: anywhere; }
+    .badge { color: var(--accent); font-size: 12px; font-weight: 700; }
+    .filmstrip-wrap { display: flex; align-items: center; gap: 7px; margin-top: 16px; }
+    .filmstrip { display: flex; flex: 1; min-width: 0; gap: 7px; overflow-x: auto; overscroll-behavior-inline: contain; padding: 5px 2px 8px; }
+    .strip-arrow { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 18px; flex: 0 0 29px; height: 41px; }
+    .strip-item { flex: 0 0 119px; min-width: 0; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; background: var(--surface); }
+    .strip-item.active { border-color: var(--accent); outline: 1px solid var(--accent); }
+    .strip-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .strip-label, .strip-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; font-size: 12px; }
+    .strip-sub { color: var(--muted); }
+
+    .timeline-grid { border-top: 1px solid var(--line); }
+    .timeline-card { display: grid; grid-template-columns: minmax(132px, .26fr) minmax(0, 1fr); gap: 4px 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .timeline-top { grid-row: span 2; display: grid; align-content: start; justify-items: start; gap: 3px; }
+    .time-chip { font-size: 15px; font-weight: 750; }
+    .card-ref-btn { border: 0; padding: 0; background: transparent; color: var(--accent); font-size: 12px; text-align: left; }
+    .card-ref-btn:hover { text-decoration: underline; }
+    .timeline-card h4, .pillar-card h3 { font-size: 16px; line-height: 1.4; }
+    .timeline-card p, .pillar-card p, .qa-a { color: var(--muted); font-size: 14px; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+    .pillar-card { border-top: 1px solid var(--line); padding-top: 12px; }
+    .pillar-card p { margin-top: 4px; }
+    .rhythm-banner { margin-top: 20px; padding: 13px 0 0; border-top: 1px solid var(--line); }
+    .check-list { display: grid; gap: 10px; padding-left: 0; list-style: none; }
+    .check-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .check-icon { color: var(--accent); }
+    .qa-item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .qa-q { font-size: 15px; font-weight: 700; }
+    .qa-a { margin-top: 5px; }
+    footer { padding: 24px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-inner, .repo-links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    .repo-links a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+    .hero h1, .section-title, .architecture h3 {
+      font-family: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 span { color: var(--accent); letter-spacing: 0; }
+
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; padding: 15px clamp(12px, 3vw, 26px); background: #151c24; color: #f6f5f1; }
+    .lightbox.open { display: flex; }
+    .lightbox :focus-visible { outline-color: #a8c9f7; }
+    .lb-top, .lb-title, .lb-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; }
+    .lb-top { justify-content: space-between; padding-bottom: 10px; flex: 0 0 auto; }
+    .lb-title { font-size: 15px; font-weight: 700; }
+    .lb-pill { color: #a8c9f7; font-size: 13px; }
+    .lb-btn { padding: 5px 10px; border: 1px solid #6c7480; background: transparent; color: inherit; font-size: 13px; }
+    .lb-btn:hover, .lb-btn.active { background: #263d56; }
+    .lb-body { display: flex; align-items: stretch; gap: 12px; flex: 1 1 auto; min-height: 0; }
+    .lb-stage { display: grid; place-items: center; flex: 1; min-width: 0; min-height: 0; }
+    .lb-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .lb-notes { display: none; flex-direction: column; gap: 9px; width: min(32%, 360px); min-width: 230px; padding: 10px; border: 1px solid #6c7480; overflow: auto; font-size: 13px; }
     .lb-notes.show { display: flex; }
-    .lb-notes h4 { color: var(--lime); font-size: 14px; }
-    .lb-notes pre { background: rgba(0,0,0,0.38); border-radius: 10px; padding: 10px; font-size: 12px; white-space: pre-wrap; color: #e8f5ec; }
-
-    .lb-thumbs { display: flex; align-items: center; gap: 8px; padding-top: 12px; overflow-x: auto; flex-shrink: 0; }
-    .lb-thumb { width: 96px; border-radius: 7px; overflow: hidden; border: 2px solid transparent; opacity: 0.52; cursor: pointer; flex-shrink: 0; transition: all 0.15s ease; }
-    .lb-thumb.active { border-color: var(--orange); opacity: 1; transform: translateY(-2px); }
-    .lb-thumb img { width: 100%; display: block; }
-
-    .toast {
-      position: fixed; right: 24px; bottom: 24px; z-index: 150;
-      background: var(--forest-900); color: #ffffff;
-      padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 700;
-      box-shadow: var(--shadow-lg); display: none;
-    }
+    .lb-notes h4 { color: #a8c9f7; }
+    .lb-thumbs { display: flex; flex-shrink: 0; gap: 7px; overflow-x: auto; padding-top: 9px; }
+    .lb-thumb { flex: 0 0 77px; padding: 2px; border: 1px solid transparent; opacity: .65; cursor: pointer; }
+    .lb-thumb.active { border-color: #a8c9f7; opacity: 1; }
+    .lb-thumb img { width: 100%; }
+    .toast { display: none; position: fixed; right: 16px; bottom: 16px; z-index: 150; max-width: calc(100% - 32px); padding: 10px 14px; color: white; background: var(--accent); font-size: 14px; }
     .toast.show { display: block; }
 
-    @media (max-width: 1080px) {
-      .hero-grid, .viewer-stage, .kit-lab-body, .plain-cards-grid { grid-template-columns: 1fr; }
-      .pillars-grid, .kit-universal-grid { grid-template-columns: 1fr 1fr; }
-      .timeline-grid, .prep-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .lb-notes { display: none !important; }
+    @media (max-width: 880px) {
+      html { scroll-padding-top: 14px; }
+      .navbar { position: static; }
+      .navbar-inner { flex-wrap: wrap; gap: 8px 16px; min-height: auto; padding-block: 9px; }
+      .nav-links { order: 3; flex: 1 0 100%; flex-wrap: wrap; gap: 7px 18px; margin-left: 0; padding-block: 4px; }
+      .navbar-inner > button { margin-left: auto; }
+      .hero-grid { gap: 24px; grid-template-columns: minmax(0, 1.3fr) minmax(210px, 1fr); }
+      .viewer-stage, .kit-lab-body { grid-template-columns: minmax(0, 1fr); }
     }
-    @media (max-width: 640px) {
-      .pillars-grid, .kit-universal-grid, .addon-prompt-grid { grid-template-columns: 1fr; }
+    @media (max-width: 740px) {
+      .hero-grid, .plain-cards-grid, .kit-universal-grid, .prep-grid { grid-template-columns: minmax(0, 1fr); }
+      .event-facts { padding: 4px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .architecture-flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .architecture-stage + .architecture-stage::before { content: "↓"; right: auto; top: auto; bottom: calc(100% + 1px); left: 50%; transform: translateX(-50%); line-height: 20px; }
+      .lb-body { flex-direction: column; }
+      .lb-notes { width: 100%; min-width: 0; max-height: 32vh; }
+    }
+    @media (max-width: 470px) {
+      .pillars-grid, .addon-prompt-grid, .timeline-card { grid-template-columns: minmax(0, 1fr); }
+      .timeline-top { grid-row: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+      .plain-takeaway > div { min-width: 0 !important; max-width: 100%; overflow-wrap: anywhere; }
+      .btn, .btn-copy { min-height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="#top" class="brand">
-        <svg width="92" height="30" viewBox="0 0 112 36" fill="none" aria-label="SOIL">
-          <text x="0" y="27" font-family="Georgia, serif" font-size="30" font-weight="900" fill="#0d5230" letter-spacing="3">SOIL</text>
-          <path d="M58 6 C62 1, 70 2, 68 8 C64 10, 59 9, 58 6 Z" fill="#6ab04c"/>
-          <path d="M12 30 Q26 35 42 30 M56 30 Q74 35 94 30" stroke="#4f6d5a" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
-        </svg>
-        <span class="brand-divider"></span>
-        <span class="brand-sub">從對話到行動 · Codex AI Agent 教師實作工作坊</span>
-      </a>
-
+      <a href="#top" class="brand"><span>SOIL</span><span class="brand-sub">工作坊</span></a>
       <nav class="nav-links" aria-label="網站導覽">
-        <a href="#pillars">四大主軸</a>
-        <a href="#cards-journey">19 張簡報圖卡</a>
-        <a href="#prompt-kit">實作指令包</a>
-        <a href="#plain-guide">五大專案白話解析</a>
+        <a href="#plain-guide">五個專案</a>
+        <a href="#prompt-kit">實作指令</a>
+        <a href="#cards-journey">教學圖卡</a>
         <a href="#agenda">當日流程</a>
-        <a href="#prep">課前確認</a>
+        <a href="#prep">課前準備</a>
       </nav>
-
-      <button class="btn btn-orange" onclick="openLightbox(0)">▶ 啟動簡報投影（海報＋19 卡）</button>
+      <button class="btn btn-secondary" onclick="openLightbox(0)">投影模式</button>
     </div>
   </header>
 
-  <!-- Hero with Official SOIL-Style Poster -->
-  <section id="top" class="hero">
+  <main id="main-content">
+  <section id="top" class="hero" aria-labelledby="workshop-title">
     <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          國立臺北大學 師資培育中心主辦 · 主講人：李俊儀 教授
-        </div>
-        <h1>從<span class="orange-accent">對話</span>到<span class="orange-accent">行動</span>：<br>Codex AI Agent<br>教師實作工作坊</h1>
-        <p class="hero-desc">
-          從 5 個真實教室專案認識 AI Agent。網頁提供完整版架構圖、白話說明與 19 張大字圖卡。<strong>工作坊現場只做能跑通核心流程的最小原型。</strong>
-        </p>
-
-        <div class="hero-stats">
-          <div class="stat-pill">📅 2027/01/27（三）</div>
-          <div class="stat-pill">🕘 09:00 – 16:10</div>
-          <div class="stat-pill">📍 臺北大學人文學院語言中心 506 資訊教室</div>
-        </div>
-
+      <div class="hero-copy">
+        <h1 id="workshop-title">從對話到行動<span>Codex AI Agent 教師實作工作坊</span></h1>
+        <p class="hero-desc">從五個真實教室專案，認識 AI Agent 如何協助備課與教學。看懂完整架構後，<strong>現場只做能跑通核心流程的最小原型。</strong></p>
         <div class="hero-actions">
-          <a href="#prompt-kit" class="btn btn-primary">🧰 學員 Prompt 指令包 ↓</a>
-          <a href="#cards-journey" class="btn btn-secondary">🗂️ 瀏覽 19 張簡報圖卡</a>
-          <button class="btn btn-secondary" onclick="openLightbox(0)">🖥️ 全螢幕簡報模式</button>
+          <a href="#plain-guide" class="btn btn-primary">看五個專案 <span aria-hidden="true">↓</span></a>
+          <a href="#prompt-kit" class="text-link">查看實作指令 <span aria-hidden="true">→</span></a>
         </div>
       </div>
-
-      <div class="poster-frame" onclick="openLightbox(0)" role="button" tabindex="0" aria-label="點擊放大檢視宣傳海報">
-        <img src="./workshop_poster_16x9.jpg" alt="從對話到行動：Codex AI Agent 教師實作工作坊宣傳海報" />
-        <div class="poster-caption">
-          <span>官方課程宣傳海報（16:9 水墨手繪 × 暖橘書法風格）</span>
-          <span class="zoom-tag">點擊全螢幕投影 →</span>
-        </div>
-      </div>
+      <dl class="event-facts" aria-label="活動資訊">
+        <div><dt>時間</dt><dd><time datetime="2027-01-27">2027 年 1 月 27 日（三）</time><br>09:00–16:10</dd></div>
+        <div><dt>地點</dt><dd>國立臺北大學<br>人文學院語言中心 506 資訊教室</dd></div>
+        <div><dt>講師</dt><dd>李俊儀教授</dd></div>
+        <div><dt>主辦</dt><dd>國立臺北大學 師資培育中心</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- 4 Pillars + Prototype-First Rhythm -->
-  <section id="pillars">
+  <section id="plain-guide">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">FOUR CORE PILLARS</div>
-          <h2 class="section-title">四大課程主軸</h2>
-          <p class="section-sub">從教室情境了解工具如何運作，再挑最基本的流程，動手做出第一個能用的版本。</p>
+          <h2 class="section-title">五個教室專案</h2>
+          <p class="section-sub">選一個專案，沿著完整版架構圖看資料怎麼走，再讀教室情境和當天的實作範圍。</p>
         </div>
       </div>
 
-      <div class="pillars-grid">
-        <div class="pillar-card accent-green">
-          <div class="pillar-num">01</div>
-          <h3>認識 AI Agent：運作邏輯與設定</h3>
-          <p>透過圖卡 01–03 導覽五大真實教室工具，建立「檔案記憶骨架」與「先出原型、再疊功能」心智模型。</p>
-        </div>
-        <div class="pillar-card accent-blue">
-          <div class="pillar-num">02</div>
-          <h3>使用工具：檔案處理與 MCP 串接</h3>
-          <p>搭配圖卡 04–05（screen-recorder）實戰本機檔案與工具操作，做出能錄螢幕並下載影片的原型。</p>
-        </div>
-        <div class="pillar-card accent-brown">
-          <div class="pillar-num">03</div>
-          <h3>建立技能：Skills 與工作流程</h3>
-          <p>搭配圖卡 06–07（MicInterpreter）導入 <code>project-workflow-skills</code>，實作真人收音的雙行字幕原型。</p>
-        </div>
-        <div class="pillar-card accent-orange">
-          <div class="pillar-num">04</div>
-          <h3>教學應用：備課、教材與行政實作</h3>
-          <p>搭配圖卡 08–13（SOIL-Class、InterAct、線上教室）練習發圖與回傳、小幅調整開源工具，以及接通兩人視訊。</p>
-        </div>
-      </div>
-
-      <div class="rhythm-banner">
-        <div>
-          <div style="font-size:18px; font-weight:900; color:var(--forest-900);">⚡ 本次工作坊核心微實作原則：<strong>先做出能跑通核心流程的最小原型</strong></div>
-          <div style="font-size:14.5px; color:var(--muted); margin-top:4px;">先用一句話說清楚要做什麼，測試最重要的操作。延伸功能可留在 TODO.md，課後依需求再做。</div>
-        </div>
-        <button class="btn btn-orange" onclick="openLightbox(4)">查看「圖卡 04 三拍節奏」→</button>
+      <div class="plain-shell">
+        <div id="plain-tabs" class="plain-tabs" role="tablist" aria-label="五大專案白話解析分頁"></div>
+        <div id="plain-body" style="display:flex; flex-direction:column; gap:16px;"></div>
       </div>
     </div>
   </section>
 
-  <!-- 14 Single-Focus Teaching Cards -->
+  <section id="prompt-kit">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">實作指令</h2>
+          <p class="section-sub">切換專案分頁，複製最小原型指令貼給 Codex。課後可再選用延伸指令。</p>
+        </div>
+      </div>
+
+      <div class="kit-lab-shell">
+        <div id="kit-lab-tabs" class="kit-lab-tabs" role="tablist" aria-label="五大實作操作分頁"></div>
+        <div id="kit-lab-body" class="kit-lab-body"></div>
+      </div>
+
+      <details class="common-prompts">
+        <summary>共用指令｜開工、收工、排錯</summary>
+        <div class="kit-universal-grid">
+          <div class="kit-mini-card">
+            <div class="kit-mini-head">
+              <span>① 開工建骨架（每個新資料夾貼一次）</span>
+              <button class="btn-copy" onclick="copyUniversal('init')">複製</button>
+            </div>
+            <pre id="u-init">請在目前空資料夾建立三份起手檔：
+  1. AGENTS.md：一律使用繁體中文溝通、優先做純本機單檔 HTML、未經同意不擅自改壞舊功能。
+  2. TODO.md：保留「接下來要加的功能」清單。
+  3. PROGRESS.md：記錄今天開工進度。</pre>
+          </div>
+
+          <div class="kit-mini-card">
+            <div class="kit-mini-head">
+              <span>② 收工寫進度（每做完一輪就貼）</span>
+              <button class="btn-copy" onclick="copyUniversal('end')">複製</button>
+            </div>
+            <pre id="u-end">剛剛的新功能我已測試通過！請幫我把目前已完成的功能、檔案位置與剛剛修過的問題更新到 PROGRESS.md，並把 TODO.md 裡完成項目打勾。</pre>
+          </div>
+
+          <div class="kit-mini-card warn-card">
+            <div class="kit-mini-head">
+              <span>③ 跑不動／報錯救命口令</span>
+              <button class="btn-copy" onclick="copyUniversal('fix')">複製</button>
+            </div>
+            <pre id="u-fix">我剛打開網頁測試時遇到這個問題：【貼上你的現象，例如：按鈕沒反應／畫面空白／權限錯誤】。請幫我檢查原因、直接修復，並在頁面上加上清楚的繁體中文狀態提示，不要動到原本正常的功能！</pre>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <section id="cards-journey">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">19 LARGE-TYPE PRESENTATION CARDS</div>
-          <h2 class="section-title">十九張大字簡報圖卡（精巧瀏覽條）</h2>
-          <p class="section-sub">上方單頁檢視圖卡與複製 Prompt，下方橫向縮圖瀏覽條一鍵快跳全部 19 張，不佔畫面空間。</p>
+          <h2 class="section-title">19 張教學圖卡</h2>
+          <p class="section-sub">用縮圖切換圖卡，或開啟全螢幕投影。</p>
         </div>
       </div>
 
+      <button class="poster-link" onclick="openLightbox(0)">
+        <img src="./workshop_poster_16x9.jpg" alt="" width="88" height="50" loading="lazy">
+        <span>查看官方海報 <span aria-hidden="true">→</span></span>
+      </button>
       <div class="viewer-shell">
         <div class="viewer-topbar">
           <div class="filter-bar" style="margin-bottom:0;" role="tablist">
@@ -1068,7 +422,7 @@
             <button class="btn btn-secondary" style="padding:6px 14px; font-size:13px;" onclick="stepViewer(-1)">← 上一張</button>
             <span id="viewer-counter" class="viewer-counter">01 / 19</span>
             <button class="btn btn-secondary" style="padding:6px 14px; font-size:13px;" onclick="stepViewer(1)">下一張 →</button>
-            <button class="btn btn-primary" style="padding:6px 15px; font-size:13px;" onclick="openCurrentInLightbox()">🖥️ 全螢幕</button>
+            <button class="btn btn-primary" style="padding:6px 15px; font-size:13px;" onclick="openCurrentInLightbox()">全螢幕</button>
           </div>
         </div>
 
@@ -1083,80 +437,11 @@
     </div>
   </section>
 
-  <!-- Participant Hands-on Prompt Kit & Operating Guide -->
-  <section id="prompt-kit">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">HANDS-ON PROMPT KIT &amp; GUIDE</div>
-          <h2 class="section-title">🧰 學員實作操作手冊 &amp; Prompt 指令包</h2>
-          <p class="section-sub">切換專案分頁，複製最小原型指令貼給 Codex。課後可再選用延伸指令。</p>
-        </div>
-      </div>
-
-      <!-- 3 Universal Prompts -->
-      <div class="kit-universal-grid">
-        <div class="kit-mini-card">
-          <div class="kit-mini-head">
-            <span>① 開工建骨架（每個新資料夾貼一次）</span>
-            <button class="btn-copy" onclick="copyUniversal('init')">複製</button>
-          </div>
-          <pre id="u-init">請在目前空資料夾建立三份起手檔：
-1. AGENTS.md：一律使用繁體中文溝通、優先做純本機單檔 HTML、未經同意不擅自改壞舊功能。
-2. TODO.md：保留「接下來要加的功能」清單。
-3. PROGRESS.md：記錄今天開工進度。</pre>
-        </div>
-
-        <div class="kit-mini-card">
-          <div class="kit-mini-head">
-            <span>② 收工寫進度（每做完一輪就貼）</span>
-            <button class="btn-copy" onclick="copyUniversal('end')">複製</button>
-          </div>
-          <pre id="u-end">剛剛的新功能我已測試通過！請幫我把目前已完成的功能、檔案位置與剛剛修過的問題更新到 PROGRESS.md，並把 TODO.md 裡完成項目打勾。</pre>
-        </div>
-
-        <div class="kit-mini-card warn-card">
-          <div class="kit-mini-head">
-            <span style="color:#9a3412;">③ 跑不動／報錯救命口令</span>
-            <button class="btn-copy" onclick="copyUniversal('fix')">複製</button>
-          </div>
-          <pre id="u-fix">我剛打開網頁測試時遇到這個問題：【貼上你的現象，例如：按鈕沒反應／畫面空白／權限錯誤】。請幫我檢查原因、直接修復，並在頁面上加上清楚的繁體中文狀態提示，不要動到原本正常的功能！</pre>
-        </div>
-      </div>
-
-      <!-- 5 Interactive Lab Playbooks -->
-      <div class="kit-lab-shell">
-        <div id="kit-lab-tabs" class="kit-lab-tabs" role="tablist" aria-label="五大實作操作分頁"></div>
-        <div id="kit-lab-body" class="kit-lab-body"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Plain-Language Project-by-Project Analysis for Non-Coders -->
-  <section id="plain-guide">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">PLAIN-LANGUAGE PROJECT WALKTHROUGH</div>
-          <h2 class="section-title">📖 五大專案白話解析（零程式基礎也看得懂）</h2>
-          <p class="section-sub">選一個專案，先看完整版的架構圖，再用具體的教室例子讀懂每個環節。每頁也列出當天只需做到哪一步。</p>
-        </div>
-      </div>
-
-      <div class="plain-shell">
-        <div id="plain-tabs" class="plain-tabs" role="tablist" aria-label="五大專案白話解析分頁"></div>
-        <div id="plain-body" style="display:flex; flex-direction:column; gap:16px;"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Full-Day Schedule -->
   <section id="agenda">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">FULL-DAY SCHEDULE · 2027/01/27 (三)</div>
-          <h2 class="section-title">工作坊當日流程（09:00 – 16:10）</h2>
+          <h2 class="section-title">當日流程</h2>
           <p class="section-sub">可點選各時段的按鈕，查看對應的圖卡。</p>
         </div>
       </div>
@@ -1165,20 +450,56 @@
     </div>
   </section>
 
-  <!-- Prep & FAQ -->
+  <section id="pillars">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">四大課程主軸</h2>
+          <p class="section-sub">從教室情境了解工具如何運作，再挑最基本的流程，動手做出第一個能用的版本。</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card accent-green">
+          <h3>認識 AI Agent：運作邏輯與設定</h3>
+          <p>透過圖卡 01–03 導覽五大真實教室工具，建立「檔案記憶骨架」與「先出原型、再疊功能」心智模型。</p>
+        </div>
+        <div class="pillar-card accent-blue">
+          <h3>使用工具：檔案處理與 MCP 串接</h3>
+          <p>搭配圖卡 04–05（screen-recorder）實戰本機檔案與工具操作，做出能錄螢幕並下載影片的原型。</p>
+        </div>
+        <div class="pillar-card accent-brown">
+          <h3>建立技能：Skills 與工作流程</h3>
+          <p>搭配圖卡 06–07（MicInterpreter）導入 <code>project-workflow-skills</code>，實作真人收音的雙行字幕原型。</p>
+        </div>
+        <div class="pillar-card accent-orange">
+          <h3>教學應用：備課、教材與行政實作</h3>
+          <p>搭配圖卡 08–13（SOIL-Class、InterAct、線上教室）練習發圖與回傳、小幅調整開源工具，以及接通兩人視訊。</p>
+        </div>
+      </div>
+
+      <div class="rhythm-banner">
+        <div>
+          <div style="font-size:18px; font-weight:900; color:var(--forest-900);">本次工作坊核心微實作原則：<strong>先做出能跑通核心流程的最小原型</strong></div>
+          <div style="font-size:14.5px; color:var(--muted); margin-top:4px;">先用一句話說清楚要做什麼，測試最重要的操作。延伸功能可留在 TODO.md，課後依需求再做。</div>
+        </div>
+        <button class="btn btn-orange" onclick="openLightbox(4)">查看「圖卡 04 三拍節奏」→</button>
+      </div>
+    </div>
+  </section>
+
   <section id="prep">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">BEFORE THE WORKSHOP</div>
-          <h2 class="section-title">課前必備條件與常見問題</h2>
-          <p class="section-sub">請參與教師務必於 2027/01/27 上課前確認筆電與帳號狀態，當天即可全程流暢實作。</p>
+          <h2 class="section-title">課前準備</h2>
+          <p class="section-sub">請在上課前確認筆電、瀏覽器和帳號。</p>
         </div>
       </div>
 
       <div class="prep-grid">
         <div class="prep-card">
-          <h3>🎒 課前必備條件（請務必確認）</h3>
+          <h3>行前清單</h3>
           <ul class="check-list">
             <li>
               <span class="check-icon">✓</span>
@@ -1194,28 +515,29 @@
             </li>
           </ul>
           <div style="margin-top:16px; padding:12px 14px; border-radius:12px; background:var(--brown-soft); border:1px solid var(--brown-border); font-size:13.5px; color:var(--brown);">
-            <strong>📌 地點與用餐提醒：</strong>2027/01/27（三）09:00 – 16:10 · 臺北大學人文學院語言中心 506 資訊教室。午餐將視經費核定狀況決定是否提供，請留意主辦單位行前通知。
+            <strong>地點與用餐提醒：</strong>2027/01/27（三）09:00 – 16:10 · 臺北大學人文學院語言中心 506 資訊教室。午餐將視經費核定狀況決定是否提供，請留意主辦單位行前通知。
           </div>
         </div>
 
         <div class="prep-card">
-          <h3>💬 常見 Q&amp;A</h3>
-          <div class="qa-item">
-            <div class="qa-q">Q1：完全沒寫過程式，真的能 5 分鐘做出原型嗎？</div>
+          <h3>常見問題</h3>
+          <details class="qa-item">
+            <summary class="qa-q">完全沒寫過程式，真的能 5 分鐘做出原型嗎？</summary>
             <div class="qa-a">可以！我們把第一拍刻意壓縮到只講「1 個畫面＋1 個動作」，先讓 Codex 產出能跑的單檔 HTML 原型，老師看到畫面動起來後，親自操作一次來確認結果。</div>
-          </div>
-          <div class="qa-item">
-            <div class="qa-q">Q2：練習錄影、字幕、推圖與兩人視訊，需要先部署完整版嗎？</div>
+          </details>
+          <details class="qa-item">
+            <summary class="qa-q">練習錄影、字幕、推圖與兩人視訊，需要先部署完整版嗎？</summary>
             <div class="qa-a">這四項練習可以先在瀏覽器驗證核心流程。InterAct 則使用既有系統練習調整工具列，依實作指令準備教師端。</div>
-          </div>
-          <div class="qa-item">
-            <div class="qa-q">Q3：做出最小原型後，可以怎麼繼續？</div>
+          </details>
+          <details class="qa-item">
+            <summary class="qa-q">做出最小原型後，可以怎麼繼續？</summary>
             <div class="qa-a">先把已驗證的操作記到 <code>PROGRESS.md</code>，把想加的功能留在 TODO.md，之後可以自己接著做，也可以交給同事。</div>
-          </div>
+          </details>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <footer>
     <div class="container footer-inner">
@@ -1237,28 +559,28 @@
         <span id="lb-heading">官方課程宣傳海報</span>
       </div>
       <div class="lb-controls">
-        <button id="lb-notes-toggle" class="lb-btn" onclick="toggleNotes()">📝 講師小抄</button>
+        <button id="lb-notes-toggle" class="lb-btn" onclick="toggleNotes()">講師小抄</button>
         <button class="lb-btn" onclick="stepLightbox(-1)">← 上一張</button>
         <button class="lb-btn" onclick="stepLightbox(1)">下一張 →</button>
-        <button class="lb-btn" onclick="closeLightbox()">✕ 關閉 (ESC)</button>
+        <button id="lb-close" class="lb-btn" onclick="closeLightbox()">✕ 關閉 (ESC)</button>
       </div>
     </div>
 
     <div class="lb-body">
       <div class="lb-stage"><img id="lb-img" src="./workshop_poster_16x9.jpg" alt="投影畫面" /></div>
       <aside id="lb-notes" class="lb-notes">
-        <h4>🗣️ 講師解說重點</h4>
+        <h4>講師解說重點</h4>
         <p id="lb-note"></p>
         <div id="lb-p1-wrap" style="display:flex; flex-direction:column; gap:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h4>⚡ Step 1 極速原型 Prompt</h4>
+            <h4>Step 1 極速原型 Prompt</h4>
             <button class="lb-btn" style="padding:3px 10px; font-size:12px;" onclick="copyLbPrompt(1)">複製</button>
           </div>
           <pre id="lb-p1"></pre>
         </div>
         <div id="lb-p2-wrap" style="display:flex; flex-direction:column; gap:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h4>➕ Step 2 疊加功能 Prompt</h4>
+            <h4>Step 2 疊加功能 Prompt</h4>
             <button class="lb-btn" style="padding:3px 10px; font-size:12px;" onclick="copyLbPrompt(2)">複製</button>
           </div>
           <pre id="lb-p2"></pre>
@@ -1469,7 +791,11 @@
         `;
       }).join('');
       const activeEl = strip.querySelector('.strip-item.active');
-      if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      if (activeEl) {
+        const itemLeft = activeEl.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+        const centerOffset = (strip.clientWidth - activeEl.offsetWidth) / 2;
+        strip.scrollTo({ left: strip.scrollLeft + itemLeft - centerOffset });
+      }
     }
 
     function renderViewerStage() {
@@ -1480,7 +806,7 @@
         <div class="stage-visual">
           <div class="card-frame" onclick="openLightbox(${slideIdx})" role="button" tabindex="0">
             <img src="${s.img}" alt="${esc(s.pill)}｜${esc(s.title)}" />
-            <span class="card-frame-overlay">🔍 點擊放大全螢幕</span>
+            <span class="card-frame-overlay">點擊放大全螢幕</span>
           </div>
           <div class="stage-visual-bar">
             <span>${esc(s.pill)} · 教室大字 16:9 PNG</span>
@@ -1494,7 +820,7 @@
             <span class="badge ${s.tagClass}">${esc(s.tag)}</span>
           </div>
           <h3>${esc(s.title)}</h3>
-          <div class="note-box"><strong>🗣️ 講師解說重點：</strong>${esc(s.note)}</div>
+          <div class="note-box"><strong>講師解說重點：</strong>${esc(s.note)}</div>
 
           ${s.p1 ? `
             <div class="beat-box beat-orange">
@@ -1586,16 +912,22 @@
       `).join('');
     }
 
-    function openLightbox(idx) {
+    let lightboxTrigger = null;
+
+    function openLightbox(idx, trigger) {
+      lightboxTrigger = trigger || document.activeElement;
       lbIdx = idx;
       document.getElementById('lightbox').classList.add('open');
       document.body.style.overflow = 'hidden';
       updateLightbox(idx);
+      document.getElementById('lb-close').focus({ preventScroll: true });
     }
 
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
       document.body.style.overflow = '';
+      if (lightboxTrigger instanceof HTMLElement) lightboxTrigger.focus({ preventScroll: true });
+      lightboxTrigger = null;
     }
 
     function stepLightbox(delta) {
@@ -1690,7 +1022,7 @@
           '建立資料夾（如 <code>03-draw-interact</code>），準備任一張課本／地圖／講義圖片。',
           '複製右側 <strong>Step 1 極速原型 Prompt</strong> 貼給 Codex，讓它建好極簡本機伺服器（老師頁＋學生頁）並自動啟動。',
           '<strong>雙分頁秒測</strong>：一個分頁開老師頁選圖輸入問題按「推給學生」，另一個分頁開學生頁在圖上畫畫按「交卷」，親眼看到作品秒跳進老師大銀幕！',
-          '接著從下方加上「📱 區網 QR Code 掃碼」（讓隔壁老師用手機畫畫傳給你！）、「🖍️ 學生多色畫筆」或「🔍 匿名放大講評」！'
+          '接著從下方加上「📱 區網 QR Code 掃碼」（讓隔壁老師用手機畫畫傳給你！）、「🖍️ 學生多色畫筆」或「匿名放大講評」！'
         ],
         tip: '想讓隔壁老師或學生用手機連進來畫畫時，只要確認兩台裝置連到同一個教室 Wi-Fi，並使用老師頁顯示的區網 IP（如 <code>http://192.168.x.x:3000/student.html</code>）即可！',
         mvpPrompt: '請幫我做一個最精簡的本機「師生圖片手繪互動」原型（極簡本機伺服器＋老師頁 teacher.html＋學生頁 student.html）：\n1. 老師頁：可上傳任一張講義圖片、輸入題目文字並按「推給學生」，下方即時列出所有收到的學生作答畫作牆。\n2. 學生頁：輸入姓名後，自動看到老師推來的圖片與題目，可用滑鼠或手指直接在圖片上畫畫作答，按「交卷送出」就將底圖＋筆跡即時傳回老師頁！\n請直接啟動本機伺服器並給我老師頁與學生頁網址，越快能開兩個分頁實測越好！',
@@ -1765,12 +1097,12 @@
         <div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
             <span class="badge badge-forest">對應專案：${esc(lab.repo)}</span>
-            <button class="card-ref-btn" onclick="openLightbox(${lab.cardIdx})">🖼️ 查看對應圖卡 →</button>
+            <button class="card-ref-btn" onclick="openLightbox(${lab.cardIdx})">查看對應圖卡 →</button>
           </div>
           <h3 style="font-size:21px; font-weight:900; color:var(--forest-900); margin-bottom:6px;">${esc(lab.title)}</h3>
           <p style="font-size:14.5px; color:var(--muted); margin-bottom:14px;">${esc(lab.goal)}</p>
 
-          <div style="font-size:13.5px; font-weight:800; color:var(--forest-900); margin-bottom:8px;">📋 學員 4 步實作操作指南</div>
+          <div style="font-size:13.5px; font-weight:800; color:var(--forest-900); margin-bottom:8px;">學員 4 步實作操作指南</div>
           <ol class="kit-steps-list">
             ${lab.steps.map((st, sIdx) => `
               <li>
@@ -1780,14 +1112,14 @@
           </ol>
 
           <div class="kit-tip-box">
-            <strong>💡 現場操作小抄：</strong>${lab.tip}
+            <strong>現場操作小抄：</strong>${lab.tip}
           </div>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:14px;">
           <div class="beat-box beat-orange">
             <div class="beat-head">
-              <span>⚡ Step 1 · 5 分鐘極速原型 Prompt（直接貼給 Codex！）</span>
+              <span>Step 1 · 5 分鐘極速原型 Prompt（直接貼給 Codex！）</span>
               <button class="btn-copy" onclick="copyLabMvp(${idx})">一鍵複製</button>
             </div>
             <pre>${esc(lab.mvpPrompt)}</pre>
@@ -1827,10 +1159,11 @@
     /* ===== Plain-Language Project-by-Project Analysis (Story-driven) ===== */
     const PLAIN_PROJECTS = [
       {
-        tab: '01 · 螢幕錄影（screen-recorder）',
+        tab: '螢幕錄影',
         repo: 'screen-recorder',
         cardIdx: 5,
         labIdx: 0,
+        cardGuide: "先找錄影的三個環節：收進畫面和聲音、邊錄邊轉檔、最後取得 MP4。畫面和聲音就是從左到右這樣走。",
         prototype: "選一個螢幕或視窗，錄一小段，再下載並播放影片。",
         architecture: {
           "title": "螢幕錄影程式架構",
@@ -1869,10 +1202,11 @@
         teacherTakeaway: '老師完全不用懂 FFmpeg 指令怎麼打！只要像這個專案附的「實作說明.md」一樣，把「要錄哪裡、按鈕怎麼操作、停下來要拿到什麼檔案」講清楚，技術細節全交給 AI。'
       },
       {
-        tab: '02 · 麥克風五語口譯（MicInterpreter）',
+        tab: '五語口譯',
         repo: 'MicInterpreter',
         cardIdx: 8,
         labIdx: 1,
+        cardGuide: "先看翻譯完成後的兩個去處：教室螢幕顯示字幕，學生也能用手機選語言收聽。",
         prototype: "開啟麥克風，對著它說一句話，確認網頁顯示雙行字幕。",
         architecture: {
           "title": "五語口譯程式架構",
@@ -1916,10 +1250,11 @@
         teacherTakeaway: '課堂微實作我們用 Chrome／Edge 內建免費的語音小耳朵（<strong>Web Speech API</strong>）免花錢先做出真人收音雙行字幕原型；以後真的要升級成五語口譯，再請 Codex 換接雲端翻譯即可。'
       },
       {
-        tab: '03 · 零備課截圖互動（SOIL-Class）',
+        tab: '推圖與畫記',
         repo: 'SOIL-Class',
         cardIdx: 11,
         labIdx: 2,
+        cardGuide: "先找老師電腦上的課堂主機。老師發圖給學生、學生畫完回傳，都由它轉交。",
         prototype: "開教師頁和學生頁，發一張圖、畫一筆、送出，確認老師端看得到。",
         architecture: {
           "title": "師生推圖與畫記回傳架構",
@@ -1967,10 +1302,11 @@
         teacherTakeaway: '跟 AI 設計課堂工具時，別只講「順利時要怎麼動」，更要把「沒網路、沒 AI 時怎麼退而求其次繼續上課」的想法一併交代給 Agent。'
       },
       {
-        tab: '04 · 開源互動系統改造（InterAct）',
+        tab: 'InterAct',
         repo: 'InterAct',
         cardIdx: 14,
         labIdx: 3,
+        cardGuide: "先找老師授課時操作的工具列。工作坊改的是這個入口，學生作答和資料同步仍走原本的流程。",
         prototype: "先把既有系統跑起來，再只做授課工具列的一處小改動，確認仍能開題、作答並看到結果。",
         architecture: {
           "title": "InterAct 即時互動與工具列架構",
@@ -2018,10 +1354,11 @@
         teacherTakeaway: '看到好用的開源工具不用自己重造輪子！學會「裝起來跑通 → 叫 AI 找對檔案 → 只微調那 10% 不順手的版面」，就是最高效的老師開發術。'
       },
       {
-        tab: '05 · 線上同步教學平台（online-classroom）',
+        tab: '線上教室',
         repo: 'codex-online-classroom-guide',
         cardIdx: 16,
         labIdx: 4,
+        cardGuide: "先看自架與雲端兩條路。它們使用相同的師生介面，差別在於誰負責管理教室和轉送影音。",
         prototype: "打開兩個瀏覽器視窗，交換連線資訊，確認兩邊能看到或聽到彼此。",
         architecture: {
           "title": "線上同步教學平台架構",
@@ -2125,6 +1462,7 @@
     function renderPlainGuide(idx) {
       activePlainIdx = idx;
       const p = PLAIN_PROJECTS[idx];
+      const card = SLIDES[p.cardIdx];
       document.getElementById('plain-tabs').innerHTML = PLAIN_PROJECTS.map((item, i) => `
         <button class="plain-tab-btn ${i === idx ? 'active' : ''}" onclick="renderPlainGuide(${i})" role="tab" aria-selected="${i === idx}">
           ${esc(item.tab)}
@@ -2133,10 +1471,21 @@
 
       document.getElementById('plain-body').innerHTML = `
         <div class="plain-hero-line">
-          💡 一句話看懂 <code style="font-size:14.5px; background:#ffffff; padding:2px 8px; border-radius:6px; border:1px solid #d5e0d1; margin:0 4px;">${esc(p.repo)}</code>：${esc(p.oneLiner)}
+          <code>${esc(p.repo)}</code>${esc(p.oneLiner)}
         </div>
 
         ${renderArchitecture(p.architecture)}
+
+        <figure class="architecture-guide" aria-labelledby="architecture-guide-title">
+          <button type="button" aria-haspopup="dialog" aria-label="放大圖卡 ${esc(card.num)}：${esc(card.title)}" onclick="openLightbox(${p.cardIdx}, this)">
+            <img src="${esc(card.img)}" alt="" width="2400" height="1350" loading="lazy">
+            <span>放大圖卡 ${esc(card.num)} <span aria-hidden="true" style="display:inline; padding:0;">↗</span></span>
+          </button>
+          <figcaption>
+            <h4 id="architecture-guide-title">搭配圖卡看重點</h4>
+            <p>${esc(p.cardGuide)}</p>
+          </figcaption>
+        </figure>
 
         <div class="plain-cards-grid">
           <div class="plain-story-card">
@@ -2156,11 +1505,10 @@
 
         <div class="plain-takeaway">
           <div style="flex:1; min-width:260px;">
-            <strong>👩‍🏫 沒寫過程式的老師，只要抓這個重點就夠了：</strong>${p.teacherTakeaway}
+            <strong>怎麼用在教室</strong>${p.teacherTakeaway}
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0;">
-            <button class="btn btn-secondary" style="padding:7px 14px; font-size:13px;" onclick="openLightbox(${p.cardIdx})">🖼️ 對照原理圖卡</button>
-            <button class="btn btn-primary" style="padding:7px 14px; font-size:13px;" onclick="jumpToLabFromPlain(${p.labIdx})">🧰 去看實作指令 →</button>
+            <button class="btn btn-primary" style="padding:7px 14px; font-size:13px;" onclick="jumpToLabFromPlain(${p.labIdx})">看實作指令 →</button>
           </div>
         </div>
       `;
