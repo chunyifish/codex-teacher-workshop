@@ -613,6 +613,114 @@
       font-family: "Consolas", "Microsoft JhengHei", monospace;
     }
 
+    /* Plain-Language Project Analysis Section (Story-driven for Non-Coders) */
+    .plain-shell {
+      background: var(--surface);
+      border: 1.8px solid var(--line);
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .plain-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #e2ebe0;
+    }
+    .plain-tab-btn {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .plain-tab-btn.active {
+      background: var(--brown);
+      color: #ffffff;
+      border-color: var(--brown);
+      box-shadow: 0 4px 12px rgba(94, 63, 33, 0.2);
+    }
+    .plain-hero-line {
+      background: linear-gradient(120deg, #fcf8f1 0%, #f3f8ef 100%);
+      border: 1.5px solid #dfd3c3;
+      border-left: 5px solid var(--brown);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--forest-900);
+    }
+    .plain-cards-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .plain-story-card {
+      background: var(--surface-soft);
+      border: 1.4px solid #dce6d8;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .plain-story-card.why-card {
+      background: #fffcf7;
+      border-color: #e4d4be;
+    }
+    .plain-story-card h4 {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--forest-900);
+    }
+    .plain-story-card p {
+      font-size: 15px;
+      color: #273e31;
+      line-height: 1.8;
+    }
+    .plain-story-card strong {
+      color: #9a3412;
+      background: #fff3e6;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    .plain-takeaway {
+      background: var(--lime-soft);
+      border: 1.5px solid var(--lime-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      color: #16441d;
+      line-height: 1.65;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .inline-plain-link {
+      background: #fffcf7;
+      border: 1.4px solid #e4d4be;
+      border-radius: 13px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--brown);
+    }
+
     /* Agenda */
     .timeline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .timeline-card {
@@ -733,7 +841,7 @@
     .toast.show { display: block; }
 
     @media (max-width: 1080px) {
-      .hero-grid, .viewer-stage, .kit-lab-body { grid-template-columns: 1fr; }
+      .hero-grid, .viewer-stage, .kit-lab-body, .plain-cards-grid { grid-template-columns: 1fr; }
       .pillars-grid, .kit-universal-grid { grid-template-columns: 1fr 1fr; }
       .timeline-grid, .prep-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
@@ -763,6 +871,7 @@
         <a href="#pillars">四大主軸</a>
         <a href="#cards-journey">19 張簡報圖卡</a>
         <a href="#prompt-kit">實作指令包</a>
+        <a href="#plain-guide">五大專案白話解析</a>
         <a href="#agenda">當日流程</a>
         <a href="#prep">課前確認</a>
       </nav>
@@ -936,6 +1045,24 @@
       <div class="kit-lab-shell">
         <div id="kit-lab-tabs" class="kit-lab-tabs" role="tablist" aria-label="五大實作操作分頁"></div>
         <div id="kit-lab-body" class="kit-lab-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plain-Language Project-by-Project Analysis for Non-Coders -->
+  <section id="plain-guide">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">PLAIN-LANGUAGE PROJECT WALKTHROUGH</div>
+          <h2 class="section-title">📖 五大專案白話解析（零程式基礎也看得懂）</h2>
+          <p class="section-sub">不用死背專有名詞！點選下方任一個專案，我們直接順著教室情境，用白話把「它怎麼運作」、「為什麼這樣設計」以及「圖卡裡那些英文名詞在做什麼」一次講清楚。</p>
+        </div>
+      </div>
+
+      <div class="plain-shell">
+        <div id="plain-tabs" class="plain-tabs" role="tablist" aria-label="五大專案白話解析分頁"></div>
+        <div id="plain-body" style="display:flex; flex-direction:column; gap:16px;"></div>
       </div>
     </div>
   </section>
@@ -1303,6 +1430,8 @@
               </div>
               <pre>${esc(s.p2)}</pre>
             </div>` : ''}
+
+          ${renderInlinePlainLinkHtml(slideIdx)}
         </div>
       `;
       renderFilmstrip();
@@ -1612,8 +1741,132 @@
       copyStr(a.prompt, a.title);
     }
 
+    /* ===== Plain-Language Project-by-Project Analysis (Story-driven) ===== */
+    const PLAIN_PROJECTS = [
+      {
+        tab: '01 · 螢幕錄影（screen-recorder）',
+        repo: 'screen-recorder',
+        cardIdx: 5,
+        labIdx: 0,
+        oneLiner: '把老師的筆電變成一座「迷你導播室」——邊講課、邊壓成影片，按下停止那一秒就拿到 MP4！',
+        howItWorks: '平常我們做的 HTML 網頁只能在瀏覽器裡開，所以這個專案幫網頁穿上一件叫 <strong>Electron</strong> 的外殼外套，讓它變成雙擊就能開的 Windows 桌面程式，還能用快捷鍵控制。當老師按下錄影時，畫面按鈕會透過內部的對講機（<strong>IPC</strong>）通知後台，把錄到的螢幕畫面跟麥克風聲音，一路送進內建的影音萬用轉檔刀（<strong>FFmpeg</strong>），一邊錄就一邊即時壓成大家都能播的 <strong>MP4（H.264 畫面＋AAC 聲音）</strong>，需要時還能在角落疊上圓形老師鏡頭（<strong>PiP 子母畫面</strong>）。',
+        whyDesigned: '很多免費錄影軟體都是「錄完一整節 50 分鐘，最後才開始慢慢轉檔」，不只下課等很久，電腦一當機整堂課就白錄了！改成「邊錄邊轉」就能按下停止秒拿影片；而且完全跑在老師自己筆電裡（<strong>純本機</strong>），不用連網、也不用花錢買任何 AI 帳號。',
+        teacherTakeaway: '老師完全不用懂 FFmpeg 指令怎麼打！只要像這個專案附的「實作說明.md」一樣，把「要錄哪裡、按鈕怎麼操作、停下來要拿到什麼檔案」講清楚，技術細節全交給 AI。'
+      },
+      {
+        tab: '02 · 麥克風五語口譯（MicInterpreter）',
+        repo: 'MicInterpreter',
+        cardIdx: 8,
+        labIdx: 1,
+        oneLiner: '替教室請了一位「同聲傳譯員」——看你的專有名詞小抄即時翻五語，還自帶開課前自動健檢！',
+        howItWorks: '老師對著筆電麥克風講中文，程式會先帶上你事先寫好的學科專有名詞小抄（<strong>Glossary 詞彙表</strong>），把聲音送去雲端的即時語音翻譯引擎（<strong>Gemini Live</strong>），一兩秒內就能在老師銀幕底端跑出兩行不擋簡報的字幕。如果台下有外籍生想用手機聽母語，程式會幫你開一扇免租主機的臨時傳送門（<strong>Cloudflare Quick Tunnel</strong>），把筆電變成一個 QR Code，學生一掃就能選中英日越泰五語收聽，下課關掉門就消失。',
+        whyDesigned: '兩個很務實的保護設計：第一，呼叫雲端 AI 要刷你的個人通行記帳卡（<strong>API Key 金鑰</strong>），所以程式會把金鑰加密鎖在老師自己電腦裡，絕不傳到公開網站；第二，每次請 AI 加新功能最怕「修了字幕卻把口譯弄壞」，所以作者叫 AI 順手寫了<strong>冒煙測試（Smoke Test）</strong>——就像家電出廠插電 10 秒看會不會冒煙，改完一鍵確認核心功能沒壞！',
+        teacherTakeaway: '課堂微實作我們用 Chrome／Edge 內建免費的語音小耳朵（<strong>Web Speech API</strong>）免花錢先做出真人收音雙行字幕原型；以後真的要升級成五語口譯，再請 Codex 換接雲端翻譯即可。'
+      },
+      {
+        tab: '03 · 零備課截圖互動（SOIL-Class）',
+        repo: 'SOIL-Class',
+        cardIdx: 11,
+        labIdx: 2,
+        oneLiner: '老師筆電直接變身「免租費的課堂互動主機」——隨截隨出題，還幫教室網路買了三重保險！',
+        howItWorks: '上課不管在放 PPT、PDF 還是網頁，按下 <strong>Alt+A</strong> 截一塊畫面下來，老師的筆電裡藏了一個迷你課堂伺服器（<strong>Express</strong> 負責把網頁發給學生，<strong>Socket.IO</strong> 像雙向即時對講機，讓老師電腦跟全班手機不到 1 秒同步畫面）。如果有填 AI 金鑰，它可以看圖出題或歸納簡答；就算沒有 AI，也能直接把圖片推給全班在手機上畫畫再傳回老師大銀幕！開發前作者還先寫了一份裝潢風格板（<strong>DESIGN.md</strong>），讓字體跟配色在投影幕上清楚又好看。',
+        whyDesigned: '教室現場最怕兩件事——「備課沒時間事前建題庫」與「上課突然連不上網」！所以作者設計了<strong>三層斷網備援</strong>：平常走免費的 <strong>Cloudflare 傳送門</strong>；萬一它塞車限流，自動切去第二條備用通道（<strong>localhost.run</strong>）；就算學校對外網路全斷，只要師生連到同一台教室 Wi-Fi（<strong>LAN 區網直連</strong>），一樣能在教室內互傳不冷場！',
+        teacherTakeaway: '跟 AI 設計課堂工具時，別只講「順利時要怎麼動」，更要把「沒網路、沒 AI 時怎麼退而求其次繼續上課」的想法一併交代給 Agent。'
+      },
+      {
+        tab: '04 · 開源互動系統改造（InterAct）',
+        repo: 'InterAct',
+        cardIdx: 14,
+        labIdx: 3,
+        oneLiner: '接手一間已經裝潢好的「大型智慧教室」——不動水電結構，只叫 AI 把太佔位的版面改成精巧瀏覽列！',
+        howItWorks: 'InterAct 是別位老師已經做好、功能非常龐大的開源互動系統（含 13 種題型、彈幕、AI 批改與 14 頁 Excel 報表）。因為要撐起全班存圖與名單同步，它接了一套現成的雲端資料庫大腦（<strong>Supabase</strong>）。我們不用從頭重寫，而是直接在 GitHub 上把它 <strong>Fork（整份影印一份到自己名下）</strong>，透過零件管家（<strong>pnpm</strong>）把所需積木裝好放進零件箱（<strong>node_modules</strong>），在本機跑起來後再請 Codex 幫我們局部客製。',
+        whyDesigned: '原版功能超強，但老師端主控台佔了太大塊螢幕，上課時容易遮住簡報！改造別人寫的大專案最怕 AI 亂改把原本功能弄壞，所以一定要走「先讀後改」：先叫 AI 讀專案規矩（<strong>AGENTS.md</strong>）找到畫面檔案，指定「只把大版面改成精巧瀏覽列、不准動原有邏輯」，改完再看程式碼版的 Word 追蹤修訂（<strong>git diff</strong>）確認安全無誤。',
+        teacherTakeaway: '看到好用的開源工具不用自己重造輪子！學會「裝起來跑通 → 叫 AI 找對檔案 → 只微調那 10% 不順手的版面」，就是最高效的老師開發術。'
+      },
+      {
+        tab: '05 · 線上同步教學平台（online-classroom）',
+        repo: 'codex-online-classroom-guide',
+        cardIdx: 16,
+        labIdx: 4,
+        oneLiner: '從「2 人直接視訊」長到「全班線上教室」，並靠交接手冊讓換電腦、換老師也能無縫續開發！',
+        howItWorks: '兩個人要線上開會時，瀏覽器內建的 <strong>WebRTC</strong> 就像在兩台電腦間拉一條隱形視訊專線，只要先「交換名片」（<strong>Offer / Answer 邀請碼與回應碼</strong>）就能直接傳影像跟聲音，還能順便走同一條線傳文字聊天紙條（<strong>DataChannel</strong>，免後端）。但全班 30 人一起開鏡頭每台電腦會撐不住，所以完整版加了一座導播轉發中心（<strong>SFU</strong>），並支援本機自架，或用 <strong>Cloudflare 三樣雲端積木</strong>（<strong>Workers</strong> 跑程式、<strong>Durable Objects</strong> 當每間教室的點名管家、<strong>R2</strong> 存上課附件）上線。',
+        whyDesigned: '這麼大的專案很難在一台電腦上一次做完，換電腦常會環境裝不起來或忘記進度！所以這個專案最值得學的是它的<strong>跨機交接系統</strong>：在 README 放一段「給另一台電腦 AI 貼上的接手 Prompt」，搭配 <strong>PROGRESS.md</strong> 與 <strong>重建與排錯.md</strong>，換哪一台電腦都能無縫接棒繼續長大。',
+        teacherTakeaway: '小白老師不需要一次挑戰 30 人雲端系統！我們先 5 分鐘做出「2 人線上視訊開會」原型，再把交接 Prompt 寫好傳給隔壁老師接手加螢幕分享與聊天室，馬上體會跨機接力的威力！'
+      }
+    ];
+
+    const SLIDE_TO_PLAIN_IDX = {
+      5: 0, 6: 0, 7: 0,
+      8: 1, 9: 1, 10: 1,
+      11: 2, 12: 2, 13: 2,
+      14: 3, 15: 3,
+      16: 4, 17: 4, 18: 4
+    };
+
+    let activePlainIdx = 0;
+
+    function renderInlinePlainLinkHtml(slideIdx) {
+      const pIdx = SLIDE_TO_PLAIN_IDX[slideIdx];
+      if (pIdx === undefined) return '';
+      const p = PLAIN_PROJECTS[pIdx];
+      return `
+        <div class="inline-plain-link">
+          <span>📖 <strong>不懂圖卡上的技術名詞？</strong>看看這個專案的白話完整解析</span>
+          <button class="btn-copy" onclick="jumpToPlainGuide(${pIdx})">閱讀白話說明 ↓</button>
+        </div>
+      `;
+    }
+
+    function jumpToPlainGuide(pIdx) {
+      renderPlainGuide(pIdx);
+      document.getElementById('plain-guide').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderPlainGuide(idx) {
+      activePlainIdx = idx;
+      const p = PLAIN_PROJECTS[idx];
+      document.getElementById('plain-tabs').innerHTML = PLAIN_PROJECTS.map((item, i) => `
+        <button class="plain-tab-btn ${i === idx ? 'active' : ''}" onclick="renderPlainGuide(${i})" role="tab" aria-selected="${i === idx}">
+          ${esc(item.tab)}
+        </button>
+      `).join('');
+
+      document.getElementById('plain-body').innerHTML = `
+        <div class="plain-hero-line">
+          💡 一句話看懂 <code style="font-size:14.5px; background:#ffffff; padding:2px 8px; border-radius:6px; border:1px solid #d5e0d1; margin:0 4px;">${esc(p.repo)}</code>：${esc(p.oneLiner)}
+        </div>
+
+        <div class="plain-cards-grid">
+          <div class="plain-story-card">
+            <h4>🧩 它在幕後到底是怎麼運作的？（白話講透技術名詞）</h4>
+            <p>${p.howItWorks}</p>
+          </div>
+          <div class="plain-story-card why-card">
+            <h4>🎯 為什麼要這樣設計？（解決真實教室的什麼痛點）</h4>
+            <p>${p.whyDesigned}</p>
+          </div>
+        </div>
+
+        <div class="plain-takeaway">
+          <div style="flex:1; min-width:260px;">
+            <strong>👩‍🏫 沒寫過程式的老師，只要抓這個重點就夠了：</strong>${p.teacherTakeaway}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0;">
+            <button class="btn btn-secondary" style="padding:7px 14px; font-size:13px;" onclick="openLightbox(${p.cardIdx})">🖼️ 對照原理圖卡</button>
+            <button class="btn btn-primary" style="padding:7px 14px; font-size:13px;" onclick="jumpToLabFromPlain(${p.labIdx})">🧰 去看實作指令 →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpToLabFromPlain(labIdx) {
+      renderLabKit(labIdx);
+      document.getElementById('prompt-kit').scrollIntoView({ behavior: 'smooth' });
+    }
+
     renderJourney();
     renderLabKit(0);
+    renderPlainGuide(0);
     renderAgenda();
     buildThumbs();
   </script>
