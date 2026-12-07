@@ -657,6 +657,89 @@
       font-weight: 800;
       color: var(--forest-900);
     }
+
+    .architecture {
+      margin: 0;
+      padding: clamp(12px, 2.5vw, 24px);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      background: #f6f8f5;
+      color: var(--forest-900);
+    }
+    .architecture figcaption { margin-bottom: 14px; }
+    .architecture figcaption h3 { font-size: clamp(19px, 2vw, 24px); margin: 0 0 5px; }
+    .architecture p { margin: 0; line-height: 1.65; }
+    .architecture figcaption p { color: #3d5348; }
+    .architecture-flow {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 26px;
+    }
+    .architecture-stage {
+      position: relative;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #91a4bb;
+      border-top: 4px solid #345e86;
+      border-radius: 12px;
+      background: #f0f6fc;
+      overflow-wrap: anywhere;
+    }
+    .architecture-stage:nth-child(2) { background: #f2effa; border-color: #9987ba; border-top-color: #6a4e90; }
+    .architecture-stage:nth-child(3) { background: #eaf7f1; border-color: #7ca797; border-top-color: #22725d; }
+    .architecture-stage:nth-child(4) { background: #fff5e7; border-color: #c2a179; border-top-color: #92501b; }
+    .architecture-stage + .architecture-stage::before {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: calc(100% + 4px);
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: 900;
+      color: #365348;
+    }
+    .architecture-stage .architecture-layer { font-size: 13px; font-weight: 800; color: #3d5348; }
+    .architecture-stage h4 { margin: 5px 0; font-size: 17px; line-height: 1.4; }
+    .architecture-stage p { font-size: 14px; }
+    .architecture-tech {
+      display: inline-block;
+      max-width: 100%;
+      margin-top: 9px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #fff;
+      color: #35443d;
+      font-size: 12px;
+    }
+    .architecture-notes:empty { display: none; }
+    .plain-prototype {
+      padding: 14px 18px;
+      border: 1px solid #d8b487;
+      border-left-width: 5px;
+      border-radius: 12px;
+      color: #483321;
+      background: #fff7eb;
+    }
+    .plain-prototype h4 { margin: 0 0 4px; font-size: 17px; }
+    .plain-prototype p { margin: 0; line-height: 1.65; }
+    .architecture-notes { display: grid; gap: 7px; margin: 14px 0 0; }
+    .architecture-notes p { padding: 8px 11px; border-left: 3px solid #647f75; background: #fff; font-size: 14px; }
+    .architecture-notes strong { margin-right: 0.55em; }
+    @media (max-width: 800px) {
+      .architecture-flow { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+      .architecture-stage + .architecture-stage::before {
+        content: "↓";
+        top: auto;
+        bottom: calc(100% + 1px);
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        line-height: 21px;
+      }
+    }
     .plain-cards-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -890,7 +973,7 @@
         </div>
         <h1>從<span class="orange-accent">對話</span>到<span class="orange-accent">行動</span>：<br>Codex AI Agent<br>教師實作工作坊</h1>
         <p class="hero-desc">
-          我們以 5 個真實教室專案為藍本，把教材精簡拆頁成 <strong>19 張教室大字簡報圖卡</strong>（每張只講一個焦點、後排也一眼看清），並採「<strong>5 分鐘先做出極速原型（越快越好）→ 再疊加老師教室真正要的功能</strong>」節奏，帶每位老師輕鬆上手 Agent 開發！
+          從 5 個真實教室專案認識 AI Agent。網頁提供完整版架構圖、白話說明與 19 張大字圖卡。<strong>工作坊現場只做能跑通核心流程的最小原型。</strong>
         </p>
 
         <div class="hero-stats">
@@ -922,8 +1005,8 @@
       <div class="section-head">
         <div>
           <div class="section-kicker">FOUR CORE PILLARS</div>
-          <h2 class="section-title">四大課程主軸 ×「先極速原型，再加功能」教學法</h2>
-          <p class="section-sub">每張原理圖卡只講 3 塊積木、每張微實作圖卡分兩拍走，讓沒寫過程式的老師 5 分鐘內就有成就感。</p>
+          <h2 class="section-title">四大課程主軸</h2>
+          <p class="section-sub">從教室情境了解工具如何運作，再挑最基本的流程，動手做出第一個能用的版本。</p>
         </div>
       </div>
 
@@ -936,24 +1019,24 @@
         <div class="pillar-card accent-blue">
           <div class="pillar-num">02</div>
           <h3>使用工具：檔案處理與 MCP 串接</h3>
-          <p>搭配圖卡 04–05（screen-recorder）實戰本機檔案與工具操作，5 分鐘出原型再加自選功能。</p>
+          <p>搭配圖卡 04–05（screen-recorder）實戰本機檔案與工具操作，做出能錄螢幕並下載影片的原型。</p>
         </div>
         <div class="pillar-card accent-brown">
           <div class="pillar-num">03</div>
           <h3>建立技能：Skills 與工作流程</h3>
-          <p>搭配圖卡 06–07（MicInterpreter）導入 <code>project-workflow-skills</code>，體驗詞彙表與一鍵自動冒煙測試。</p>
+          <p>搭配圖卡 06–07（MicInterpreter）導入 <code>project-workflow-skills</code>，實作真人收音的雙行字幕原型。</p>
         </div>
         <div class="pillar-card accent-orange">
           <div class="pillar-num">04</div>
           <h3>教學應用：備課、教材與行政實作</h3>
-          <p>搭配圖卡 08–13（SOIL-Class、InterAct、線上教室）練設計先行、Fork 安全微調與鄰座跨機接力！</p>
+          <p>搭配圖卡 08–13（SOIL-Class、InterAct、線上教室）練習發圖與回傳、小幅調整開源工具，以及接通兩人視訊。</p>
         </div>
       </div>
 
       <div class="rhythm-banner">
         <div>
-          <div style="font-size:18px; font-weight:900; color:var(--forest-900);">⚡ 本次工作坊核心微實作原則：<strong>先做出最小原型（越快越好）→ 再疊加老師要的功能</strong></div>
-          <div style="font-size:14.5px; color:var(--muted); margin-top:4px;">不要求學員一開始就寫完長篇規格書——先用 1 句話 5 分鐘看到畫面動起來，再照自己的課堂需求一項一項「加功能」並記錄在 <code>TODO.md / PROGRESS.md</code>！</div>
+          <div style="font-size:18px; font-weight:900; color:var(--forest-900);">⚡ 本次工作坊核心微實作原則：<strong>先做出能跑通核心流程的最小原型</strong></div>
+          <div style="font-size:14.5px; color:var(--muted); margin-top:4px;">先用一句話說清楚要做什麼，測試最重要的操作。延伸功能可留在 TODO.md，課後依需求再做。</div>
         </div>
         <button class="btn btn-orange" onclick="openLightbox(4)">查看「圖卡 04 三拍節奏」→</button>
       </div>
@@ -978,7 +1061,7 @@
             <button class="filter-btn" onclick="filterCards('intro', this)">導覽心法（01–04）</button>
             <button class="filter-btn" onclick="filterCards('arch', this)">原理拆解（5）</button>
             <button class="filter-btn" onclick="filterCards('mvp', this)">Step 1 原型（5）</button>
-            <button class="filter-btn" onclick="filterCards('addon', this)">Step 2 加功能（4）</button>
+            <button class="filter-btn" onclick="filterCards('addon', this)">課後延伸（4）</button>
             <button class="filter-btn" onclick="filterCards('schedule', this)">流程（19）</button>
           </div>
           <div class="viewer-nav-group">
@@ -1007,7 +1090,7 @@
         <div>
           <div class="section-kicker">HANDS-ON PROMPT KIT &amp; GUIDE</div>
           <h2 class="section-title">🧰 學員實作操作手冊 &amp; Prompt 指令包</h2>
-          <p class="section-sub">上課直接照這裡操作！先學會 3 句萬用口令，再切換下方 5 個實作分頁一鍵複製「5 分鐘極速原型」與「單一加功能」指令貼給 Codex。</p>
+          <p class="section-sub">切換專案分頁，複製最小原型指令貼給 Codex。課後可再選用延伸指令。</p>
         </div>
       </div>
 
@@ -1056,7 +1139,7 @@
         <div>
           <div class="section-kicker">PLAIN-LANGUAGE PROJECT WALKTHROUGH</div>
           <h2 class="section-title">📖 五大專案白話解析（零程式基礎也看得懂）</h2>
-          <p class="section-sub">不用死背專有名詞！點選下方任一個專案，我們直接順著教室情境，用白話把「它怎麼運作」、「為什麼這樣設計」以及「圖卡裡那些英文名詞在做什麼」一次講清楚。</p>
+          <p class="section-sub">選一個專案，先看完整版的架構圖，再用具體的教室例子讀懂每個環節。每頁也列出當天只需做到哪一步。</p>
         </div>
       </div>
 
@@ -1074,7 +1157,7 @@
         <div>
           <div class="section-kicker">FULL-DAY SCHEDULE · 2027/01/27 (三)</div>
           <h2 class="section-title">工作坊當日流程（09:00 – 16:10）</h2>
-          <p class="section-sub">完整對齊四大課程主軸與 14 張教學圖卡，點擊右側膠囊即可立即放大對應圖卡。</p>
+          <p class="section-sub">可點選各時段的按鈕，查看對應的圖卡。</p>
         </div>
       </div>
 
@@ -1099,7 +1182,7 @@
           <ul class="check-list">
             <li>
               <span class="check-icon">✓</span>
-              <div><strong>自備個人筆記型電腦（Windows 或 macOS）</strong><br><span style="color:var(--muted); font-size:14px;">本工作坊為全程實作課程，請攜帶筆電與充電器；所有微實作原型皆可雙擊 HTML 在本機瀏覽器開啟。</span></div>
+              <div><strong>自備個人筆記型電腦（Windows 或 macOS）</strong><br><span style="color:var(--muted); font-size:14px;">本工作坊為全程實作課程，請攜帶筆電與充電器；請先準備可用的 Chrome 或 Edge，並依各專案的實作指令開啟原型。</span></div>
             </li>
             <li>
               <span class="check-icon">✓</span>
@@ -1119,15 +1202,15 @@
           <h3>💬 常見 Q&amp;A</h3>
           <div class="qa-item">
             <div class="qa-q">Q1：完全沒寫過程式，真的能 5 分鐘做出原型嗎？</div>
-            <div class="qa-a">可以！我們把第一拍刻意壓縮到只講「1 個畫面＋1 個動作」，先讓 Codex 產出能跑的單檔 HTML 原型，老師看到畫面動起來後，再用白話文一步步加功能。</div>
+            <div class="qa-a">可以！我們把第一拍刻意壓縮到只講「1 個畫面＋1 個動作」，先讓 Codex 產出能跑的單檔 HTML 原型，老師看到畫面動起來後，親自操作一次來確認結果。</div>
           </div>
           <div class="qa-item">
-            <div class="qa-q">Q2：需要另外購買 Gemini API Key 或租用雲端主機嗎？</div>
-            <div class="qa-a">完全不需要！複雜的 API、Tunnel、Supabase 與 WebRTC 留在原理拆解圖卡看懂即可，課堂微實作全程純本機零額外費用。</div>
+            <div class="qa-q">Q2：練習錄影、字幕、推圖與兩人視訊，需要先部署完整版嗎？</div>
+            <div class="qa-a">這四項練習可以先在瀏覽器驗證核心流程。InterAct 則使用既有系統練習調整工具列，依實作指令準備教師端。</div>
           </div>
           <div class="qa-item">
-            <div class="qa-q">Q3：為什麼最後要安排「鄰座跨機接力賽」？</div>
-            <div class="qa-a">因為把記憶寫進 <code>PROGRESS.md</code> 與交接 Prompt 後，隔壁老師的電腦也能無縫接手幫你的工具加新功能——這正是 Agent 專案思維最有感的一刻！</div>
+            <div class="qa-q">Q3：做出最小原型後，可以怎麼繼續？</div>
+            <div class="qa-a">先把已驗證的操作記到 <code>PROGRESS.md</code>，把想加的功能留在 TODO.md，之後可以自己接著做，也可以交給同事。</div>
           </div>
         </div>
       </div>
@@ -1201,7 +1284,7 @@
         num: '01', cat: 'intro', pill: '圖卡 01 / 19', badge: '開場導覽', tag: '五大專案總覽', tagClass: 'badge-blue',
         img: './png/01_五大專案總覽.png', file: '01_五大專案總覽.png',
         title: '用 AI Agent 解決教室痛點：五大專案一次看懂',
-        note: '一張圖卡看懂五個真實教室專案（螢幕錄影、五語口譯、雙向推圖畫畫、InterAct 瀏覽列改造、2 人線上開會），並點出今日「拆原理 → 極速原型 → 自由疊加功能」的實作節奏！'
+        note: '一張圖卡看懂五個真實教室專案（螢幕錄影、五語口譯、雙向推圖畫畫、InterAct 瀏覽列改造、2 人線上開會），接著從完整版原理看起，當天練習做出最小原型。'
       },
       {
         num: '02', cat: 'intro', pill: '圖卡 02 / 19', badge: '核心心法 1', tag: '告別 Vibe Coding', tagClass: 'badge-brown',
@@ -1337,11 +1420,11 @@
 
     const AGENDA_ITEMS = [
       { time: '09:00 – 10:15', slideIdx: 1, label: '主軸 1 · 圖卡 01–04', title: '認識 AI Agent：邏輯、記憶檔與「極速原型」節奏', desc: '確認筆電與 ChatGPT 付費版 Codex 環境；用大字圖卡 01–04 看懂五大專案、4 份記憶檔與三拍實作法。' },
-      { time: '10:25 – 11:50', slideIdx: 5, label: '主軸 2 · 圖卡 05–07', title: '使用工具：檔案處理、MCP × 螢幕錄影實作', desc: '拆解 screen-recorder 原理，5 分鐘先做出能錄螢幕並下載影片的原型，再後續加上圓形鏡頭、音量條或倒數功能！' },
+      { time: '10:25 – 11:50', slideIdx: 5, label: '主軸 2 · 圖卡 05–07', title: '使用工具：檔案處理、MCP × 螢幕錄影實作', desc: '看懂錄影原理，做出能錄螢幕並下載影片的原型。' },
       { time: '11:50 – 13:00', slideIdx: 0, label: '午間休息', title: '午餐與自由交流（視經費核定狀況提供或自理）', desc: '輕鬆分享上午做出的第一個教學原型，講師協助個別環境與實作問題。' },
-      { time: '13:00 – 14:20', slideIdx: 8, label: '主軸 3 · 圖卡 08–10', title: '建立技能：Skills 工作流 × 即時語音字幕', desc: '拆解 MicInterpreter，5 分鐘做出真人收音雙行字幕原型後，疊加學科專有名詞表與一鍵自動冒煙測試。' },
-      { time: '14:30 – 15:20', slideIdx: 11, label: '主軸 4 · 圖卡 11–15', title: '教學應用：SOIL-Class 雙向推圖畫畫 × InterAct 瀏覽列改造', desc: '先做「老師推圖出題 → 學生畫畫回傳」雙向原型，再加 QR Code 與放大講評；接著實際安裝 InterAct 改造成懸浮瀏覽列！' },
-      { time: '15:20 – 16:10', slideIdx: 16, label: '主軸 4 · 圖卡 16–19', title: '壓軸實戰：2 人線上開會原型 × 疊加螢幕分享與跨機接力', desc: '先 5 分鐘用純 WebRTC 做出 2 人視訊開會原型，再疊加螢幕分享／聊天室，並產出交接 Prompt 與鄰座體驗跨機升級！' }
+      { time: '13:00 – 14:20', slideIdx: 8, label: '主軸 3 · 圖卡 08–10', title: '建立技能：Skills 工作流 × 即時語音字幕', desc: '看懂五語口譯架構，現場做出真人收音的雙行字幕原型。' },
+      { time: '14:30 – 15:20', slideIdx: 11, label: '主軸 4 · 圖卡 11–15', title: '教學應用：SOIL-Class 雙向推圖畫畫 × InterAct 瀏覽列改造', desc: '驗證一張圖能從老師端送到學生端，畫記能回到老師端。接著在 InterAct 練習一處工具列小改動。' },
+      { time: '15:20 – 16:10', slideIdx: 16, label: '主軸 4 · 圖卡 16–19', title: '實作兩人線上開會原型', desc: '交換連線資訊，讓兩個瀏覽器視窗接通視訊，確認可以互相看見或聽見。' }
     ];
 
     function esc(s) {
@@ -1560,12 +1643,12 @@
         repo: 'screen-recorder',
         cardIdx: 6,
         title: '螢幕錄影工具（先能錄影，後續再加圓形鏡頭）',
-        goal: '免安裝 FFmpeg 與任何套件，5 分鐘內做出真正能錄螢幕＋下載影片的純網頁原型，再逐步加上老師鏡頭與音量條！',
+        goal: '用瀏覽器錄一小段畫面，下載後播放確認。',
         steps: [
           '在桌面建立資料夾（如 <code>01-recorder</code>），用 Codex 開啟並先貼「① 開工建骨架」。',
           '複製右側 <strong>Step 1 極速原型 Prompt</strong> 貼給 Codex，產出單檔 <code>index.html</code>。',
           '雙擊打開 <code>index.html</code>，按「開始錄影」選一個視窗錄 5 秒再按停止，確認自動下載影片且能在頁面上回放！',
-          '真的錄出影片了！接著從下方 4 個升級功能中（如「📷 疊加圓形老師鏡頭」）任選 1～2 個貼給 Codex，最後貼「② 收工寫進度」。'
+          '播放剛下載的影片，確認畫面有錄到。原型能用後，貼「② 收工寫進度」。'
         ],
         tip: '瀏覽器原生錄影預設產出 <code>.webm</code> 影片檔（Chrome／Edge 都能直接播放）；選螢幕時勾選「同時分享系統音訊」就能連投影片聲音一起錄進去！',
         mvpPrompt: '請幫我做一個單檔純 HTML（index.html）螢幕錄影原型：按下「開始錄影」可以選擇整個螢幕或指定視窗開始錄製（並同時錄進麥克風聲音），按下「停止錄影」就自動下載影片檔，同時在頁面上顯示播放器讓我立刻回放確認。越快能錄出影片越好！',
@@ -1581,7 +1664,7 @@
         repo: 'MicInterpreter',
         cardIdx: 9,
         title: '即時語音雙行字幕（真人收音 ＋ 詞彙表 ＋ 冒煙測試）',
-        goal: '免買 API Key，直接開啟筆電麥克風聽老師說話即時出字幕，再疊加課堂專有名詞表與自動冒煙測試！',
+        goal: '開啟麥克風說一句話，確認網頁出現雙行字幕。',
         steps: [
           '建立資料夾（如 <code>02-subtitle</code>），貼入「① 開工建骨架」。',
           '複製右側 <strong>Step 1 極速原型 Prompt</strong> 貼給 Codex，產出即時語音辨識字幕原型（可請 Codex 順手用本機 <code>localhost</code> 開啟以確保 Chrome 麥克風授權穩定）。',
@@ -1628,7 +1711,7 @@
           '下載專案：在終端機執行 <code>git clone https://github.com/chunyifish/InterAct.git</code>（或開啟講師事先準備好的專案資料夾），用 Codex 打開該資料夾。',
           '複製右側 <strong>Step 1 Prompt</strong> 貼給 Codex，請它依 <code>README.md / AGENTS.md</code> 協助安裝套件並在本機啟動，先親眼看到原版 InterAct 佔滿版面的樣子。',
           '確認原版跑通後，請 Codex 找出主控台 UI 所在的檔案，接著貼上「<strong>📐 改造成細長瀏覽列</strong>」指令進行精準版面改造！',
-          '畫面變清爽後，可再疊加「收合小膠囊」、「頂／底停靠」或「閒置半透明」，最後請 Codex 跑 <code>git diff</code> 確認沒有誤動任何業務邏輯！'
+          '完成工具列的小改動後，確認仍能開題、作答與查看結果，再用 <code>git diff</code> 查看變更。'
         ],
         tip: '實戰小技巧：若研習現場網路較慢，講師可預先提供已下載好 <code>node_modules</code> 的專案資料夾，學員一打開就能直接啟動 InterAct 並進入「叫 Codex 改瀏覽列」的精華環節！',
         mvpPrompt: '請幫我讀取這個 InterAct 專案的 README.md 與 AGENTS.md，協助安裝相依套件並在本機啟動起來（若環境缺少變數請先讓我能在本機預覽講師端介面）。\n啟動後先「禁止修改任何檔案」，用白話文告訴我：原本佔據太多螢幕空間的主控台／功能按鈕版面是寫在哪幾個檔案？',
@@ -1644,7 +1727,7 @@
         repo: 'codex-online-classroom-guide',
         cardIdx: 17,
         title: '2 人線上視訊開會（WebRTC ＋ 鄰座跨機接力）',
-        goal: '免架伺服器 5 分鐘體驗親手做出「2 人視訊開會」原型，再疊加螢幕分享、聊天室並寫交接 Prompt 給鄰座升級！',
+        goal: '讓兩個瀏覽器視窗接通視訊，確認至少一種影音能傳到另一端。',
         steps: [
           '建立資料夾（如 <code>05-meeting</code>），貼上右側 <strong>Step 1 極速原型 Prompt</strong> 做出 2 人視訊開會單檔 HTML。',
           '<strong>單機 3 分鐘自測法</strong>：在自己電腦同時開 2 個瀏覽器分頁，分頁 A 按「建立邀請碼」複製貼給分頁 B → 分頁 B 產生「回應碼」貼回分頁 A → 立刻看到雙方視訊連通！',
@@ -1712,7 +1795,7 @@
 
           <div class="beat-box beat-lime">
             <div class="beat-head">
-              <span>➕ Step 2 · 原型會動後，任選功能一鍵複製疊加！</span>
+              <span>課後延伸 · 依需要選用</span>
               <span style="font-size:12px; color:#2b6a1e;">一次只加 1 個最穩</span>
             </div>
             <div class="addon-prompt-grid">
@@ -1748,9 +1831,41 @@
         repo: 'screen-recorder',
         cardIdx: 5,
         labIdx: 0,
-        oneLiner: '把老師的筆電變成一座「迷你導播室」——邊講課、邊壓成影片，按下停止那一秒就拿到 MP4！',
-        howItWorks: '平常我們做的 HTML 網頁只能在瀏覽器裡開，所以這個專案幫網頁穿上一件叫 <strong>Electron</strong> 的外殼外套，讓它變成雙擊就能開的 Windows 桌面程式，還能用快捷鍵控制。當老師按下錄影時，畫面按鈕會透過內部的對講機（<strong>IPC</strong>）通知後台，把錄到的螢幕畫面跟麥克風聲音，一路送進內建的影音萬用轉檔刀（<strong>FFmpeg</strong>），一邊錄就一邊即時壓成大家都能播的 <strong>MP4（H.264 畫面＋AAC 聲音）</strong>，需要時還能在角落疊上圓形老師鏡頭（<strong>PiP 子母畫面</strong>）。',
-        whyDesigned: '很多免費錄影軟體都是「錄完一整節 50 分鐘，最後才開始慢慢轉檔」，不只下課等很久，電腦一當機整堂課就白錄了！改成「邊錄邊轉」就能按下停止秒拿影片；而且完全跑在老師自己筆電裡（<strong>純本機</strong>），不用連網、也不用花錢買任何 AI 帳號。',
+        prototype: "選一個螢幕或視窗，錄一小段，再下載並播放影片。",
+        architecture: {
+          "title": "螢幕錄影程式架構",
+          "scope": "完整版 · Windows 桌面錄影程式。沿著箭頭看一段課堂錄影怎麼變成影片。",
+          "stages": [
+            [
+              "畫面與聲音",
+              "選要錄的內容",
+              "老師選螢幕或視窗，也可打開麥克風和鏡頭。",
+              "螢幕擷取／麥克風"
+            ],
+            [
+              "操作",
+              "把錄影指令交給程式",
+              "按下錄影或停止，桌面程式把指令交給錄影的部分。",
+              "Electron／IPC"
+            ],
+            [
+              "處理",
+              "邊錄邊做成影片",
+              "程式一邊接收畫面和聲音，一邊壓成影片。需要時可在角落加老師的鏡頭。",
+              "FFmpeg／PiP"
+            ],
+            [
+              "結果",
+              "在自己的電腦取得 MP4",
+              "按停止後，程式把影片收尾並存到選定的位置。",
+              "MP4／本機檔案"
+            ]
+          ],
+          "notes": []
+        },
+        oneLiner: '把老師的筆電變成一座「迷你導播室」——邊講課、邊壓成影片，按下停止後就能在自己的電腦找到 MP4。',
+        howItWorks: "例如老師要錄一段解題示範，先選 PowerPoint 視窗和麥克風，再按錄影。這時老師照常講課，程式一邊收畫面和聲音，一邊把它們合成同一段影片。按停止後，打開存檔資料夾就能播放 MP4。圖上的 Electron 是讓操作畫面能在 Windows 上獨立開啟的工具，FFmpeg 是負責製作影片的工具。",
+        whyDesigned: '很多免費錄影軟體都是「錄完一整節 50 分鐘，最後才開始慢慢轉檔」，不只下課等很久，電腦一當機整堂課就白錄了！改成「邊錄邊轉」可縮短按下停止後的等待時間；而且完全跑在老師自己筆電裡（<strong>純本機</strong>），不用連網、也不用花錢買任何 AI 帳號。',
         teacherTakeaway: '老師完全不用懂 FFmpeg 指令怎麼打！只要像這個專案附的「實作說明.md」一樣，把「要錄哪裡、按鈕怎麼操作、停下來要拿到什麼檔案」講清楚，技術細節全交給 AI。'
       },
       {
@@ -1758,9 +1873,46 @@
         repo: 'MicInterpreter',
         cardIdx: 8,
         labIdx: 1,
+        prototype: "開啟麥克風，對著它說一句話，確認網頁顯示雙行字幕。",
+        architecture: {
+          "title": "五語口譯程式架構",
+          "scope": "完整版 · MicInterpreter 五語口譯。沿著箭頭看老師的聲音怎麼變成畫面上的字幕和手機裡的譯音。",
+          "stages": [
+            [
+              "聲音",
+              "老師對麥克風說話",
+              "電腦持續收到一小段一小段的聲音。",
+              "Windows／麥克風"
+            ],
+            [
+              "送出",
+              "桌面程式把聲音送去翻譯",
+              "可附上人名和學科用語，讓翻譯知道這堂課的用詞。",
+              "課堂用語詞彙表"
+            ],
+            [
+              "雲端處理",
+              "把聲音轉成字幕與譯音",
+              "Google 的服務收到聲音，回傳選定語言的文字和聲音。",
+              "Gemini Live"
+            ],
+            [
+              "結果",
+              "講台看字幕，學生可用手機聽",
+              "字幕顯示在教室電腦。開啟手機口譯後，學生從臨時連結選語言。",
+              "Cloudflare Quick Tunnel"
+            ]
+          ],
+          "notes": [
+            [
+              "兩條顯示路徑",
+              "教室電腦可直接顯示字幕。開啟手機功能時，臨時通道才會把字幕和譯音轉送給學生。"
+            ]
+          ]
+        },
         oneLiner: '替教室請了一位「同聲傳譯員」——看你的專有名詞小抄即時翻五語，還自帶開課前自動健檢！',
-        howItWorks: '老師對著筆電麥克風講中文，程式會先帶上你事先寫好的學科專有名詞小抄（<strong>Glossary 詞彙表</strong>），把聲音送去雲端的即時語音翻譯引擎（<strong>Gemini Live</strong>），一兩秒內就能在老師銀幕底端跑出兩行不擋簡報的字幕。如果台下有外籍生想用手機聽母語，程式會幫你開一扇免租主機的臨時傳送門（<strong>Cloudflare Quick Tunnel</strong>），把筆電變成一個 QR Code，學生一掃就能選中英日越泰五語收聽，下課關掉門就消失。',
-        whyDesigned: '兩個很務實的保護設計：第一，呼叫雲端 AI 要刷你的個人通行記帳卡（<strong>API Key 金鑰</strong>），所以程式會把金鑰加密鎖在老師自己電腦裡，絕不傳到公開網站；第二，每次請 AI 加新功能最怕「修了字幕卻把口譯弄壞」，所以作者叫 AI 順手寫了<strong>冒煙測試（Smoke Test）</strong>——就像家電出廠插電 10 秒看會不會冒煙，改完一鍵確認核心功能沒壞！',
+        howItWorks: "例如老師說「請翻到第三頁」，電腦先收音，再把聲音送給 Google 的翻譯服務。譯文回到講台電腦，就能在畫面上顯示。老師若開啟手機口譯，學生可以用臨時連結選日文，手機便會顯示譯文和播放日文譯音。詞彙表就像先告訴口譯員「這堂課會遇到哪些人名和術語」。",
+        whyDesigned: '兩個很務實的保護設計：第一，呼叫雲端 AI 要刷你的個人通行記帳卡（<strong>API Key 金鑰</strong>），所以老師選擇記住金鑰時，程式會用目前的 Windows 帳戶加密並存在電腦裡；第二，每次請 AI 加新功能最怕「修了字幕卻把口譯弄壞」，所以作者叫 AI 順手寫了<strong>冒煙測試（Smoke Test）</strong>——就像家電出廠插電 10 秒看會不會冒煙，改完一鍵確認核心功能沒壞！',
         teacherTakeaway: '課堂微實作我們用 Chrome／Edge 內建免費的語音小耳朵（<strong>Web Speech API</strong>）免花錢先做出真人收音雙行字幕原型；以後真的要升級成五語口譯，再請 Codex 換接雲端翻譯即可。'
       },
       {
@@ -1768,9 +1920,50 @@
         repo: 'SOIL-Class',
         cardIdx: 11,
         labIdx: 2,
+        prototype: "開教師頁和學生頁，發一張圖、畫一筆、送出，確認老師端看得到。",
+        architecture: {
+          "title": "師生推圖與畫記回傳架構",
+          "scope": "完整版 · 工作坊介紹的 SOIL-Class。先看老師如何發圖，再看學生作品怎麼回到老師手上。",
+          "stages": [
+            [
+              "教師端",
+              "選圖或截圖",
+              "老師可以直接從正在播放的教材擷取要讓學生看的畫面。",
+              "教師電腦"
+            ],
+            [
+              "課堂主機",
+              "把圖片送到同一間教室",
+              "老師電腦提供加入頁，也負責在師生裝置間轉交圖片與作答。",
+              "Express／Socket.IO"
+            ],
+            [
+              "學生端",
+              "打開圖片並畫記",
+              "學生用手機瀏覽器加入，在圖上圈出重點或畫出自己的想法。",
+              "手機瀏覽器"
+            ],
+            [
+              "回傳結果",
+              "老師看到全班的作品",
+              "學生按送出，課堂主機將畫記轉回教師端，讓老師挑選作品講評。",
+              "即時作品牆"
+            ]
+          ],
+          "notes": [
+            [
+              "作品回傳",
+              "學生手機 → 老師電腦上的課堂主機 → 教師作品牆。"
+            ],
+            [
+              "連線怎麼走",
+              "可走 Cloudflare 通道，另有 localhost.run 備用通道。師生裝置若在同一個可互通的區域網路上，也可直接連到老師電腦。AI 出題和歸納簡答是選用功能。"
+            ]
+          ]
+        },
         oneLiner: '老師筆電直接變身「免租費的課堂互動主機」——隨截隨出題，還幫教室網路買了三重保險！',
-        howItWorks: '上課不管在放 PPT、PDF 還是網頁，按下 <strong>Alt+A</strong> 截一塊畫面下來，老師的筆電裡藏了一個迷你課堂伺服器（<strong>Express</strong> 負責把網頁發給學生，<strong>Socket.IO</strong> 像雙向即時對講機，讓老師電腦跟全班手機不到 1 秒同步畫面）。如果有填 AI 金鑰，它可以看圖出題或歸納簡答；就算沒有 AI，也能直接把圖片推給全班在手機上畫畫再傳回老師大銀幕！開發前作者還先寫了一份裝潢風格板（<strong>DESIGN.md</strong>），讓字體跟配色在投影幕上清楚又好看。',
-        whyDesigned: '教室現場最怕兩件事——「備課沒時間事前建題庫」與「上課突然連不上網」！所以作者設計了<strong>三層斷網備援</strong>：平常走免費的 <strong>Cloudflare 傳送門</strong>；萬一它塞車限流，自動切去第二條備用通道（<strong>localhost.run</strong>）；就算學校對外網路全斷，只要師生連到同一台教室 Wi-Fi（<strong>LAN 區網直連</strong>），一樣能在教室內互傳不冷場！',
+        howItWorks: "例如老師截取一張三角形題目，請全班在圖上圈出高的位置。老師電腦把同一張圖發給所有學生，學生各自在手機上畫記。有人送出時，畫記會先回到老師電腦上負責收件的程式，再出現在教師作品牆。圖上的 Socket.IO 就是幫教師和學生網頁隨時收發這些更新的工具。",
+        whyDesigned: '教室現場最怕兩件事——「備課沒時間事前建題庫」與「上課突然連不上網」！所以作者設計了<strong>三層斷網備援</strong>：平常走免費的 <strong>Cloudflare 傳送門</strong>；遇到連線問題時，可改用第二條備用通道（<strong>localhost.run</strong>）；就算學校對外網路全斷，只要師生裝置在同一個可互通的區域網路上（<strong>LAN 區網直連</strong>），一樣能在教室內互傳不冷場！',
         teacherTakeaway: '跟 AI 設計課堂工具時，別只講「順利時要怎麼動」，更要把「沒網路、沒 AI 時怎麼退而求其次繼續上課」的想法一併交代給 Agent。'
       },
       {
@@ -1778,8 +1971,49 @@
         repo: 'InterAct',
         cardIdx: 14,
         labIdx: 3,
+        prototype: "先把既有系統跑起來，再只做授課工具列的一處小改動，確認仍能開題、作答並看到結果。",
+        architecture: {
+          "title": "InterAct 即時互動與工具列架構",
+          "scope": "完整版 · 既有開源互動教學系統。沿著箭頭看從老師開題、學生作答到老師收看結果。",
+          "stages": [
+            [
+              "教師端",
+              "從授課工具列開題",
+              "老師在簡報旁操作工具列，發布一題給同學。",
+              "桌面教師端"
+            ],
+            [
+              "同步與保存",
+              "把這一輪題目和作答送到對的人",
+              "雲端服務保存題目與回覆，並把有更新的消息送到相關裝置。",
+              "Supabase"
+            ],
+            [
+              "學生端",
+              "掃碼加入並送出作答",
+              "學生在手機上打開答題頁，選答案或輸入內容，再按送出。",
+              "學生答題頁"
+            ],
+            [
+              "教師端",
+              "收看回覆並繼續上課",
+              "學生答案回到雲端後，教師介面收到更新，老師可查看繳交狀態和結果。",
+              "教師端畫面"
+            ]
+          ],
+          "notes": [
+            [
+              "答案回傳",
+              "學生答題頁 → Supabase → 教師端畫面。"
+            ],
+            [
+              "工作坊改哪裡",
+              "練習把老師使用的授課工具列收小。驗收時再走一次開題、作答和查看結果，確認課堂流程照常運作。"
+            ]
+          ]
+        },
         oneLiner: '接手一間已經裝潢好的「大型智慧教室」——不動水電結構，只叫 AI 把太佔位的版面改成精巧瀏覽列！',
-        howItWorks: 'InterAct 是別位老師已經做好、功能非常龐大的開源互動系統（含 13 種題型、彈幕、AI 批改與 14 頁 Excel 報表）。因為要撐起全班存圖與名單同步，它接了一套現成的雲端資料庫大腦（<strong>Supabase</strong>）。我們不用從頭重寫，而是直接在 GitHub 上把它 <strong>Fork（整份影印一份到自己名下）</strong>，透過零件管家（<strong>pnpm</strong>）把所需積木裝好放進零件箱（<strong>node_modules</strong>），在本機跑起來後再請 Codex 幫我們局部客製。',
+        howItWorks: "例如老師開了一道選擇題。題目送到雲端後，學生手機會收到可以作答的通知。學生選了 B 並送出，雲端把答案記下來，老師端便能更新繳交人數或顯示結果。圖上的 Supabase 就是這套系統用來保存資料和轉送更新的雲端服務。畫面上的工具列只是老師開題和查結果的操作入口。",
         whyDesigned: '原版功能超強，但老師端主控台佔了太大塊螢幕，上課時容易遮住簡報！改造別人寫的大專案最怕 AI 亂改把原本功能弄壞，所以一定要走「先讀後改」：先叫 AI 讀專案規矩（<strong>AGENTS.md</strong>）找到畫面檔案，指定「只把大版面改成精巧瀏覽列、不准動原有邏輯」，改完再看程式碼版的 Word 追蹤修訂（<strong>git diff</strong>）確認安全無誤。',
         teacherTakeaway: '看到好用的開源工具不用自己重造輪子！學會「裝起來跑通 → 叫 AI 找對檔案 → 只微調那 10% 不順手的版面」，就是最高效的老師開發術。'
       },
@@ -1788,8 +2022,49 @@
         repo: 'codex-online-classroom-guide',
         cardIdx: 16,
         labIdx: 4,
+        prototype: "打開兩個瀏覽器視窗，交換連線資訊，確認兩邊能看到或聽到彼此。",
+        architecture: {
+          "title": "線上同步教學平台架構",
+          "scope": "完整版 · 全班雲端教室。沿著箭頭看師生怎麼進教室，以及影音、紀錄和附件由誰處理。",
+          "stages": [
+            [
+              "裝置端",
+              "老師開課，學生用瀏覽器加入",
+              "老師可分享鏡頭或教材，學生在手機或電腦上收看並參與。",
+              "PC／手機瀏覽器"
+            ],
+            [
+              "入口",
+              "把人帶到對的教室",
+              "網址先到雲端入口，入口送出網頁並把教室請求交給對應的服務。",
+              "Cloudflare Workers"
+            ],
+            [
+              "課堂與影音",
+              "一邊管教室，一邊轉送影音",
+              "每間教室有自己的課堂狀態與紀錄。影音交給轉送服務分發給其他人。",
+              "Durable Objects／Realtime SFU、TURN"
+            ],
+            [
+              "附件與語言",
+              "附件可回看，字幕可翻譯",
+              "附件功能啟用時可存放文件。字幕翻譯服務把上課文字轉成選定的語言。",
+              "Cloudflare R2／Gemini"
+            ]
+          ],
+          "notes": [
+            [
+              "影音另外走",
+              "鏡頭、麥克風與共享畫面經 WebRTC 傳送，影音轉送服務負責分發。開題、留言和課堂紀錄由教室服務處理。"
+            ],
+            [
+              "自架版本",
+              "若自行架設，會由 Node.js 處理教室請求，Go／Pion 負責轉送多人影音。這是另一種部署方式。"
+            ]
+          ]
+        },
         oneLiner: '從「2 人直接視訊」長到「全班線上教室」，並靠交接手冊讓換電腦、換老師也能無縫續開發！',
-        howItWorks: '兩個人要線上開會時，瀏覽器內建的 <strong>WebRTC</strong> 就像在兩台電腦間拉一條隱形視訊專線，只要先「交換名片」（<strong>Offer / Answer 邀請碼與回應碼</strong>）就能直接傳影像跟聲音，還能順便走同一條線傳文字聊天紙條（<strong>DataChannel</strong>，免後端）。但全班 30 人一起開鏡頭每台電腦會撐不住，所以完整版加了一座導播轉發中心（<strong>SFU</strong>），並支援本機自架，或用 <strong>Cloudflare 三樣雲端積木</strong>（<strong>Workers</strong> 跑程式、<strong>Durable Objects</strong> 當每間教室的點名管家、<strong>R2</strong> 存上課附件）上線。',
+        howItWorks: "例如老師在線上教室播放一段教材影片，學生同時在聊天室留言。大家看到的影像和聽到的聲音，會交給影音轉送服務分發。留言、教室狀態和課後紀錄由另一套教室服務處理。需要附件或翻譯時，才會請對應服務幫忙。圖上的 SFU 可以想成把老師送來的一份影音分送給多位同學的轉播站。",
         whyDesigned: '這麼大的專案很難在一台電腦上一次做完，換電腦常會環境裝不起來或忘記進度！所以這個專案最值得學的是它的<strong>跨機交接系統</strong>：在 README 放一段「給另一台電腦 AI 貼上的接手 Prompt」，搭配 <strong>PROGRESS.md</strong> 與 <strong>重建與排錯.md</strong>，換哪一台電腦都能無縫接棒繼續長大。',
         teacherTakeaway: '小白老師不需要一次挑戰 30 人雲端系統！我們先 5 分鐘做出「2 人線上視訊開會」原型，再把交接 Prompt 寫好傳給隔壁老師接手加螢幕分享與聊天室，馬上體會跨機接力的威力！'
       }
@@ -1808,11 +2083,10 @@
     function renderInlinePlainLinkHtml(slideIdx) {
       const pIdx = SLIDE_TO_PLAIN_IDX[slideIdx];
       if (pIdx === undefined) return '';
-      const p = PLAIN_PROJECTS[pIdx];
       return `
         <div class="inline-plain-link">
-          <span>📖 <strong>不懂圖卡上的技術名詞？</strong>看看這個專案的白話完整解析</span>
-          <button class="btn-copy" onclick="jumpToPlainGuide(${pIdx})">閱讀白話說明 ↓</button>
+          <span>看這個專案的架構圖和白話說明</span>
+          <button class="btn-copy" onclick="jumpToPlainGuide(${pIdx})">看架構圖 ↓</button>
         </div>
       `;
     }
@@ -1820,6 +2094,32 @@
     function jumpToPlainGuide(pIdx) {
       renderPlainGuide(pIdx);
       document.getElementById('plain-guide').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderArchitecture({ title, scope, stages, notes }) {
+      return `
+        <figure class="architecture" aria-labelledby="architecture-title">
+          <figcaption>
+            <h3 id="architecture-title">${esc(title)}</h3>
+            <p>${esc(scope)}</p>
+          </figcaption>
+          <ol class="architecture-flow" role="list">
+            ${stages.map(([layer, task, description, tech]) => `
+              <li class="architecture-stage">
+                <p class="architecture-layer">${esc(layer)}</p>
+                <h4>${esc(task)}</h4>
+                <p>${esc(description)}</p>
+                <span class="architecture-tech">${esc(tech)}</span>
+              </li>
+            `).join('')}
+          </ol>
+          <div class="architecture-notes">
+            ${notes.map(([label, description]) => `
+              <p><strong>${esc(label)}</strong>${esc(description)}</p>
+            `).join('')}
+          </div>
+        </figure>
+      `;
     }
 
     function renderPlainGuide(idx) {
@@ -1836,16 +2136,23 @@
           💡 一句話看懂 <code style="font-size:14.5px; background:#ffffff; padding:2px 8px; border-radius:6px; border:1px solid #d5e0d1; margin:0 4px;">${esc(p.repo)}</code>：${esc(p.oneLiner)}
         </div>
 
+        ${renderArchitecture(p.architecture)}
+
         <div class="plain-cards-grid">
           <div class="plain-story-card">
-            <h4>🧩 它在幕後到底是怎麼運作的？（白話講透技術名詞）</h4>
+            <h4>用一個上課情境讀懂這張圖</h4>
             <p>${p.howItWorks}</p>
           </div>
           <div class="plain-story-card why-card">
-            <h4>🎯 為什麼要這樣設計？（解決真實教室的什麼痛點）</h4>
+            <h4>這樣設計有什麼用？</h4>
             <p>${p.whyDesigned}</p>
           </div>
         </div>
+
+        <aside class="plain-prototype" aria-labelledby="prototype-title">
+          <h4 id="prototype-title">工作坊只做的最小原型</h4>
+          <p>${esc(p.prototype)}</p>
+        </aside>
 
         <div class="plain-takeaway">
           <div style="flex:1; min-width:260px;">
