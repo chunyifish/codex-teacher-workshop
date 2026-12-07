@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>從對話到行動：Codex AI Agent 教師實作工作坊｜國立臺北大學 師資培育中心</title>
+  <style>
+    :root {
+      --bg-base: #faf9f5;
+      --surface: #ffffff;
+      --surface-soft: #f3f7ef;
+      --forest-900: #0b3d24;
+      --forest-800: #0d5230;
+      --forest-700: #1b643e;
+      --forest-border: #205c3b;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --orange-border: #fdba74;
+      --lime: #9be242;
+      --lime-soft: #f4fbe9;
+      --lime-border: #9fd468;
+      --blue: #1c64dc;
+      --blue-soft: #eff6ff;
+      --blue-border: #9cc3f5;
+      --brown: #5e3f21;
+      --brown-soft: #fcf8f1;
+      --brown-border: #d5bfa6;
+      --ink: #173022;
+      --muted: #516459;
+      --line: #d6e0d2;
+      --shadow-sm: 0 4px 16px rgba(13, 61, 36, 0.06);
+      --shadow-md: 0 14px 36px rgba(13, 61, 36, 0.10);
+      --shadow-lg: 0 24px 60px rgba(11, 61, 36, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 92% 4%, rgba(251, 146, 60, 0.14) 0%, rgba(251, 146, 60, 0) 30%),
+        radial-gradient(circle at 8% 28%, rgba(167, 217, 130, 0.18) 0%, rgba(167, 217, 130, 0) 28%),
+        linear-gradient(180deg, #fbfaf6 0%, #f4f8f1 48%, #edf4e7 100%);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    code, pre { font-family: "Consolas", "Cascadia Code", "Microsoft JhengHei", monospace; }
+
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 250, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 70px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-divider { width: 1.5px; height: 22px; background: #c5d4c0; }
+    .brand-sub { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14.5px; font-weight: 700; color: var(--muted); }
+    .nav-links a:hover { color: var(--forest-800); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 10px 20px;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--forest-800); color: #ffffff; box-shadow: 0 6px 18px rgba(13, 82, 48, 0.20); }
+    .btn-orange { background: var(--orange); color: #ffffff; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.22); }
+    .btn-secondary { background: var(--surface); color: var(--forest-800); border-color: #c2d4be; }
+
+    /* Hero */
+    .hero { padding: 48px 0 56px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.24fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--orange-border);
+      color: #9a3412;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 900;
+      color: var(--forest-900);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+    }
+    .hero h1 .orange-accent { color: var(--orange); }
+    .hero-desc { margin-top: 16px; font-size: 16.5px; color: var(--muted); line-height: 1.75; }
+    .hero-stats { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 9px; }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--forest-900);
+    }
+    .hero-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .poster-frame {
+      background: var(--surface);
+      border: 2px solid #d7cbbd;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .poster-frame:hover { transform: translateY(-4px); box-shadow: 0 28px 66px rgba(11, 61, 36, 0.20); }
+    .poster-frame img { width: 100%; display: block; border-radius: 13px; border: 1px solid #ece5db; }
+    .poster-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 6px 3px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    .zoom-tag {
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      color: #9a3412;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .section-kicker {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-title { font-size: clamp(24px, 3vw, 34px); font-weight: 900; color: var(--forest-900); line-height: 1.25; }
+    .section-sub { font-size: 16px; color: var(--muted); margin-top: 6px; max-width: 720px; }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pillar-card.accent-green { border-top: 4px solid var(--forest-800); }
+    .pillar-card.accent-blue { border-top: 4px solid var(--blue); }
+    .pillar-card.accent-brown { border-top: 4px solid var(--brown); }
+    .pillar-card.accent-orange { border-top: 4px solid var(--orange); }
+    .pillar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--forest-800);
+      font-weight: 900;
+      font-size: 14.5px;
+    }
+    .pillar-card h3 { font-size: 17.5px; font-weight: 800; color: var(--forest-900); }
+    .pillar-card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Prototype Rhythm Banner */
+    .rhythm-banner {
+      margin-top: 22px;
+      background: linear-gradient(120deg, #fff8f0 0%, #f4fbe9 100%);
+      border: 1.8px solid var(--orange-border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .rhythm-banner strong { color: #9a3412; }
+
+    /* Filter Bar */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active { background: var(--forest-800); color: #ffffff; border-color: var(--forest-800); }
+
+    /* Compact Filmstrip Browser Bar Layout for 20 Cards */
+    .viewer-shell {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .viewer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e4ece1;
+    }
+    .viewer-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .viewer-counter {
+      font-family: "Consolas", monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--forest-900);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 13px;
+    }
+    .viewer-stage {
+      display: grid;
+      grid-template-columns: 1.32fr 0.92fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .filmstrip-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #e4ece1;
+    }
+    .strip-arrow {
+      width: 34px;
+      height: 76px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--forest-900);
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .strip-arrow:hover { background: #e6f0e1; }
+    .filmstrip {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 4px 2px 6px;
+      flex: 1;
+    }
+    .filmstrip::-webkit-scrollbar { height: 7px; }
+    .filmstrip::-webkit-scrollbar-thumb { background: #c5d6c0; border-radius: 999px; }
+    .strip-item {
+      width: 152px;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 5px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+    }
+    .strip-item:hover { transform: translateY(-2px); border-color: #a9c7a4; }
+    .strip-item.active {
+      background: #ffffff;
+      border-color: var(--orange);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.16);
+    }
+    .strip-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+      border: 1px solid #dce6d8;
+    }
+    .strip-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--forest-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 2px;
+    }
+    .strip-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    .stage-visual { display: flex; flex-direction: column; gap: 10px; }
+    .card-frame {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1.5px solid #cbd9c7;
+      background: #f5f9f2;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(13, 61, 36, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-frame:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(13, 61, 36, 0.14); }
+    .card-frame img { width: 100%; display: block; }
+    .card-frame-overlay {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(11, 61, 36, 0.88);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+    .stage-visual-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .file-link { font-family: "Consolas", monospace; font-weight: 700; color: var(--forest-700); text-decoration: underline; }
+
+    .stage-info { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
+    .stage-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .badge { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .badge-forest { background: var(--forest-800); color: #ffffff; }
+    .badge-orange { background: var(--orange); color: #ffffff; }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
+    .badge-lime { background: var(--lime-soft); color: #19471f; border: 1px solid var(--lime-border); }
+    .badge-brown { background: var(--brown-soft); color: var(--brown); border: 1px solid var(--brown-border); }
+
+    .stage-info h3 { font-size: 21px; font-weight: 900; color: var(--forest-900); line-height: 1.3; }
+    .note-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--forest-800);
+      border-radius: 0 12px 12px 0;
+      padding: 11px 14px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    /* Two-Beat Prompt Boxes for Practice Cards */
+    .beat-box {
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .beat-orange { background: var(--orange-soft); border: 1.5px solid var(--orange-border); }
+    .beat-lime { background: var(--lime-soft); border: 1.5px solid var(--lime-border); }
+    .beat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .beat-orange .beat-head { color: #9a3412; }
+    .beat-lime .beat-head { color: #19471f; }
+    .btn-copy {
+      background: var(--surface);
+      border: 1px solid #cbd9c7;
+      color: var(--forest-900);
+      border-radius: 8px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .btn-copy:hover { opacity: 0.85; }
+    .beat-box pre {
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: #263d30;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+
+    /* Participant Prompt Kit & Operation Manual */
+    .kit-universal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kit-mini-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kit-mini-card.warn-card {
+      background: #fffaf5;
+      border-color: var(--orange-border);
+    }
+    .kit-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--forest-900);
+    }
+    .kit-mini-card pre {
+      background: var(--surface-soft);
+      border: 1px solid #dce6d8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #21382b;
+      white-space: pre-wrap;
+    }
+    .kit-lab-shell {
+      background: var(--surface);
+      border: 1.8px solid var(--forest-border);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .kit-lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #e2ebe0;
+    }
+    .kit-tab-btn {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .kit-tab-btn.active {
+      background: var(--forest-800);
+      color: #ffffff;
+      border-color: var(--forest-800);
+      box-shadow: 0 4px 12px rgba(13, 82, 48, 0.2);
+    }
+    .kit-lab-body {
+      display: grid;
+      grid-template-columns: 0.92fr 1.18fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .kit-steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kit-steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid #dde7da;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .kit-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--forest-800);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .kit-tip-box {
+      margin-top: 12px;
+      background: var(--brown-soft);
+      border: 1px solid var(--brown-border);
+      border-left: 4px solid var(--brown);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: var(--brown);
+      line-height: 1.55;
+    }
+    .addon-prompt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .addon-prompt-item {
+      background: #ffffff;
+      border: 1.4px solid #b5dc87;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .addon-prompt-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--forest-900);
+    }
+    .addon-prompt-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-family: "Consolas", "Microsoft JhengHei", monospace;
+    }
+
+    /* Agenda */
+    .timeline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .timeline-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .timeline-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .time-chip {
+      font-family: "Consolas", monospace;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--brown-soft);
+      border: 1px solid var(--brown-border);
+      color: var(--brown);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .card-ref-btn {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .timeline-card h4 { font-size: 17.5px; font-weight: 800; color: var(--forest-900); }
+    .timeline-card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Prep */
+    .prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .prep-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .prep-card h3 { font-size: 19px; font-weight: 800; color: var(--forest-900); margin-bottom: 14px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .check-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--lime); color: #113a1a; font-size: 13px; font-weight: 900;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .qa-item { padding: 12px 0; border-bottom: 1px solid #e4ece1; }
+    .qa-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .qa-q { font-weight: 800; color: var(--forest-900); font-size: 15px; margin-bottom: 4px; }
+    .qa-a { font-size: 14.5px; color: var(--muted); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); background: rgba(255,255,255,0.75); padding: 30px 0 42px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .repo-links { display: flex; flex-wrap: wrap; gap: 9px; }
+    .repo-links a { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: 13px; font-family: "Consolas", monospace; font-weight: 700; color: var(--forest-800); }
+
+    /* Fullscreen Lightbox Presenter */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 26, 18, 0.95);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      padding: 16px 24px;
+      color: #f0f7f2;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 12px; flex-shrink: 0; flex-wrap: wrap; }
+    .lb-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .lb-pill { background: var(--orange); color: #ffffff; font-size: 12.5px; font-weight: 900; padding: 3px 11px; border-radius: 999px; }
+    .lb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lb-btn {
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.22); }
+    .lb-btn.active { background: var(--lime); color: #103a19; border-color: var(--lime); }
+
+    .lb-body { flex: 1; min-height: 0; display: flex; gap: 20px; align-items: center; justify-content: center; }
+    .lb-stage { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); }
+    .lb-notes {
+      width: 360px; max-height: 100%; overflow-y: auto;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px; padding: 18px; display: none; flex-direction: column; gap: 12px;
+      font-size: 13.5px; flex-shrink: 0;
+    }
+    .lb-notes.show { display: flex; }
+    .lb-notes h4 { color: var(--lime); font-size: 14px; }
+    .lb-notes pre { background: rgba(0,0,0,0.38); border-radius: 10px; padding: 10px; font-size: 12px; white-space: pre-wrap; color: #e8f5ec; }
+
+    .lb-thumbs { display: flex; align-items: center; gap: 8px; padding-top: 12px; overflow-x: auto; flex-shrink: 0; }
+    .lb-thumb { width: 96px; border-radius: 7px; overflow: hidden; border: 2px solid transparent; opacity: 0.52; cursor: pointer; flex-shrink: 0; transition: all 0.15s ease; }
+    .lb-thumb.active { border-color: var(--orange); opacity: 1; transform: translateY(-2px); }
+    .lb-thumb img { width: 100%; display: block; }
+
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; z-index: 150;
+      background: var(--forest-900); color: #ffffff;
+      padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      box-shadow: var(--shadow-lg); display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .viewer-stage, .kit-lab-body { grid-template-columns: 1fr; }
+      .pillars-grid, .kit-universal-grid { grid-template-columns: 1fr 1fr; }
+      .timeline-grid, .prep-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .lb-notes { display: none !important; }
+    }
+    @media (max-width: 640px) {
+      .pillars-grid, .kit-universal-grid, .addon-prompt-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <svg width="92" height="30" viewBox="0 0 112 36" fill="none" aria-label="SOIL">
+          <text x="0" y="27" font-family="Georgia, serif" font-size="30" font-weight="900" fill="#0d5230" letter-spacing="3">SOIL</text>
+          <path d="M58 6 C62 1, 70 2, 68 8 C64 10, 59 9, 58 6 Z" fill="#6ab04c"/>
+          <path d="M12 30 Q26 35 42 30 M56 30 Q74 35 94 30" stroke="#4f6d5a" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+        </svg>
+        <span class="brand-divider"></span>
+        <span class="brand-sub">從對話到行動 · Codex AI Agent 教師實作工作坊</span>
+      </a>
+
+      <nav class="nav-links" aria-label="網站導覽">
+        <a href="#pillars">四大主軸</a>
+        <a href="#cards-journey">19 張簡報圖卡</a>
+        <a href="#prompt-kit">實作指令包</a>
+        <a href="#agenda">當日流程</a>
+        <a href="#prep">課前確認</a>
+      </nav>
+
+      <button class="btn btn-orange" onclick="openLightbox(0)">▶ 啟動簡報投影（海報＋19 卡）</button>
+    </div>
+  </header>
+
+  <!-- Hero with Official SOIL-Style Poster -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          國立臺北大學 師資培育中心主辦 · 主講人：李俊儀 教授
+        </div>
+        <h1>從<span class="orange-accent">對話</span>到<span class="orange-accent">行動</span>：<br>Codex AI Agent<br>教師實作工作坊</h1>
+        <p class="hero-desc">
+          我們以 5 個真實教室專案為藍本，把教材精簡拆頁成 <strong>19 張教室大字簡報圖卡</strong>（每張只講一個焦點、後排也一眼看清），並採「<strong>5 分鐘先做出極速原型（越快越好）→ 再疊加老師教室真正要的功能</strong>」節奏，帶每位老師輕鬆上手 Agent 開發！
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-pill">📅 2027/01/27（三）</div>
+          <div class="stat-pill">🕘 09:00 – 16:10</div>
+          <div class="stat-pill">📍 臺北大學人文學院語言中心 506 資訊教室</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#prompt-kit" class="btn btn-primary">🧰 學員 Prompt 指令包 ↓</a>
+          <a href="#cards-journey" class="btn btn-secondary">🗂️ 瀏覽 19 張簡報圖卡</a>
+          <button class="btn btn-secondary" onclick="openLightbox(0)">🖥️ 全螢幕簡報模式</button>
+        </div>
+      </div>
+
+      <div class="poster-frame" onclick="openLightbox(0)" role="button" tabindex="0" aria-label="點擊放大檢視宣傳海報">
+        <img src="./workshop_poster_16x9.jpg" alt="從對話到行動：Codex AI Agent 教師實作工作坊宣傳海報" />
+        <div class="poster-caption">
+          <span>官方課程宣傳海報（16:9 水墨手繪 × 暖橘書法風格）</span>
+          <span class="zoom-tag">點擊全螢幕投影 →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Pillars + Prototype-First Rhythm -->
+  <section id="pillars">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">FOUR CORE PILLARS</div>
+          <h2 class="section-title">四大課程主軸 ×「先極速原型，再加功能」教學法</h2>
+          <p class="section-sub">每張原理圖卡只講 3 塊積木、每張微實作圖卡分兩拍走，讓沒寫過程式的老師 5 分鐘內就有成就感。</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card accent-green">
+          <div class="pillar-num">01</div>
+          <h3>認識 AI Agent：運作邏輯與設定</h3>
+          <p>透過圖卡 01–03 導覽五大真實教室工具，建立「檔案記憶骨架」與「先出原型、再疊功能」心智模型。</p>
+        </div>
+        <div class="pillar-card accent-blue">
+          <div class="pillar-num">02</div>
+          <h3>使用工具：檔案處理與 MCP 串接</h3>
+          <p>搭配圖卡 04–05（screen-recorder）實戰本機檔案與工具操作，5 分鐘出原型再加自選功能。</p>
+        </div>
+        <div class="pillar-card accent-brown">
+          <div class="pillar-num">03</div>
+          <h3>建立技能：Skills 與工作流程</h3>
+          <p>搭配圖卡 06–07（MicInterpreter）導入 <code>project-workflow-skills</code>，體驗詞彙表與一鍵自動冒煙測試。</p>
+        </div>
+        <div class="pillar-card accent-orange">
+          <div class="pillar-num">04</div>
+          <h3>教學應用：備課、教材與行政實作</h3>
+          <p>搭配圖卡 08–13（SOIL-Class、InterAct、線上教室）練設計先行、Fork 安全微調與鄰座跨機接力！</p>
+        </div>
+      </div>
+
+      <div class="rhythm-banner">
+        <div>
+          <div style="font-size:18px; font-weight:900; color:var(--forest-900);">⚡ 本次工作坊核心微實作原則：<strong>先做出最小原型（越快越好）→ 再疊加老師要的功能</strong></div>
+          <div style="font-size:14.5px; color:var(--muted); margin-top:4px;">不要求學員一開始就寫完長篇規格書——先用 1 句話 5 分鐘看到畫面動起來，再照自己的課堂需求一項一項「加功能」並記錄在 <code>TODO.md / PROGRESS.md</code>！</div>
+        </div>
+        <button class="btn btn-orange" onclick="openLightbox(4)">查看「圖卡 04 三拍節奏」→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Single-Focus Teaching Cards -->
+  <section id="cards-journey">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">19 LARGE-TYPE PRESENTATION CARDS</div>
+          <h2 class="section-title">十九張大字簡報圖卡（精巧瀏覽條）</h2>
+          <p class="section-sub">上方單頁檢視圖卡與複製 Prompt，下方橫向縮圖瀏覽條一鍵快跳全部 19 張，不佔畫面空間。</p>
+        </div>
+      </div>
+
+      <div class="viewer-shell">
+        <div class="viewer-topbar">
+          <div class="filter-bar" style="margin-bottom:0;" role="tablist">
+            <button class="filter-btn active" onclick="filterCards('all', this)">全部 19 張</button>
+            <button class="filter-btn" onclick="filterCards('intro', this)">導覽心法（01–04）</button>
+            <button class="filter-btn" onclick="filterCards('arch', this)">原理拆解（5）</button>
+            <button class="filter-btn" onclick="filterCards('mvp', this)">Step 1 原型（5）</button>
+            <button class="filter-btn" onclick="filterCards('addon', this)">Step 2 加功能（4）</button>
+            <button class="filter-btn" onclick="filterCards('schedule', this)">流程（19）</button>
+          </div>
+          <div class="viewer-nav-group">
+            <button class="btn btn-secondary" style="padding:6px 14px; font-size:13px;" onclick="stepViewer(-1)">← 上一張</button>
+            <span id="viewer-counter" class="viewer-counter">01 / 19</span>
+            <button class="btn btn-secondary" style="padding:6px 14px; font-size:13px;" onclick="stepViewer(1)">下一張 →</button>
+            <button class="btn btn-primary" style="padding:6px 15px; font-size:13px;" onclick="openCurrentInLightbox()">🖥️ 全螢幕</button>
+          </div>
+        </div>
+
+        <div id="viewer-stage" class="viewer-stage"></div>
+
+        <div class="filmstrip-wrap">
+          <button class="strip-arrow" onclick="scrollFilmstrip(-480)" aria-label="向左捲動瀏覽條">‹</button>
+          <div id="filmstrip" class="filmstrip" role="listbox" aria-label="圖卡縮圖瀏覽條"></div>
+          <button class="strip-arrow" onclick="scrollFilmstrip(480)" aria-label="向右捲動瀏覽條">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Participant Hands-on Prompt Kit & Operating Guide -->
+  <section id="prompt-kit">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">HANDS-ON PROMPT KIT &amp; GUIDE</div>
+          <h2 class="section-title">🧰 學員實作操作手冊 &amp; Prompt 指令包</h2>
+          <p class="section-sub">上課直接照這裡操作！先學會 3 句萬用口令，再切換下方 5 個實作分頁一鍵複製「5 分鐘極速原型」與「單一加功能」指令貼給 Codex。</p>
+        </div>
+      </div>
+
+      <!-- 3 Universal Prompts -->
+      <div class="kit-universal-grid">
+        <div class="kit-mini-card">
+          <div class="kit-mini-head">
+            <span>① 開工建骨架（每個新資料夾貼一次）</span>
+            <button class="btn-copy" onclick="copyUniversal('init')">複製</button>
+          </div>
+          <pre id="u-init">請在目前空資料夾建立三份起手檔：
+1. AGENTS.md：一律使用繁體中文溝通、優先做純本機單檔 HTML、未經同意不擅自改壞舊功能。
+2. TODO.md：保留「接下來要加的功能」清單。
+3. PROGRESS.md：記錄今天開工進度。</pre>
+        </div>
+
+        <div class="kit-mini-card">
+          <div class="kit-mini-head">
+            <span>② 收工寫進度（每做完一輪就貼）</span>
+            <button class="btn-copy" onclick="copyUniversal('end')">複製</button>
+          </div>
+          <pre id="u-end">剛剛的新功能我已測試通過！請幫我把目前已完成的功能、檔案位置與剛剛修過的問題更新到 PROGRESS.md，並把 TODO.md 裡完成項目打勾。</pre>
+        </div>
+
+        <div class="kit-mini-card warn-card">
+          <div class="kit-mini-head">
+            <span style="color:#9a3412;">③ 跑不動／報錯救命口令</span>
+            <button class="btn-copy" onclick="copyUniversal('fix')">複製</button>
+          </div>
+          <pre id="u-fix">我剛打開網頁測試時遇到這個問題：【貼上你的現象，例如：按鈕沒反應／畫面空白／權限錯誤】。請幫我檢查原因、直接修復，並在頁面上加上清楚的繁體中文狀態提示，不要動到原本正常的功能！</pre>
+        </div>
+      </div>
+
+      <!-- 5 Interactive Lab Playbooks -->
+      <div class="kit-lab-shell">
+        <div id="kit-lab-tabs" class="kit-lab-tabs" role="tablist" aria-label="五大實作操作分頁"></div>
+        <div id="kit-lab-body" class="kit-lab-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Day Schedule -->
+  <section id="agenda">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">FULL-DAY SCHEDULE · 2027/01/27 (三)</div>
+          <h2 class="section-title">工作坊當日流程（09:00 – 16:10）</h2>
+          <p class="section-sub">完整對齊四大課程主軸與 14 張教學圖卡，點擊右側膠囊即可立即放大對應圖卡。</p>
+        </div>
+      </div>
+
+      <div id="agenda-grid" class="timeline-grid"></div>
+    </div>
+  </section>
+
+  <!-- Prep & FAQ -->
+  <section id="prep">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">BEFORE THE WORKSHOP</div>
+          <h2 class="section-title">課前必備條件與常見問題</h2>
+          <p class="section-sub">請參與教師務必於 2027/01/27 上課前確認筆電與帳號狀態，當天即可全程流暢實作。</p>
+        </div>
+      </div>
+
+      <div class="prep-grid">
+        <div class="prep-card">
+          <h3>🎒 課前必備條件（請務必確認）</h3>
+          <ul class="check-list">
+            <li>
+              <span class="check-icon">✓</span>
+              <div><strong>自備個人筆記型電腦（Windows 或 macOS）</strong><br><span style="color:var(--muted); font-size:14px;">本工作坊為全程實作課程，請攜帶筆電與充電器；所有微實作原型皆可雙擊 HTML 在本機瀏覽器開啟。</span></div>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <div><strong>ChatGPT 付費版帳號（Plus / Pro / Team 等）</strong><br><span style="color:var(--muted); font-size:14px;">用於操作 <strong>Codex AI Agent</strong> 實作內容，請於上課前確認訂閱狀態與登入正常。</span></div>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <div><strong>帶 1～2 個你想「加在原型上」的教室點子</strong><br><span style="color:var(--muted); font-size:14px;">例如：你科目的專有名詞表、班級分組計分、30 秒倒數音效或課後匯出紀錄。</span></div>
+            </li>
+          </ul>
+          <div style="margin-top:16px; padding:12px 14px; border-radius:12px; background:var(--brown-soft); border:1px solid var(--brown-border); font-size:13.5px; color:var(--brown);">
+            <strong>📌 地點與用餐提醒：</strong>2027/01/27（三）09:00 – 16:10 · 臺北大學人文學院語言中心 506 資訊教室。午餐將視經費核定狀況決定是否提供，請留意主辦單位行前通知。
+          </div>
+        </div>
+
+        <div class="prep-card">
+          <h3>💬 常見 Q&amp;A</h3>
+          <div class="qa-item">
+            <div class="qa-q">Q1：完全沒寫過程式，真的能 5 分鐘做出原型嗎？</div>
+            <div class="qa-a">可以！我們把第一拍刻意壓縮到只講「1 個畫面＋1 個動作」，先讓 Codex 產出能跑的單檔 HTML 原型，老師看到畫面動起來後，再用白話文一步步加功能。</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Q2：需要另外購買 Gemini API Key 或租用雲端主機嗎？</div>
+            <div class="qa-a">完全不需要！複雜的 API、Tunnel、Supabase 與 WebRTC 留在原理拆解圖卡看懂即可，課堂微實作全程純本機零額外費用。</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Q3：為什麼最後要安排「鄰座跨機接力賽」？</div>
+            <div class="qa-a">因為把記憶寫進 <code>PROGRESS.md</code> 與交接 Prompt 後，隔壁老師的電腦也能無縫接手幫你的工具加新功能——這正是 Agent 專案思維最有感的一刻！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>從對話到行動：Codex AI Agent 教師實作工作坊</strong> · 國立臺北大學 師資培育中心 · 主講：李俊儀 教授</div>
+      <div class="repo-links">
+        <a href="https://github.com/chunyifish/project-workflow-skills" target="_blank" rel="noopener">project-workflow-skills</a>
+        <a href="https://github.com/chunyifish/screen-recorder" target="_blank" rel="noopener">screen-recorder</a>
+        <a href="https://github.com/chunyifish/InterAct" target="_blank" rel="noopener">InterAct</a>
+        <a href="https://github.com/chunyifish/codex-online-classroom-guide" target="_blank" rel="noopener">codex-online-classroom-guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox Presenter (Index 0 = Poster, Index 1..14 = Cards 01..14) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="簡報投影模式">
+    <div class="lb-top">
+      <div class="lb-title">
+        <span id="lb-counter" class="lb-pill">海報</span>
+        <span id="lb-heading">官方課程宣傳海報</span>
+      </div>
+      <div class="lb-controls">
+        <button id="lb-notes-toggle" class="lb-btn" onclick="toggleNotes()">📝 講師小抄</button>
+        <button class="lb-btn" onclick="stepLightbox(-1)">← 上一張</button>
+        <button class="lb-btn" onclick="stepLightbox(1)">下一張 →</button>
+        <button class="lb-btn" onclick="closeLightbox()">✕ 關閉 (ESC)</button>
+      </div>
+    </div>
+
+    <div class="lb-body">
+      <div class="lb-stage"><img id="lb-img" src="./workshop_poster_16x9.jpg" alt="投影畫面" /></div>
+      <aside id="lb-notes" class="lb-notes">
+        <h4>🗣️ 講師解說重點</h4>
+        <p id="lb-note"></p>
+        <div id="lb-p1-wrap" style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4>⚡ Step 1 極速原型 Prompt</h4>
+            <button class="lb-btn" style="padding:3px 10px; font-size:12px;" onclick="copyLbPrompt(1)">複製</button>
+          </div>
+          <pre id="lb-p1"></pre>
+        </div>
+        <div id="lb-p2-wrap" style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4>➕ Step 2 疊加功能 Prompt</h4>
+            <button class="lb-btn" style="padding:3px 10px; font-size:12px;" onclick="copyLbPrompt(2)">複製</button>
+          </div>
+          <pre id="lb-p2"></pre>
+        </div>
+      </aside>
+    </div>
+
+    <div id="lb-thumbs" class="lb-thumbs"></div>
+  </div>
+
+  <div id="toast" class="toast">已複製指令！</div>
+
+  <script>
+    const SLIDES = [
+      {
+        id: 'poster',
+        pill: '宣傳海報',
+        img: './workshop_poster_16x9.jpg',
+        title: '從對話到行動：Codex AI Agent 教師實作工作坊（官方宣傳海報）',
+        note: '暖場待機畫面：介紹活動主辦單位（國立臺北大學師資培育中心）、李俊儀教授與核心精神「先快速做出最小原型，再用 Agent 一步步長出教室需要的功能」。'
+      },
+      {
+        num: '01', cat: 'intro', pill: '圖卡 01 / 19', badge: '開場導覽', tag: '五大專案總覽', tagClass: 'badge-blue',
+        img: './png/01_五大專案總覽.png', file: '01_五大專案總覽.png',
+        title: '用 AI Agent 解決教室痛點：五大專案一次看懂',
+        note: '一張圖卡看懂五個真實教室專案（螢幕錄影、五語口譯、雙向推圖畫畫、InterAct 瀏覽列改造、2 人線上開會），並點出今日「拆原理 → 極速原型 → 自由疊加功能」的實作節奏！'
+      },
+      {
+        num: '02', cat: 'intro', pill: '圖卡 02 / 19', badge: '核心心法 1', tag: '告別 Vibe Coding', tagClass: 'badge-brown',
+        img: './png/02_為何不用聊天寫程式.png', file: '02_為何不用聊天寫程式.png',
+        title: '為什麼「一直跟 AI 聊天」最後都會越改越亂？',
+        note: '點出只靠聊天室的三大痛點：聊長就失憶、改 A 壞 B、換電腦接不上；引導老師把記憶從聊天室搬進硬碟檔案。'
+      },
+      {
+        num: '03', cat: 'intro', pill: '圖卡 03 / 19', badge: '核心心法 2', tag: 'project-workflow-skills', tagClass: 'badge-brown',
+        img: './png/03_四大專案記憶檔案.png', file: '03_四大專案記憶檔案.png',
+        title: '當 Agent 專案經理：只需管好這 4 份檔案',
+        note: '認識 AGENTS.md、TODO.md、PROGRESS.md 與 DESIGN.md 分工，搭配 project-start / project-end 節奏。',
+        p1Label: '⚡ 初始化專案記憶骨架 Prompt',
+        p1: '請在目前空資料夾建立三份精簡起手檔：\n1. AGENTS.md：規定繁體中文、優先做純本機單檔 HTML、不擅自改動舊功能。\n2. TODO.md：保留「接下來要加的功能」清單。\n3. PROGRESS.md：記錄今天開工狀態。'
+      },
+      {
+        num: '04', cat: 'intro', pill: '圖卡 04 / 19', badge: '實作心法 3', tag: '三拍節奏', tagClass: 'badge-orange',
+        img: './png/04_極速原型再加功能節奏.png', file: '04_極速原型再加功能節奏.png',
+        title: '微實作三拍節奏：越快做出原型越好！',
+        note: '先把軟體當黏土：第 1 拍 5 分鐘捏出會動的單檔 HTML 原型 → 第 2 拍 10 分鐘一次加 1 個自選功能 → 第 3 拍 2 分鐘驗收寫 PROGRESS。'
+      },
+      {
+        num: '05', cat: 'arch', pill: '圖卡 05 / 19', badge: '專案 01 · 原理拆解', tag: 'screen-recorder', tagClass: 'badge-blue',
+        img: './png/05_screen-recorder_原理.png', file: '05_screen-recorder_原理.png',
+        title: 'screen-recorder：即時 MP4 螢幕錄影原理',
+        note: '以「教室迷你導播室」講清三塊積木：收畫面聲音鏡頭 → Electron 串流 FFmpeg 邊錄邊轉 → 下課秒拿 MP4 ＋ 規格書。'
+      },
+      {
+        num: '06', cat: 'mvp', pill: '圖卡 06 / 19', badge: '專案 01 · Step 1 極速原型', tag: '5 分鐘先能錄影', tagClass: 'badge-orange',
+        img: './png/06_screen-recorder_極速原型.png', file: '06_screen-recorder_極速原型.png',
+        title: '微實作 1（Step 1）：先做出「螢幕錄影」極速原型',
+        note: '先不管鏡頭與 FFmpeg！5 分鐘直接用瀏覽器原生 API 做出能錄螢幕＋聲音、按停止自動下載影片並可回放的純本機工具！',
+        p1Label: '⚡ Step 1 · 5 分鐘「螢幕錄影」極速原型 Prompt',
+        p1: '請幫我做一個單檔 HTML 螢幕錄影原型：按下「開始錄影」可選擇螢幕或視窗開始錄製（含聲音），按下「停止錄影」就自動下載影片檔，並可在頁面上直接播放確認。越快能錄出影片越好！'
+      },
+      {
+        num: '07', cat: 'addon', pill: '圖卡 07 / 19', badge: '專案 01 · Step 2 疊加功能', tag: '後續加上鏡頭與功能', tagClass: 'badge-lime',
+        img: './png/07_screen-recorder_疊加功能.png', file: '07_screen-recorder_疊加功能.png',
+        title: '微實作 1（Step 2）：能錄影了！加上鏡頭與你要的功能',
+        note: '確定能錄出影片後，再讓學員依需求疊加：圓形老師鏡頭（PiP）、錄前麥克風音量測試條、3-2-1 倒數或反推實作規格書！',
+        p2Label: '➕ Step 2 · 疊加圓形鏡頭 ＋ 音量條範例 Prompt',
+        p2: '已經能順利錄影並下載了！請記進 TODO.md 並幫我加上這 2 個功能：\n1. 開啟老師視訊鏡頭，在錄影畫面右下角疊加可拖曳縮放的「圓形鏡頭（PiP）」。\n2. 錄前加上「麥克風即時音量測試條」，開錄前先確認有收到聲音。\n完成後更新 PROGRESS.md！'
+      },
+      {
+        num: '08', cat: 'arch', pill: '圖卡 08 / 19', badge: '專案 02 · 原理拆解', tag: 'MicInterpreter', tagClass: 'badge-blue',
+        img: './png/08_MicInterpreter_原理.png', file: '08_MicInterpreter_原理.png',
+        title: 'MicInterpreter：麥克風五語口譯原理',
+        note: '以「教室同聲傳譯員」拆解詞彙表、Gemini Live＋冒煙測試、以及置底字幕＋QR 手機收聽，順帶講金鑰加密與不進 Git 的紅線。'
+      },
+      {
+        num: '09', cat: 'mvp', pill: '圖卡 09 / 19', badge: '專案 02 · Step 1 極速原型', tag: '真人開口即時出字幕', tagClass: 'badge-orange',
+        img: './png/09_MicInterpreter_極速原型.png', file: '09_MicInterpreter_極速原型.png',
+        title: '微實作 2（Step 1）：先做出「即時語音雙行字幕」原型',
+        note: '免 API Key！直接用 Chrome / Edge 內建 Web Speech API 聽講者聲音，5 分鐘內實現開口講中文就在銀幕底端即時跑出兩行高對比大字字幕！',
+        p1Label: '⚡ Step 1 · 5 分鐘「即時語音字幕」極速原型 Prompt',
+        p1: '請做一個單檔 HTML 即時語音字幕原型：按下「開始收音」開啟麥克風（Web Speech API，zh-TW 繁體中文連續辨識、即時顯示中間結果且停頓不中斷），聽講者聲音並在螢幕底部固定顯示最新 2 行高對比大字字幕！'
+      },
+      {
+        num: '10', cat: 'addon', pill: '圖卡 10 / 19', badge: '專案 02 · Step 2 疊加功能', tag: '詞彙表＋冒煙測試', tagClass: 'badge-lime',
+        img: './png/10_MicInterpreter_疊加功能.png', file: '10_MicInterpreter_疊加功能.png',
+        title: '微實作 2（Step 2）：幫字幕原型加上你要的功能！',
+        note: '重點體驗：請 Codex 幫你加上學科專有名詞修正表，以及「一鍵自動冒煙測試按鈕」，把驗收自動化！',
+        p2Label: '➕ Step 2 · 疊加詞彙表 ＋ 自動測試 Prompt',
+        p2: '字幕原型很順！請幫我加上：\n1. 課堂專有名詞小抄表（自動把常辨識錯的字換成正確術語）。\n2. 一顆「執行自動冒煙測試」按鈕，自動跑 3 組案例並顯示綠燈／紅燈。\n完成後更新 PROGRESS.md！'
+      },
+      {
+        num: '11', cat: 'arch', pill: '圖卡 11 / 19', badge: '專案 03 · 原理拆解', tag: 'SOIL-Class', tagClass: 'badge-blue',
+        img: './png/11_SOIL-Class_原理.png', file: '11_SOIL-Class_原理.png',
+        title: 'SOIL-Class：零備課截圖互動與三層備援',
+        note: '拆解如何靠 DESIGN.md 先定視覺美學、本機免租伺服器、免 AI 直推降級，以及 Cloudflare → localhost.run → 區網三層備援。'
+      },
+      {
+        num: '12', cat: 'mvp', pill: '圖卡 12 / 19', badge: '專案 03 · Step 1 極速原型', tag: '師生雙向推圖回傳', tagClass: 'badge-orange',
+        img: './png/12_SOIL-Class_極速原型.png', file: '12_SOIL-Class_極速原型.png',
+        title: '微實作 3（Step 1）：師生雙向「推圖畫畫回傳」原型',
+        note: '最貼近 SOIL-Class 靈魂的實作！老師選一張講義圖寫問題一鍵推送 → 學生端打開網頁在圖上畫畫交卷 → 老師大銀幕即時出現學生作品牆！',
+        p1Label: '⚡ Step 1 · 5 分鐘「雙向推圖畫畫回傳」極速原型 Prompt',
+        p1: '請幫我做一個最精簡的本機「師生圖片手繪互動」原型（極簡本機伺服器＋老師頁 teacher.html＋學生頁 student.html）：\n1. 老師頁：上傳圖片、輸入問題、按「推給學生」，下方即時顯示收到的學生作品牆。\n2. 學生頁：輸入姓名，看到老師推來的圖片與問題，用滑鼠或手指直接在圖片上畫畫作答，按「交卷」立即傳回老師頁！\n請直接幫我啟動本機伺服器，讓我立刻開兩個分頁測試！'
+      },
+      {
+        num: '13', cat: 'addon', pill: '圖卡 13 / 19', badge: '專案 03 · Step 2 疊加功能', tag: 'QR 掃碼＋控場講評', tagClass: 'badge-lime',
+        img: './png/13_SOIL-Class_疊加功能.png', file: '13_SOIL-Class_疊加功能.png',
+        title: '微實作 3（Step 2）：升級雙向畫板與老師控場功能！',
+        note: '確定能推圖收件後，疊加區網 QR Code 讓隔壁老師用手機掃碼作答，加上學生多色畫筆／Undo、老師點擊放大匿名講評，與 DESIGN.md 美化！',
+        p2Label: '➕ Step 2 · 疊加 QR 掃碼 ＋ 學生畫筆 ＋ 老師講評 Prompt',
+        p2: '雙向推圖回傳成功了！請幫我升級以下功能：\n1. 老師頁自動抓本機區網 IP 產生 QR Code，讓同 Wi-Fi 的手機掃碼就能進學生頁畫畫。\n2. 學生頁加上紅／藍／綠筆、黃色螢光筆與「復原 Undo」。\n3. 老師頁點擊任一作品可放大全螢幕講評，並附「匿名隱藏姓名」開關！'
+      },
+      {
+        num: '14', cat: 'arch', pill: '圖卡 14 / 19', badge: '專案 04 · 原理拆解', tag: 'InterAct (Fork)', tagClass: 'badge-blue',
+        img: './png/14_InterAct_原理.png', file: '14_InterAct_原理.png',
+        title: 'InterAct：為何不重寫，而是 Fork 改造？',
+        note: '看懂 13 種題型＋Supabase 大系統為何適合 Fork 客製，以及改造開源專案最重要的「先讀不改、最小變更」護欄。'
+      },
+      {
+        num: '15', cat: 'mvp', pill: '圖卡 15 / 19', badge: '專案 04 · 真實安裝改造', tag: '安裝 InterAct → 改瀏覽列', tagClass: 'badge-orange',
+        img: './png/15_InterAct_瀏覽列改造實作.png', file: '15_InterAct_瀏覽列改造實作.png',
+        title: '微實作 4：安裝 InterAct，用 Agent 改造成「精巧瀏覽列」',
+        note: '真正的開源專案二次開發！先把 GitHub 上的 InterAct 安裝並在本機跑起來，再請 Codex 先定位主控台版面元件，最後「只改 UI 版面、不動原有邏輯」將大畫面收成精巧瀏覽列！',
+        p1Label: '⚡ Step 1 · 安裝啟動 InterAct ＋ 定位版面檔案 Prompt',
+        p1: '請幫我讀取這個 InterAct 專案的 README.md 與 AGENTS.md，協助安裝相依套件（pnpm install）並在本機啟動起來。\n啟動確認能看到原版畫面後，先「禁止修改任何檔案」，用白話文幫我找出：原本佔據過大螢幕空間的主控台／功能選單 UI 寫在哪幾個檔案？',
+        p2Label: '➕ Step 2 · 只改版面！將 InterAct 改造成不佔螢幕的瀏覽列 Prompt',
+        p2: '我已看懂原版畫面與檔案位置！請在「絕對不破壞原本任何互動功能邏輯」的前提下，幫我改造版面：\n1. 將原本佔用過大螢幕空間的主控台，改造成細長不佔空間的「瀏覽列」呈現，點擊功能鈕才展開對應操作面板。\n2. 加上一鍵展開／收合按鈕與精簡排版。\n改完後請列出 git diff 修改範圍，並陪我確認原本的互動功能全部正常！'
+      },
+      {
+        num: '16', cat: 'arch', pill: '圖卡 16 / 19', badge: '專案 05 · 原理拆解', tag: 'online-classroom', tagClass: 'badge-blue',
+        img: './png/16_online-classroom_原理.png', file: '16_online-classroom_原理.png',
+        title: '線上同步教學平台：雙架構與跨機交接系統',
+        note: '拆解共用前端如何對接本機 Go SFU 與 Cloudflare 雲端，並聚焦最值得老師帶走的「README 接手 Prompt ＋ 重建排錯手冊」。'
+      },
+      {
+        num: '17', cat: 'mvp', pill: '圖卡 17 / 19', badge: '專案 05 · Step 1 極速原型', tag: '2 人線上開會原型', tagClass: 'badge-orange',
+        img: './png/17_online-classroom_2人開會原型.png', file: '17_online-classroom_2人開會原型.png',
+        title: '微實作 5（Step 1）：先做出「2 人線上開會」原型',
+        note: '直接切中線上同步教學平台核心！免架 Go SFU 與 Cloudflare，5 分鐘用純 WebRTC 做出 2 人視訊開會單檔原型，開兩個分頁或跟鄰座老師就能馬上看到彼此畫面與聲音！',
+        p1Label: '⚡ Step 1 · 5 分鐘「2 人線上開會」極速原型 Prompt',
+        p1: '請幫我做一個最精簡的「2 人線上開會」單檔 HTML 原型：用 WebRTC 透過「複製貼上邀請碼（Offer / Answer）」建立連線，連上後馬上看到雙方視訊畫面與聲音，附開關麥克風與鏡頭按鈕。越快能連通越好！'
+      },
+      {
+        num: '18', cat: 'addon', pill: '圖卡 18 / 19', badge: '專案 05 · Step 2 疊加＋交接', tag: '螢幕分享／聊天／鄰座接力', tagClass: 'badge-lime',
+        img: './png/18_online-classroom_疊加與接力.png', file: '18_online-classroom_疊加與接力.png',
+        title: '微實作 5（Step 2）：2 人會議室加功能與鄰座接力！',
+        note: '2 人視訊通了之後，再疊加老師線上課最常用的螢幕分享、免後端 DataChannel 聊天室或舉手搶答；也可寫好交接 Prompt 交給隔壁老師的 Codex 接手升級！',
+        p2Label: '➕ Step 2 · 疊加螢幕分享／聊天室 ＋ 跨機交接 Prompt',
+        p2: '2 人視訊已經連通！請幫我加上 2 個線上課堂功能：\n1. 一鍵「分享老師螢幕」切換成分享 PPT／教材畫面。\n2. 用 WebRTC DataChannel 做側邊文字聊天室與舉手按鈕。\n完成後請更新 PROGRESS.md，並寫一段給隔壁老師接手繼續升級的 Prompt！'
+      },
+      {
+        num: '19', cat: 'schedule', pill: '圖卡 19 / 19', badge: '一日地圖', tag: '09:00 – 16:10', tagClass: 'badge-lime',
+        img: './png/19_當日流程總覽.png', file: '19_當日流程總覽.png',
+        title: '從對話到行動：一日實作流程總覽',
+        note: '收斂一整天的 4 大時段與 19 張圖卡，提醒老師把原型工具、記憶檔案模板與「先原型再加功能」的習慣帶回教室！'
+      }
+    ];
+
+    const AGENDA_ITEMS = [
+      { time: '09:00 – 10:15', slideIdx: 1, label: '主軸 1 · 圖卡 01–04', title: '認識 AI Agent：邏輯、記憶檔與「極速原型」節奏', desc: '確認筆電與 ChatGPT 付費版 Codex 環境；用大字圖卡 01–04 看懂五大專案、4 份記憶檔與三拍實作法。' },
+      { time: '10:25 – 11:50', slideIdx: 5, label: '主軸 2 · 圖卡 05–07', title: '使用工具：檔案處理、MCP × 螢幕錄影實作', desc: '拆解 screen-recorder 原理，5 分鐘先做出能錄螢幕並下載影片的原型，再後續加上圓形鏡頭、音量條或倒數功能！' },
+      { time: '11:50 – 13:00', slideIdx: 0, label: '午間休息', title: '午餐與自由交流（視經費核定狀況提供或自理）', desc: '輕鬆分享上午做出的第一個教學原型，講師協助個別環境與實作問題。' },
+      { time: '13:00 – 14:20', slideIdx: 8, label: '主軸 3 · 圖卡 08–10', title: '建立技能：Skills 工作流 × 即時語音字幕', desc: '拆解 MicInterpreter，5 分鐘做出真人收音雙行字幕原型後，疊加學科專有名詞表與一鍵自動冒煙測試。' },
+      { time: '14:30 – 15:20', slideIdx: 11, label: '主軸 4 · 圖卡 11–15', title: '教學應用：SOIL-Class 雙向推圖畫畫 × InterAct 瀏覽列改造', desc: '先做「老師推圖出題 → 學生畫畫回傳」雙向原型，再加 QR Code 與放大講評；接著實際安裝 InterAct 改造成懸浮瀏覽列！' },
+      { time: '15:20 – 16:10', slideIdx: 16, label: '主軸 4 · 圖卡 16–19', title: '壓軸實戰：2 人線上開會原型 × 疊加螢幕分享與跨機接力', desc: '先 5 分鐘用純 WebRTC 做出 2 人視訊開會原型，再疊加螢幕分享／聊天室，並產出交接 Prompt 與鄰座體驗跨機升級！' }
+    ];
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyStr(text, label) {
+      navigator.clipboard.writeText(text).then(() => showToast('已複製「' + label + '」！')).catch(() => showToast('請手動選取文字複製'));
+    }
+
+    let activeCat = 'all';
+    let filteredIndices = [];
+    let currentFilteredPos = 0;
+
+    function getFilteredIndices(cat) {
+      const res = [];
+      for (let i = 1; i < SLIDES.length; i++) {
+        if (cat === 'all' || SLIDES[i].cat === cat) res.push(i);
+      }
+      return res;
+    }
+
+    function renderFilmstrip() {
+      const strip = document.getElementById('filmstrip');
+      strip.innerHTML = filteredIndices.map((slideIdx, pos) => {
+        const s = SLIDES[slideIdx];
+        const isActive = pos === currentFilteredPos;
+        return `
+          <button class="strip-item ${isActive ? 'active' : ''}" onclick="selectViewerPos(${pos})" role="option" aria-selected="${isActive}">
+            <img src="${s.img}" alt="${esc(s.pill)}" loading="lazy" />
+            <div class="strip-sub">${esc(s.num)} · ${esc(s.tag)}</div>
+            <div class="strip-label">${esc(s.title)}</div>
+          </button>
+        `;
+      }).join('');
+      const activeEl = strip.querySelector('.strip-item.active');
+      if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function renderViewerStage() {
+      const slideIdx = filteredIndices[currentFilteredPos];
+      const s = SLIDES[slideIdx];
+      document.getElementById('viewer-counter').textContent = `${String(currentFilteredPos + 1).padStart(2, '0')} / ${String(filteredIndices.length).padStart(2, '0')}`;
+      document.getElementById('viewer-stage').innerHTML = `
+        <div class="stage-visual">
+          <div class="card-frame" onclick="openLightbox(${slideIdx})" role="button" tabindex="0">
+            <img src="${s.img}" alt="${esc(s.pill)}｜${esc(s.title)}" />
+            <span class="card-frame-overlay">🔍 點擊放大全螢幕</span>
+          </div>
+          <div class="stage-visual-bar">
+            <span>${esc(s.pill)} · 教室大字 16:9 PNG</span>
+            <a class="file-link" href="${s.img}" target="_blank" rel="noopener">開啟原圖（${esc(s.file)}）</a>
+          </div>
+        </div>
+
+        <div class="stage-info">
+          <div class="stage-badges">
+            <span class="badge ${s.cat === 'mvp' ? 'badge-orange' : (s.cat === 'addon' ? 'badge-lime' : 'badge-forest')}">${esc(s.badge)}</span>
+            <span class="badge ${s.tagClass}">${esc(s.tag)}</span>
+          </div>
+          <h3>${esc(s.title)}</h3>
+          <div class="note-box"><strong>🗣️ 講師解說重點：</strong>${esc(s.note)}</div>
+
+          ${s.p1 ? `
+            <div class="beat-box beat-orange">
+              <div class="beat-head">
+                <span>${esc(s.p1Label)}</span>
+                <button class="btn-copy" onclick="copySlidePrompt(${slideIdx}, 1)">複製指令</button>
+              </div>
+              <pre>${esc(s.p1)}</pre>
+            </div>` : ''}
+
+          ${s.p2 ? `
+            <div class="beat-box beat-lime">
+              <div class="beat-head">
+                <span>${esc(s.p2Label)}</span>
+                <button class="btn-copy" onclick="copySlidePrompt(${slideIdx}, 2)">複製指令</button>
+              </div>
+              <pre>${esc(s.p2)}</pre>
+            </div>` : ''}
+        </div>
+      `;
+      renderFilmstrip();
+    }
+
+    function renderJourney() {
+      filteredIndices = getFilteredIndices(activeCat);
+      currentFilteredPos = 0;
+      renderViewerStage();
+    }
+
+    function selectViewerPos(pos) {
+      currentFilteredPos = pos;
+      renderViewerStage();
+    }
+
+    function stepViewer(delta) {
+      if (!filteredIndices.length) return;
+      currentFilteredPos = (currentFilteredPos + delta + filteredIndices.length) % filteredIndices.length;
+      renderViewerStage();
+    }
+
+    function openCurrentInLightbox() {
+      if (!filteredIndices.length) return;
+      openLightbox(filteredIndices[currentFilteredPos]);
+    }
+
+    function scrollFilmstrip(dx) {
+      document.getElementById('filmstrip').scrollBy({ left: dx, behavior: 'smooth' });
+    }
+
+    function copySlidePrompt(slideIdx, which) {
+      const s = SLIDES[slideIdx];
+      if (!s) return;
+      const text = which === 1 ? s.p1 : s.p2;
+      const label = which === 1 ? (s.p1Label || 'Step 1 指令') : (s.p2Label || 'Step 2 指令');
+      if (text) copyStr(text, label);
+    }
+
+    function filterCards(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderJourney();
+    }
+
+    function renderAgenda() {
+      document.getElementById('agenda-grid').innerHTML = AGENDA_ITEMS.map(it => `
+        <div class="timeline-card">
+          <div class="timeline-top">
+            <span class="time-chip">${esc(it.time)}</span>
+            <button class="card-ref-btn" onclick="openLightbox(${it.slideIdx})">檢視 ${esc(it.label)} →</button>
+          </div>
+          <h4>${esc(it.title)}</h4>
+          <p>${esc(it.desc)}</p>
+        </div>
+      `).join('');
+    }
+
+    /* Lightbox Presenter */
+    let lbIdx = 0;
+    let notesOpen = false;
+
+    function buildThumbs() {
+      document.getElementById('lb-thumbs').innerHTML = SLIDES.map((s, i) => `
+        <div class="lb-thumb" data-idx="${i}" onclick="updateLightbox(${i})" title="${esc(s.pill)}">
+          <img src="${s.img}" alt="${esc(s.pill)}" />
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(idx) {
+      lbIdx = idx;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      updateLightbox(idx);
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      updateLightbox((lbIdx + delta + SLIDES.length) % SLIDES.length);
+    }
+
+    function updateLightbox(idx) {
+      lbIdx = idx;
+      const s = SLIDES[idx];
+      document.getElementById('lb-counter').textContent = s.pill;
+      document.getElementById('lb-heading').textContent = s.title;
+      document.getElementById('lb-img').src = s.img;
+      document.getElementById('lb-note').textContent = s.note || '';
+
+      const p1w = document.getElementById('lb-p1-wrap');
+      const p2w = document.getElementById('lb-p2-wrap');
+      if (s.p1) { p1w.style.display = 'flex'; document.getElementById('lb-p1').textContent = s.p1; } else { p1w.style.display = 'none'; }
+      if (s.p2) { p2w.style.display = 'flex'; document.getElementById('lb-p2').textContent = s.p2; } else { p2w.style.display = 'none'; }
+
+      document.querySelectorAll('.lb-thumb').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+        if (i === idx) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+    }
+
+    function toggleNotes() {
+      notesOpen = !notesOpen;
+      document.getElementById('lb-notes').classList.toggle('show', notesOpen);
+      document.getElementById('lb-notes-toggle').classList.toggle('active', notesOpen);
+    }
+
+    function copyLbPrompt(which) { copySlidePrompt(lbIdx, which); }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); stepLightbox(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+    });
+
+    /* ===== Participant Hands-on Prompt Kit Data & Renderer ===== */
+    const LAB_KITS = [
+      {
+        tab: '實作 1 · 螢幕錄影原型',
+        repo: 'screen-recorder',
+        cardIdx: 6,
+        title: '螢幕錄影工具（先能錄影，後續再加圓形鏡頭）',
+        goal: '免安裝 FFmpeg 與任何套件，5 分鐘內做出真正能錄螢幕＋下載影片的純網頁原型，再逐步加上老師鏡頭與音量條！',
+        steps: [
+          '在桌面建立資料夾（如 <code>01-recorder</code>），用 Codex 開啟並先貼「① 開工建骨架」。',
+          '複製右側 <strong>Step 1 極速原型 Prompt</strong> 貼給 Codex，產出單檔 <code>index.html</code>。',
+          '雙擊打開 <code>index.html</code>，按「開始錄影」選一個視窗錄 5 秒再按停止，確認自動下載影片且能在頁面上回放！',
+          '真的錄出影片了！接著從下方 4 個升級功能中（如「📷 疊加圓形老師鏡頭」）任選 1～2 個貼給 Codex，最後貼「② 收工寫進度」。'
+        ],
+        tip: '瀏覽器原生錄影預設產出 <code>.webm</code> 影片檔（Chrome／Edge 都能直接播放）；選螢幕時勾選「同時分享系統音訊」就能連投影片聲音一起錄進去！',
+        mvpPrompt: '請幫我做一個單檔純 HTML（index.html）螢幕錄影原型：按下「開始錄影」可以選擇整個螢幕或指定視窗開始錄製（並同時錄進麥克風聲音），按下「停止錄影」就自動下載影片檔，同時在頁面上顯示播放器讓我立刻回放確認。越快能錄出影片越好！',
+        addons: [
+          { title: '📷 疊加圓形老師鏡頭（PiP）', prompt: '現在能錄影了！請幫我加上「老師鏡頭」功能：開啟視訊鏡頭，用 Canvas 把圓形老師頭像合成到錄影畫面右下角，並支援拖曳位置與調整大小！' },
+          { title: '🎙️ 錄前麥克風音量測試條', prompt: '請加上「錄前麥克風音量測試條」：開錄前講話能看到音量條即時跳動，確認麥克風有收到音才開始錄影！' },
+          { title: '⏱️ 3-2-1 倒數與錄製計時器', prompt: '請加上「3-2-1 倒數開場」與即時錄影時間顯示（00:00），讓老師按下錄影後有 3 秒準備講課！' },
+          { title: '📝 反推成實作規格書', prompt: '請根據我們剛做好的成品，幫我反推整理一份繁體中文「實作說明.md」，列出功能規格與驗收清單，方便帶到別台電腦重建！' }
+        ]
+      },
+      {
+        tab: '實作 2 · 雙行字幕與測試',
+        repo: 'MicInterpreter',
+        cardIdx: 9,
+        title: '即時語音雙行字幕（真人收音 ＋ 詞彙表 ＋ 冒煙測試）',
+        goal: '免買 API Key，直接開啟筆電麥克風聽老師說話即時出字幕，再疊加課堂專有名詞表與自動冒煙測試！',
+        steps: [
+          '建立資料夾（如 <code>02-subtitle</code>），貼入「① 開工建骨架」。',
+          '複製右側 <strong>Step 1 極速原型 Prompt</strong> 貼給 Codex，產出即時語音辨識字幕原型（可請 Codex 順手用本機 <code>localhost</code> 開啟以確保 Chrome 麥克風授權穩定）。',
+          '按下「開始收音」，對著筆電麥克風唸兩句課堂開場白，確認底部即時出現並自動維持最新 2 行大字字幕！',
+          '依需求點選下方「課堂專有名詞表」與「一鍵冒煙測試按鈕」指令升級，並按下測試按鈕確認全數綠燈。'
+        ],
+        tip: '建議使用 <strong>Chrome 或 Edge</strong> 並透過本機 <code>http://localhost</code> 開啟（可請 Codex 直接幫你啟動本機預覽），這樣瀏覽器只需同意一次麥克風權限，就能流暢連續收音不出錯！',
+        mvpPrompt: '請做一個即時語音字幕原型（index.html）：使用瀏覽器內建 Web Speech API（設定 zh-TW 繁體中文、continuous 與 interimResults 開啟，並於意外中斷時自動續聽）；按下「開始收音」開啟麥克風聽講者聲音，在螢幕底部固定顯示最新 2 行高對比大字字幕！並請幫我用本機 localhost 啟動方便測試麥克風。',
+        addons: [
+          { title: '📖 課堂專有名詞小抄表', prompt: '請加上「課堂詞彙修正表（Glossary）」設定區：老師可以輸入「易錯詞 → 正確詞」（例如 哀唉→AI、派森→Python），語音辨識出來的字幕顯示前自動替換。' },
+          { title: '🧪 一鍵自動冒煙測試', prompt: '請在畫面角落加一顆「執行自動冒煙測試」按鈕：按下後自動測試字幕處理核心邏輯（雙行截斷、專有名詞取代、空字串防呆）並顯示綠燈／紅燈驗收結果！' },
+          { title: '🎨 字級與投影配色切換', prompt: '請加上字體大小拉桿（32px–64px）與「黑底白字／黑底黃字／白底黑字」三種高對比投影模式切換。' },
+          { title: '💾 一鍵匯出課堂逐字稿', prompt: '請加上「匯出逐字稿 (.txt)」按鈕，自動加上時間戳記，讓老師下課直接存檔發給學生複習。' }
+        ]
+      },
+      {
+        tab: '實作 3 · 雙向推圖畫畫回傳',
+        repo: 'SOIL-Class',
+        cardIdx: 12,
+        title: '師生雙向「推圖畫畫回傳」互動系統（迷你 SOIL-Class）',
+        goal: '老師選圖寫題目推送給學生 → 學生在圖上畫畫作答 → 交卷即時傳回老師大銀幕作品牆！',
+        steps: [
+          '建立資料夾（如 <code>03-draw-interact</code>），準備任一張課本／地圖／講義圖片。',
+          '複製右側 <strong>Step 1 極速原型 Prompt</strong> 貼給 Codex，讓它建好極簡本機伺服器（老師頁＋學生頁）並自動啟動。',
+          '<strong>雙分頁秒測</strong>：一個分頁開老師頁選圖輸入問題按「推給學生」，另一個分頁開學生頁在圖上畫畫按「交卷」，親眼看到作品秒跳進老師大銀幕！',
+          '接著從下方加上「📱 區網 QR Code 掃碼」（讓隔壁老師用手機畫畫傳給你！）、「🖍️ 學生多色畫筆」或「🔍 匿名放大講評」！'
+        ],
+        tip: '想讓隔壁老師或學生用手機連進來畫畫時，只要確認兩台裝置連到同一個教室 Wi-Fi，並使用老師頁顯示的區網 IP（如 <code>http://192.168.x.x:3000/student.html</code>）即可！',
+        mvpPrompt: '請幫我做一個最精簡的本機「師生圖片手繪互動」原型（極簡本機伺服器＋老師頁 teacher.html＋學生頁 student.html）：\n1. 老師頁：可上傳任一張講義圖片、輸入題目文字並按「推給學生」，下方即時列出所有收到的學生作答畫作牆。\n2. 學生頁：輸入姓名後，自動看到老師推來的圖片與題目，可用滑鼠或手指直接在圖片上畫畫作答，按「交卷送出」就將底圖＋筆跡即時傳回老師頁！\n請直接啟動本機伺服器並給我老師頁與學生頁網址，越快能開兩個分頁實測越好！',
+        addons: [
+          { title: '📱 區網 QR Code 手機秒連', prompt: '請在老師頁自動偵測本機區網 IP 並產生學生頁 QR Code（免外網安裝），讓同 Wi-Fi 的手機一掃就能進入學生頁畫畫回傳！' },
+          { title: '🖍️ 學生端多色畫筆與復原', prompt: '請在學生頁加上紅／藍／綠／黑畫筆、半透明黃色螢光筆、粗細調整與「上一步復原（Undo）」，並防止手機手指畫畫時誤觸畫面捲動！' },
+          { title: '🔍 點擊放大講評 ＋ 匿名開關', prompt: '請在老師頁作品牆加上兩項控場功能：點擊任一學生作品可放大全螢幕講評；頁首加一顆「匿名模式」開關一鍵隱藏學生姓名！' },
+          { title: '🎨 DESIGN.md 美化與全班存檔', prompt: '請先寫一份 15 行 DESIGN.md 定義教室大銀幕高對比作品牆美感並套用，再加一顆「一鍵下載全班作品」按鈕方便留存教學紀錄！' }
+        ]
+      },
+      {
+        tab: '實作 4 · InterAct 安裝改造',
+        repo: 'InterAct',
+        cardIdx: 15,
+        title: '真實安裝 InterAct → 用 Agent 改造成精巧瀏覽列',
+        goal: '完整演練「下載別人的開源大專案 → 叫 Agent 協助安裝跑通 → 只改 UI 版面成不佔螢幕的瀏覽列，不破壞既有功能」！',
+        steps: [
+          '下載專案：在終端機執行 <code>git clone https://github.com/chunyifish/InterAct.git</code>（或開啟講師事先準備好的專案資料夾），用 Codex 打開該資料夾。',
+          '複製右側 <strong>Step 1 Prompt</strong> 貼給 Codex，請它依 <code>README.md / AGENTS.md</code> 協助安裝套件並在本機啟動，先親眼看到原版 InterAct 佔滿版面的樣子。',
+          '確認原版跑通後，請 Codex 找出主控台 UI 所在的檔案，接著貼上「<strong>📐 改造成細長瀏覽列</strong>」指令進行精準版面改造！',
+          '畫面變清爽後，可再疊加「收合小膠囊」、「頂／底停靠」或「閒置半透明」，最後請 Codex 跑 <code>git diff</code> 確認沒有誤動任何業務邏輯！'
+        ],
+        tip: '實戰小技巧：若研習現場網路較慢，講師可預先提供已下載好 <code>node_modules</code> 的專案資料夾，學員一打開就能直接啟動 InterAct 並進入「叫 Codex 改瀏覽列」的精華環節！',
+        mvpPrompt: '請幫我讀取這個 InterAct 專案的 README.md 與 AGENTS.md，協助安裝相依套件並在本機啟動起來（若環境缺少變數請先讓我能在本機預覽講師端介面）。\n啟動後先「禁止修改任何檔案」，用白話文告訴我：原本佔據太多螢幕空間的主控台／功能按鈕版面是寫在哪幾個檔案？',
+        addons: [
+          { title: '📐 核心改造：大版面 → 精巧瀏覽列', prompt: '我已確認原本畫面與檔案位置！請在「絕對不改壞原有互動功能邏輯」的前提下，把原本佔太多螢幕的主控台版面，改造成細長不佔空間的「瀏覽列」呈現，點擊功能鈕才展開對應操作面板！' },
+          { title: '↔️ 一鍵展開／收合小膠囊', prompt: '請在改造後的 InterAct 瀏覽列右側加一顆收合按鈕：講課時可一鍵縮成極小膠囊，要發動互動時再點一下展開！' },
+          { title: '👻 停靠切換 ＋ 閒置自動半透明', prompt: '請讓 InterAct 瀏覽列支援切換「停靠頂部／停靠底部」，並加上閒置 3 秒自動變半透明、滑鼠移入才亮起的不干擾模式！' },
+          { title: '🔍 git diff 檢查與回歸驗收', prompt: '請幫我執行 git status 與 git diff 摘要，用白話文確認我們這次只改到了前端版面呈現、完全沒有動壞原有互動功能，並將改造紀錄寫進 PROGRESS.md！' }
+        ]
+      },
+      {
+        tab: '實作 5 · 2 人線上開會原型',
+        repo: 'codex-online-classroom-guide',
+        cardIdx: 17,
+        title: '2 人線上視訊開會（WebRTC ＋ 鄰座跨機接力）',
+        goal: '免架伺服器 5 分鐘體驗親手做出「2 人視訊開會」原型，再疊加螢幕分享、聊天室並寫交接 Prompt 給鄰座升級！',
+        steps: [
+          '建立資料夾（如 <code>05-meeting</code>），貼上右側 <strong>Step 1 極速原型 Prompt</strong> 做出 2 人視訊開會單檔 HTML。',
+          '<strong>單機 3 分鐘自測法</strong>：在自己電腦同時開 2 個瀏覽器分頁，分頁 A 按「建立邀請碼」複製貼給分頁 B → 分頁 B 產生「回應碼」貼回分頁 A → 立刻看到雙方視訊連通！',
+          '成功連通後，也可以跟隔壁老師（同教室 Wi-Fi）互傳邀請碼真正視訊通話！',
+          '最後挑 1～2 個線上教學功能（螢幕分享、文字聊天室），或貼上「🤝 寫交接 Prompt」把資料夾傳給隔壁老師接手升級！'
+        ],
+        tip: '雙分頁自測時，為了避免麥克風產生回音嘯叫，記得把其中一個分頁先按「靜音」！如果教室沒有鏡頭，也可以請 Codex 加一個「模擬測試視訊畫面」按鈕方便測試。',
+        mvpPrompt: '請幫我做一個最精簡的「2 人線上開會」單檔 HTML（index.html）原型：使用純瀏覽器 WebRTC（免後端伺服器），透過「複製貼上邀請碼（Offer）與回應碼（Answer）」兩步驟建立連線；連上後同時顯示本地與遠端視訊畫面與聲音，附「開關麥克風／開關鏡頭」按鈕，並把操作步驟標示清楚（步驟 1→2→3）。越快能開兩個分頁實測連通越好！',
+        addons: [
+          { title: '🖥️ 一鍵分享老師螢幕', prompt: '請加上「分享螢幕畫面」按鈕（使用 getDisplayMedia），按一下就能把老師的鏡頭畫面切換成分享 PPT／瀏覽器畫面，再按一下切回鏡頭！' },
+          { title: '💬 免後端側邊文字聊天室', prompt: '請直接利用 WebRTC DataChannel 加上右側「文字聊天室」，免架任何伺服器就能讓開會雙方即時互傳文字訊息與網址連結！' },
+          { title: '✋ 舉手與課堂搶答互動鈕', prompt: '請在會議室下方加兩顆課堂互動鈕：「舉手發問（對方畫面跳出醒目提示）」與「課堂倒數計時器同步」，讓會議室變身線上教室！' },
+          { title: '🤝 產出鄰座跨機交接檔', prompt: '我要把這個 2 人會議室資料夾傳給隔壁老師接手升級！請幫我更新 PROGRESS.md 與 TODO.md，並寫一段「給隔壁老師電腦 Codex 貼上的接手 Prompt」，指示它先讀懂架構再問下一位老師想加什麼功能！' }
+        ]
+      }
+    ];
+
+    let activeLabIdx = 0;
+
+    function copyUniversal(key) {
+      const el = document.getElementById('u-' + key);
+      if (el) copyStr(el.textContent, '萬用指令');
+    }
+
+    function renderLabKit(idx) {
+      activeLabIdx = idx;
+      const lab = LAB_KITS[idx];
+      document.getElementById('kit-lab-tabs').innerHTML = LAB_KITS.map((item, i) => `
+        <button class="kit-tab-btn ${i === idx ? 'active' : ''}" onclick="renderLabKit(${i})" role="tab" aria-selected="${i === idx}">
+          ${esc(item.tab)}
+        </button>
+      `).join('');
+
+      document.getElementById('kit-lab-body').innerHTML = `
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <span class="badge badge-forest">對應專案：${esc(lab.repo)}</span>
+            <button class="card-ref-btn" onclick="openLightbox(${lab.cardIdx})">🖼️ 查看對應圖卡 →</button>
+          </div>
+          <h3 style="font-size:21px; font-weight:900; color:var(--forest-900); margin-bottom:6px;">${esc(lab.title)}</h3>
+          <p style="font-size:14.5px; color:var(--muted); margin-bottom:14px;">${esc(lab.goal)}</p>
+
+          <div style="font-size:13.5px; font-weight:800; color:var(--forest-900); margin-bottom:8px;">📋 學員 4 步實作操作指南</div>
+          <ol class="kit-steps-list">
+            ${lab.steps.map((st, sIdx) => `
+              <li>
+                <span class="kit-step-num">${sIdx + 1}</span>
+                <div>${st}</div>
+              </li>`).join('')}
+          </ol>
+
+          <div class="kit-tip-box">
+            <strong>💡 現場操作小抄：</strong>${lab.tip}
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="beat-box beat-orange">
+            <div class="beat-head">
+              <span>⚡ Step 1 · 5 分鐘極速原型 Prompt（直接貼給 Codex！）</span>
+              <button class="btn-copy" onclick="copyLabMvp(${idx})">一鍵複製</button>
+            </div>
+            <pre>${esc(lab.mvpPrompt)}</pre>
+          </div>
+
+          <div class="beat-box beat-lime">
+            <div class="beat-head">
+              <span>➕ Step 2 · 原型會動後，任選功能一鍵複製疊加！</span>
+              <span style="font-size:12px; color:#2b6a1e;">一次只加 1 個最穩</span>
+            </div>
+            <div class="addon-prompt-grid">
+              ${lab.addons.map((a, aIdx) => `
+                <div class="addon-prompt-item">
+                  <div>
+                    <div class="addon-prompt-title">${esc(a.title)}</div>
+                    <div class="addon-prompt-text" style="margin-top:4px;">${esc(a.prompt)}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <button class="btn-copy" onclick="copyLabAddon(${idx}, ${aIdx})">複製這項指令</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyLabMvp(idx) {
+      copyStr(LAB_KITS[idx].mvpPrompt, LAB_KITS[idx].tab + ' 極速原型');
+    }
+
+    function copyLabAddon(idx, aIdx) {
+      const a = LAB_KITS[idx].addons[aIdx];
+      copyStr(a.prompt, a.title);
+    }
+
+    renderJourney();
+    renderLabKit(0);
+    renderAgenda();
+    buildThumbs();
+  </script>
+</body>
+</html>
