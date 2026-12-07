@@ -131,6 +131,26 @@
     .architecture-layer { font-size: 13px; color: var(--accent); font-weight: 750; }
     .architecture-stage h4 { margin: 3px 0 5px; font-size: 16px; line-height: 1.4; }
     .architecture-stage p:not(.architecture-layer) { font-size: 14px; color: var(--muted); }
+
+    .term-guide { min-width: 0; border: 1px solid var(--line); color: var(--ink); }
+    .term-guide summary {
+      padding: 10px 13px; background: var(--surface-soft);
+      color: var(--accent); font-size: 14px; font-weight: 760;
+    }
+    .term-guide-count { margin-left: .45em; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .term-guide dl { display: grid; margin: 0; padding: 0 13px; }
+    .term-entry { min-width: 0; padding: 9px 0; border-top: 1px solid var(--line); }
+    .term-entry dt { font-size: 14px; line-height: 1.55; font-weight: 730; overflow-wrap: anywhere; }
+    .term-entry dt span { color: var(--accent); font-weight: 620; }
+    .term-entry dd { margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    #plain-body > .term-guide dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 19px; }
+    .lb-notes .term-guide, .lb-notes .term-entry { border-color: #6c7480; }
+    .lb-notes .term-guide summary { background: transparent; }
+    .lb-notes .term-guide-count, .lb-notes .term-entry dt, .lb-notes .term-entry dd { color: inherit; }
+    .lb-notes .term-guide summary, .lb-notes .term-entry dt span { color: #a8c9f7; }
+    @media (max-width: 680px) {
+      #plain-body > .term-guide dl { grid-template-columns: minmax(0, 1fr); }
+    }
     .architecture-tech { display: block; margin-top: 9px; color: var(--accent); font-size: 12px; }
     .architecture-notes { display: grid; gap: 4px; margin-top: 12px; color: var(--muted); font-size: 14px; }
     .architecture-notes:empty { display: none; }
@@ -571,6 +591,7 @@
       <aside id="lb-notes" class="lb-notes">
         <h4>講師解說重點</h4>
         <p id="lb-note"></p>
+        <div id="lb-terms"></div>
         <div id="lb-p1-wrap" style="display:flex; flex-direction:column; gap:6px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <h4>Step 1 極速原型 Prompt</h4>
@@ -753,6 +774,434 @@
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
+    const PLAIN_TERMS = {
+      "agent": [
+        "能照要求動手完成任務的 AI 工具",
+        "AI Agent",
+        "例如依照老師描述，建立一個網頁，再測試按鈕是否可用。"
+      ],
+      "codex": [
+        "協助製作、修改與測試程式的 AI 工具",
+        "Codex",
+        "把你的需求、操作步驟和成功條件寫給它，就能請它協助實作。"
+      ],
+      "prototype": [
+        "只保留核心動作的試用版",
+        "最小原型",
+        "例如先做到錄五秒、下載並播放，老師鏡頭可以之後再加。"
+      ],
+      "check": [
+        "自己試一次，確認結果符合預期",
+        "驗收",
+        "例如打開下載的影片，確認有錄到畫面和聲音。"
+      ],
+      "agents": [
+        "告訴 Codex 怎麼合作的規則檔",
+        "AGENTS.md",
+        "把溝通語言、可以改的範圍，以及開工前先讀哪些資料寫在這裡。"
+      ],
+      "todo": [
+        "記下接下來要做什麼的清單",
+        "TODO.md",
+        "可以列出下一步及完成時預期看到的結果。"
+      ],
+      "progress": [
+        "記錄已做事項與測試結果的檔案",
+        "PROGRESS.md",
+        "接手的人可以知道哪一步已經試過、哪一部分還卡住。"
+      ],
+      "design": [
+        "約定畫面怎麼排、用什麼字級和顏色的檔案",
+        "DESIGN.md",
+        "例如寫明投影幕上的文字要夠大，重要按鈕應放在哪裡。"
+      ],
+      "readme": [
+        "給第一次接手的人看的使用說明",
+        "README",
+        "通常會說明這是什麼、怎麼啟動，以及在哪裡找到主要資料。"
+      ],
+      "handoff": [
+        "給下一位接手者的開工指令",
+        "接手 Prompt",
+        "告訴同事的 Codex 先看哪些檔案、怎麼啟動、從哪一步繼續。"
+      ],
+      "electron": [
+        "把網頁操作畫面包成桌面程式的工具",
+        "Electron",
+        "例如讓錄影介面能像其他桌面軟體一樣獨立開啟。"
+      ],
+      "ipc": [
+        "同一個應用程式內，不同部件互傳指令的方法",
+        "IPC",
+        "老師按下「開始錄影」，畫面就能通知負責錄影的部件開始工作。"
+      ],
+      "ffmpeg": [
+        "把畫面和聲音處理成影片檔的工具",
+        "FFmpeg",
+        "在桌面錄影版裡，它會一邊接收錄影內容，一邊製作影片。"
+      ],
+      "pip": [
+        "在主要畫面角落疊一個小視窗",
+        "子母畫面／PiP",
+        "例如簡報佔滿畫面，老師的鏡頭顯示在右下角。"
+      ],
+      "mp4": [
+        "常見的影片檔案格式",
+        "MP4",
+        "這個格式可以裝畫面和聲音，檔名通常以 .mp4 結尾。"
+      ],
+      "browserVideo": [
+        "瀏覽器錄好就能下載的影片檔",
+        "WebM、MP4 等格式",
+        "兩種都可以存畫面和聲音。實際副檔名由瀏覽器支援的錄影格式決定。"
+      ],
+      "spec": [
+        "寫清楚工具怎麼操作、怎樣算完成的文件",
+        "實作規格",
+        "錄影規格可以寫成：選視窗、按開始、按停止，最後拿到能播放的影片。"
+      ],
+      "geminiLive": [
+        "即時處理語音的 Google 服務",
+        "Gemini Live",
+        "五語口譯版把老師的聲音送去處理，再接回翻譯後的文字與聲音。"
+      ],
+      "glossary": [
+        "先提供給翻譯參考的人名與課堂用語清單",
+        "詞彙表",
+        "例如告訴翻譯「小明」是學生姓名，或某個專有名詞該怎麼翻。"
+      ],
+      "tunnel": [
+        "讓手機透過臨時連結連到老師程式的服務",
+        "Cloudflare Quick Tunnel",
+        "在這個專案裡，老師開啟手機口譯後，學生用這條連結收字幕或譯音。"
+      ],
+      "key": [
+        "讓程式有權使用外部服務的憑證",
+        "API Key／金鑰",
+        "五語口譯程式用它向 Google 服務表明自己有權呼叫翻譯。它就像通行憑證，需要妥善保管。"
+      ],
+      "speech": [
+        "有些瀏覽器提供的語音辨識功能",
+        "Web Speech API",
+        "在雙行字幕原型中，網頁用這個功能把麥克風收到的話轉成文字。"
+      ],
+      "smoke": [
+        "先用少量例子確認主要功能有反應",
+        "冒煙測試",
+        "例如說幾句課堂常用的話，看看字幕是否出現和更新。"
+      ],
+      "transcript": [
+        "把上課說過的話依順序存成文字",
+        "逐字稿",
+        "匯出之後，可以像讀一份文字檔一樣從頭回看。"
+      ],
+      "host": [
+        "在老師電腦上幫全班發圖、收件的程式",
+        "課堂主機",
+        "它把題圖送到同一堂課的學生手機，再把畫記轉回教師畫面。"
+      ],
+      "express": [
+        "負責把網頁提供給使用者的程式工具",
+        "Express",
+        "學生打開加入網址，老師電腦上的這個工具就能把學生頁送到手機上。"
+      ],
+      "socket": [
+        "讓師生頁面持續互傳即時訊息的工具",
+        "Socket.IO",
+        "老師發圖、學生交卷時，對方頁面就能收到有新內容的消息。"
+      ],
+      "backup": [
+        "主要連線用不了時，可以切換的另一條路",
+        "備援",
+        "例如一般網路入口斷線時，改走備用網址，或改用教室內可直連的網路。"
+      ],
+      "lan": [
+        "同一處可讓裝置彼此連線的區域網路",
+        "LAN／區網直連",
+        "如果教室網路允許師生裝置互通，學生手機可以直接連到老師電腦。"
+      ],
+      "onlineRoute": [
+        "讓外面的手機能開到老師電腦上的頁面",
+        "Cloudflare／localhost.run 網路通道",
+        "網站示範版把這些服務作為網路入口。兩個入口都連不到時，可視網路狀況用教室內部連線。"
+      ],
+      "qr": [
+        "手機相機掃一下就能打開網址的方形圖碼",
+        "QR Code",
+        "老師把加入網址做成圖碼，學生就不用逐字輸入網址。"
+      ],
+      "annotation": [
+        "直接在一張題圖上圈、畫或標記",
+        "畫記",
+        "例如把三角形的高圈出來再送給老師。"
+      ],
+      "anonymous": [
+        "講評時暫時拿掉學生姓名",
+        "匿名講評",
+        "全班討論畫記和解題想法時，可以先隱藏作者姓名。"
+      ],
+      "supabase": [
+        "透過網路保存資料、通知其他畫面有更新的服務",
+        "Supabase",
+        "InterAct 用它記下題目與作答，再讓老師的畫面更新繳交人數和結果。"
+      ],
+      "toolbar": [
+        "把幾個常用操作集中在同一排按鈕",
+        "授課工具列",
+        "例如把開題、投票、看結果放在一排，讓老師一邊看教材一邊操作。"
+      ],
+      "opensource": [
+        "公開程式碼讓人查閱、依授權使用的軟體",
+        "開源軟體",
+        "工作坊用現成的互動工具 InterAct 練習局部改版。"
+      ],
+      "fork": [
+        "在自己的 GitHub 帳號下另存一份專案，以便修改",
+        "Fork",
+        "原作者的專案會繼續存在，你的改動發生在自己那一份。"
+      ],
+      "diff": [
+        "查看這次程式改了哪些行",
+        "git diff",
+        "就像比對文件修改前後，可以確認變更是否集中在工具列版面。"
+      ],
+      "workers": [
+        "在網路上執行程式、接收進教室請求的服務",
+        "Cloudflare Workers",
+        "學生打開教室網址時，網頁入口會把請求交給對應的教室程式。"
+      ],
+      "durable": [
+        "為每一間教室管理狀態和紀錄的程式部件",
+        "Durable Objects",
+        "例如同一間教室的老師和學生，都看到一致的課程狀態。"
+      ],
+      "sfu": [
+        "把收到的視訊和聲音分送給其他同學的服務",
+        "SFU／Realtime SFU",
+        "老師送出一份影音，轉送服務再分發給需要收看的同學。"
+      ],
+      "turn": [
+        "遇到網路限制時，幫忙中轉連線的服務",
+        "TURN",
+        "如果某段網路不能讓影音順利通過，可以透過中轉服務建立連線。"
+      ],
+      "rtc": [
+        "讓瀏覽器能即時傳送視訊、聲音或資料的技術",
+        "WebRTC",
+        "兩人開會原型可用它做視訊。全班版也可以搭配影音轉送服務。"
+      ],
+      "exchange": [
+        "兩邊建立視訊前要交換的連線資料",
+        "Offer／Answer",
+        "一邊先給邀請資料，另一邊回傳回應資料，接著瀏覽器嘗試建立連線。"
+      ],
+      "r2": [
+        "放課堂附件的雲端檔案空間",
+        "Cloudflare R2",
+        "在這個專案中，老師開啟附件功能後，課堂附件可存到這裡。"
+      ],
+      "gemini": [
+        "在這個專案中用來翻譯字幕的 Google AI",
+        "Gemini",
+        "可把原本的課堂字幕轉成選定語言，讓學生閱讀。"
+      ],
+      "selfHost": [
+        "用自己管理的電腦或主機提供網站服務",
+        "自架",
+        "這個版本用一套工具讓教室網頁能運作（Node.js），再用另一套工具轉送多人影音（Go／Pion）。"
+      ],
+      "mcp": [
+        "讓 AI 用共同方式接上外部工具和資料的規格",
+        "MCP",
+        "例如讓工具提供可查閱的檔案或可執行的操作給 AI 使用。"
+      ],
+      "skills": [
+        "為 AI 寫好的可重複使用的工作說明",
+        "Skills",
+        "例如每次整理專案時，都依同一套開工、驗收與收工步驟做。"
+      ],
+      "dataChannel": [
+        "讓兩個瀏覽器在連線時互傳文字或資料的功能",
+        "WebRTC DataChannel",
+        "可用於兩人會議室的簡單文字聊天室。"
+      ]
+    };
+
+    const CARD_TERM_IDS = [
+      [],
+      [
+        "agent",
+        "codex",
+        "prototype"
+      ],
+      [
+        "agents",
+        "progress",
+        "todo",
+        "prototype"
+      ],
+      [
+        "agents",
+        "todo",
+        "progress",
+        "design",
+        "codex"
+      ],
+      [
+        "prototype",
+        "check",
+        "todo"
+      ],
+      [
+        "mp4",
+        "ffmpeg",
+        "electron"
+      ],
+      [
+        "prototype",
+        "browserVideo",
+        "check"
+      ],
+      [
+        "pip",
+        "spec",
+        "check"
+      ],
+      [
+        "geminiLive",
+        "glossary",
+        "tunnel"
+      ],
+      [
+        "speech",
+        "prototype",
+        "check"
+      ],
+      [
+        "glossary",
+        "smoke",
+        "transcript"
+      ],
+      [
+        "host",
+        "annotation",
+        "backup",
+        "lan"
+      ],
+      [
+        "annotation",
+        "host",
+        "check"
+      ],
+      [
+        "qr",
+        "annotation",
+        "anonymous"
+      ],
+      [
+        "toolbar",
+        "supabase"
+      ],
+      [
+        "toolbar",
+        "opensource",
+        "diff",
+        "check"
+      ],
+      [
+        "workers",
+        "sfu",
+        "durable",
+        "r2",
+        "selfHost"
+      ],
+      [
+        "rtc",
+        "exchange",
+        "check"
+      ],
+      [
+        "dataChannel",
+        "handoff",
+        "readme",
+        "progress"
+      ],
+      [
+        "agent",
+        "prototype",
+        "mcp",
+        "skills"
+      ]
+    ];
+
+    const PROJECT_TERM_IDS = [
+      [
+        "electron",
+        "ipc",
+        "ffmpeg",
+        "pip",
+        "mp4"
+      ],
+      [
+        "glossary",
+        "geminiLive",
+        "tunnel",
+        "key",
+        "speech",
+        "smoke"
+      ],
+      [
+        "host",
+        "express",
+        "socket",
+        "annotation",
+        "backup",
+        "onlineRoute",
+        "lan"
+      ],
+      [
+        "toolbar",
+        "supabase",
+        "qr",
+        "opensource",
+        "fork",
+        "agents",
+        "diff"
+      ],
+      [
+        "workers",
+        "durable",
+        "sfu",
+        "turn",
+        "rtc",
+        "r2",
+        "gemini",
+        "selfHost",
+        "readme",
+        "progress",
+        "handoff"
+      ]
+    ];
+
+    function renderPlainTerms(keys, heading, expanded = false) {
+      if (!keys.length) return '';
+      const entries = keys.map(key => {
+        const [plain, term, example] = PLAIN_TERMS[key];
+        return `
+          <div class="term-entry">
+            <dt>${esc(plain)}<span>（${esc(term)}）</span></dt>
+            <dd>${esc(example)}</dd>
+          </div>
+        `;
+      }).join('');
+      return `
+        <details class="term-guide"${expanded ? ' open' : ''}>
+          <summary>${esc(heading)} <span class="term-guide-count">${keys.length} 個</span></summary>
+          <dl>${entries}</dl>
+        </details>
+      `;
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -840,6 +1289,7 @@
               <pre>${esc(s.p2)}</pre>
             </div>` : ''}
 
+          ${renderPlainTerms(CARD_TERM_IDS[slideIdx], "這張圖卡的名詞", true)}
           ${renderInlinePlainLinkHtml(slideIdx)}
         </div>
       `;
@@ -941,6 +1391,7 @@
       document.getElementById('lb-heading').textContent = s.title;
       document.getElementById('lb-img').src = s.img;
       document.getElementById('lb-note').textContent = s.note || '';
+      document.getElementById('lb-terms').innerHTML = renderPlainTerms(CARD_TERM_IDS[idx], '這張圖卡的名詞', true);
 
       const p1w = document.getElementById('lb-p1-wrap');
       const p2w = document.getElementById('lb-p2-wrap');
@@ -1475,6 +1926,7 @@
         </div>
 
         ${renderArchitecture(p.architecture)}
+        ${renderPlainTerms(PROJECT_TERM_IDS[idx], "架構圖的名詞怎麼看？")}
 
         <figure class="architecture-guide" aria-labelledby="architecture-guide-title">
           <button type="button" aria-haspopup="dialog" aria-label="放大圖卡 ${esc(card.num)}：${esc(card.title)}" onclick="openLightbox(${p.cardIdx}, this)">
