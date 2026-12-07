@@ -605,19 +605,19 @@
       {
         num: '01', cat: 'intro', pill: '圖卡 01 / 19', badge: '開場導覽', tag: '五大專案總覽', tagClass: 'badge-blue',
         img: './png/01_五大專案總覽.png', file: '01_五大專案總覽.png',
-        title: '用 AI Agent 解決教室痛點：五大專案一次看懂',
+        title: "五個教室專案",
         note: '一張圖卡看懂五個真實教室專案（螢幕錄影、五語口譯、雙向推圖畫畫、InterAct 瀏覽列改造、2 人線上開會），接著從完整版原理看起，當天練習做出最小原型。'
       },
       {
         num: '02', cat: 'intro', pill: '圖卡 02 / 19', badge: '核心心法 1', tag: '告別 Vibe Coding', tagClass: 'badge-brown',
         img: './png/02_為何不用聊天寫程式.png', file: '02_為何不用聊天寫程式.png',
-        title: '為什麼「一直跟 AI 聊天」最後都會越改越亂？',
+        title: "跟 AI 合作，要把決定留下來",
         note: '點出只靠聊天室的三大痛點：聊長就失憶、改 A 壞 B、換電腦接不上；引導老師把記憶從聊天室搬進硬碟檔案。'
       },
       {
         num: '03', cat: 'intro', pill: '圖卡 03 / 19', badge: '核心心法 2', tag: 'project-workflow-skills', tagClass: 'badge-brown',
         img: './png/03_四大專案記憶檔案.png', file: '03_四大專案記憶檔案.png',
-        title: '當 Agent 專案經理：只需管好這 4 份檔案',
+        title: "四份檔案，讓工作接得下去",
         note: '認識 AGENTS.md、TODO.md、PROGRESS.md 與 DESIGN.md 分工，搭配 project-start / project-end 節奏。',
         p1Label: '⚡ 初始化專案記憶骨架 Prompt',
         p1: '請在目前空資料夾建立三份精簡起手檔：\n1. AGENTS.md：規定繁體中文、優先做純本機單檔 HTML、不擅自改動舊功能。\n2. TODO.md：保留「接下來要加的功能」清單。\n3. PROGRESS.md：記錄今天開工狀態。'
@@ -625,19 +625,19 @@
       {
         num: '04', cat: 'intro', pill: '圖卡 04 / 19', badge: '實作心法 3', tag: '三拍節奏', tagClass: 'badge-orange',
         img: './png/04_極速原型再加功能節奏.png', file: '04_極速原型再加功能節奏.png',
-        title: '微實作三拍節奏：越快做出原型越好！',
-        note: '先把軟體當黏土：第 1 拍 5 分鐘捏出會動的單檔 HTML 原型 → 第 2 拍 10 分鐘一次加 1 個自選功能 → 第 3 拍 2 分鐘驗收寫 PROGRESS。'
+        title: "最小原型的三拍",
+        note: '先做出核心流程，親手試一次，再把結果與下一步記進 PROGRESS.md 和 TODO.md。新增功能留到課後。'
       },
       {
         num: '05', cat: 'arch', pill: '圖卡 05 / 19', badge: '專案 01 · 原理拆解', tag: 'screen-recorder', tagClass: 'badge-blue',
         img: './png/05_screen-recorder_原理.png', file: '05_screen-recorder_原理.png',
-        title: 'screen-recorder：即時 MP4 螢幕錄影原理',
+        title: "畫面和聲音，怎麼變成 MP4？",
         note: '以「教室迷你導播室」講清三塊積木：收畫面聲音鏡頭 → Electron 串流 FFmpeg 邊錄邊轉 → 下課秒拿 MP4 ＋ 規格書。'
       },
       {
         num: '06', cat: 'mvp', pill: '圖卡 06 / 19', badge: '專案 01 · Step 1 極速原型', tag: '5 分鐘先能錄影', tagClass: 'badge-orange',
         img: './png/06_screen-recorder_極速原型.png', file: '06_screen-recorder_極速原型.png',
-        title: '微實作 1（Step 1）：先做出「螢幕錄影」極速原型',
+        title: "錄五秒，再播一次",
         note: '先不管鏡頭與 FFmpeg！5 分鐘直接用瀏覽器原生 API 做出能錄螢幕＋聲音、按停止自動下載影片並可回放的純本機工具！',
         p1Label: '⚡ Step 1 · 5 分鐘「螢幕錄影」極速原型 Prompt',
         p1: '請幫我做一個單檔 HTML 螢幕錄影原型：按下「開始錄影」可選擇螢幕或視窗開始錄製（含聲音），按下「停止錄影」就自動下載影片檔，並可在頁面上直接播放確認。越快能錄出影片越好！'
@@ -645,7 +645,7 @@
       {
         num: '07', cat: 'addon', pill: '圖卡 07 / 19', badge: '專案 01 · Step 2 疊加功能', tag: '後續加上鏡頭與功能', tagClass: 'badge-lime',
         img: './png/07_screen-recorder_疊加功能.png', file: '07_screen-recorder_疊加功能.png',
-        title: '微實作 1（Step 2）：能錄影了！加上鏡頭與你要的功能',
+        title: "錄得出來之後，還能改哪裡？",
         note: '確定能錄出影片後，再讓學員依需求疊加：圓形老師鏡頭（PiP）、錄前麥克風音量測試條、3-2-1 倒數或反推實作規格書！',
         p2Label: '➕ Step 2 · 疊加圓形鏡頭 ＋ 音量條範例 Prompt',
         p2: '已經能順利錄影並下載了！請記進 TODO.md 並幫我加上這 2 個功能：\n1. 開啟老師視訊鏡頭，在錄影畫面右下角疊加可拖曳縮放的「圓形鏡頭（PiP）」。\n2. 錄前加上「麥克風即時音量測試條」，開錄前先確認有收到聲音。\n完成後更新 PROGRESS.md！'
@@ -653,13 +653,13 @@
       {
         num: '08', cat: 'arch', pill: '圖卡 08 / 19', badge: '專案 02 · 原理拆解', tag: 'MicInterpreter', tagClass: 'badge-blue',
         img: './png/08_MicInterpreter_原理.png', file: '08_MicInterpreter_原理.png',
-        title: 'MicInterpreter：麥克風五語口譯原理',
+        title: "老師說一句話，字幕和譯音從哪來？",
         note: '以「教室同聲傳譯員」拆解詞彙表、Gemini Live＋冒煙測試、以及置底字幕＋QR 手機收聽，順帶講金鑰加密與不進 Git 的紅線。'
       },
       {
         num: '09', cat: 'mvp', pill: '圖卡 09 / 19', badge: '專案 02 · Step 1 極速原型', tag: '真人開口即時出字幕', tagClass: 'badge-orange',
         img: './png/09_MicInterpreter_極速原型.png', file: '09_MicInterpreter_極速原型.png',
-        title: '微實作 2（Step 1）：先做出「即時語音雙行字幕」原型',
+        title: "說一句話，看到字幕",
         note: '免 API Key！直接用 Chrome / Edge 內建 Web Speech API 聽講者聲音，5 分鐘內實現開口講中文就在銀幕底端即時跑出兩行高對比大字字幕！',
         p1Label: '⚡ Step 1 · 5 分鐘「即時語音字幕」極速原型 Prompt',
         p1: '請做一個單檔 HTML 即時語音字幕原型：按下「開始收音」開啟麥克風（Web Speech API，zh-TW 繁體中文連續辨識、即時顯示中間結果且停頓不中斷），聽講者聲音並在螢幕底部固定顯示最新 2 行高對比大字字幕！'
@@ -667,7 +667,7 @@
       {
         num: '10', cat: 'addon', pill: '圖卡 10 / 19', badge: '專案 02 · Step 2 疊加功能', tag: '詞彙表＋冒煙測試', tagClass: 'badge-lime',
         img: './png/10_MicInterpreter_疊加功能.png', file: '10_MicInterpreter_疊加功能.png',
-        title: '微實作 2（Step 2）：幫字幕原型加上你要的功能！',
+        title: "字幕看得清，也要寫得準",
         note: '重點體驗：請 Codex 幫你加上學科專有名詞修正表，以及「一鍵自動冒煙測試按鈕」，把驗收自動化！',
         p2Label: '➕ Step 2 · 疊加詞彙表 ＋ 自動測試 Prompt',
         p2: '字幕原型很順！請幫我加上：\n1. 課堂專有名詞小抄表（自動把常辨識錯的字換成正確術語）。\n2. 一顆「執行自動冒煙測試」按鈕，自動跑 3 組案例並顯示綠燈／紅燈。\n完成後更新 PROGRESS.md！'
@@ -675,13 +675,13 @@
       {
         num: '11', cat: 'arch', pill: '圖卡 11 / 19', badge: '專案 03 · 原理拆解', tag: 'SOIL-Class', tagClass: 'badge-blue',
         img: './png/11_SOIL-Class_原理.png', file: '11_SOIL-Class_原理.png',
-        title: 'SOIL-Class：零備課截圖互動與三層備援',
+        title: "老師發一張圖，學生怎麼傳回來？",
         note: '拆解如何靠 DESIGN.md 先定視覺美學、本機免租伺服器、免 AI 直推降級，以及 Cloudflare → localhost.run → 區網三層備援。'
       },
       {
         num: '12', cat: 'mvp', pill: '圖卡 12 / 19', badge: '專案 03 · Step 1 極速原型', tag: '師生雙向推圖回傳', tagClass: 'badge-orange',
         img: './png/12_SOIL-Class_極速原型.png', file: '12_SOIL-Class_極速原型.png',
-        title: '微實作 3（Step 1）：師生雙向「推圖畫畫回傳」原型',
+        title: "發一張圖、畫一筆、收一件作品",
         note: '最貼近 SOIL-Class 靈魂的實作！老師選一張講義圖寫問題一鍵推送 → 學生端打開網頁在圖上畫畫交卷 → 老師大銀幕即時出現學生作品牆！',
         p1Label: '⚡ Step 1 · 5 分鐘「雙向推圖畫畫回傳」極速原型 Prompt',
         p1: '請幫我做一個最精簡的本機「師生圖片手繪互動」原型（極簡本機伺服器＋老師頁 teacher.html＋學生頁 student.html）：\n1. 老師頁：上傳圖片、輸入問題、按「推給學生」，下方即時顯示收到的學生作品牆。\n2. 學生頁：輸入姓名，看到老師推來的圖片與問題，用滑鼠或手指直接在圖片上畫畫作答，按「交卷」立即傳回老師頁！\n請直接幫我啟動本機伺服器，讓我立刻開兩個分頁測試！'
@@ -689,7 +689,7 @@
       {
         num: '13', cat: 'addon', pill: '圖卡 13 / 19', badge: '專案 03 · Step 2 疊加功能', tag: 'QR 掃碼＋控場講評', tagClass: 'badge-lime',
         img: './png/13_SOIL-Class_疊加功能.png', file: '13_SOIL-Class_疊加功能.png',
-        title: '微實作 3（Step 2）：升級雙向畫板與老師控場功能！',
+        title: "從一張作品，到全班都好操作",
         note: '確定能推圖收件後，疊加區網 QR Code 讓隔壁老師用手機掃碼作答，加上學生多色畫筆／Undo、老師點擊放大匿名講評，與 DESIGN.md 美化！',
         p2Label: '➕ Step 2 · 疊加 QR 掃碼 ＋ 學生畫筆 ＋ 老師講評 Prompt',
         p2: '雙向推圖回傳成功了！請幫我升級以下功能：\n1. 老師頁自動抓本機區網 IP 產生 QR Code，讓同 Wi-Fi 的手機掃碼就能進學生頁畫畫。\n2. 學生頁加上紅／藍／綠筆、黃色螢光筆與「復原 Undo」。\n3. 老師頁點擊任一作品可放大全螢幕講評，並附「匿名隱藏姓名」開關！'
@@ -697,13 +697,13 @@
       {
         num: '14', cat: 'arch', pill: '圖卡 14 / 19', badge: '專案 04 · 原理拆解', tag: 'InterAct (Fork)', tagClass: 'badge-blue',
         img: './png/14_InterAct_原理.png', file: '14_InterAct_原理.png',
-        title: 'InterAct：為何不重寫，而是 Fork 改造？',
+        title: "工具列按下開題，學生在哪裡答？",
         note: '看懂 13 種題型＋Supabase 大系統為何適合 Fork 客製，以及改造開源專案最重要的「先讀不改、最小變更」護欄。'
       },
       {
         num: '15', cat: 'mvp', pill: '圖卡 15 / 19', badge: '專案 04 · 真實安裝改造', tag: '安裝 InterAct → 改瀏覽列', tagClass: 'badge-orange',
         img: './png/15_InterAct_瀏覽列改造實作.png', file: '15_InterAct_瀏覽列改造實作.png',
-        title: '微實作 4：安裝 InterAct，用 Agent 改造成「精巧瀏覽列」',
+        title: "把大主控台改成小工具列",
         note: '真正的開源專案二次開發！先把 GitHub 上的 InterAct 安裝並在本機跑起來，再請 Codex 先定位主控台版面元件，最後「只改 UI 版面、不動原有邏輯」將大畫面收成精巧瀏覽列！',
         p1Label: '⚡ Step 1 · 安裝啟動 InterAct ＋ 定位版面檔案 Prompt',
         p1: '請幫我讀取這個 InterAct 專案的 README.md 與 AGENTS.md，協助安裝相依套件（pnpm install）並在本機啟動起來。\n啟動確認能看到原版畫面後，先「禁止修改任何檔案」，用白話文幫我找出：原本佔據過大螢幕空間的主控台／功能選單 UI 寫在哪幾個檔案？',
@@ -713,13 +713,13 @@
       {
         num: '16', cat: 'arch', pill: '圖卡 16 / 19', badge: '專案 05 · 原理拆解', tag: 'online-classroom', tagClass: 'badge-blue',
         img: './png/16_online-classroom_原理.png', file: '16_online-classroom_原理.png',
-        title: '線上同步教學平台：雙架構與跨機交接系統',
+        title: "一間線上教室，影音和留言各走哪裡？",
         note: '拆解共用前端如何對接本機 Go SFU 與 Cloudflare 雲端，並聚焦最值得老師帶走的「README 接手 Prompt ＋ 重建排錯手冊」。'
       },
       {
         num: '17', cat: 'mvp', pill: '圖卡 17 / 19', badge: '專案 05 · Step 1 極速原型', tag: '2 人線上開會原型', tagClass: 'badge-orange',
         img: './png/17_online-classroom_2人開會原型.png', file: '17_online-classroom_2人開會原型.png',
-        title: '微實作 5（Step 1）：先做出「2 人線上開會」原型',
+        title: "兩個瀏覽器視窗，先接通一次",
         note: '直接切中線上同步教學平台核心！免架 Go SFU 與 Cloudflare，5 分鐘用純 WebRTC 做出 2 人視訊開會單檔原型，開兩個分頁或跟鄰座老師就能馬上看到彼此畫面與聲音！',
         p1Label: '⚡ Step 1 · 5 分鐘「2 人線上開會」極速原型 Prompt',
         p1: '請幫我做一個最精簡的「2 人線上開會」單檔 HTML 原型：用 WebRTC 透過「複製貼上邀請碼（Offer / Answer）」建立連線，連上後馬上看到雙方視訊畫面與聲音，附開關麥克風與鏡頭按鈕。越快能連通越好！'
@@ -727,7 +727,7 @@
       {
         num: '18', cat: 'addon', pill: '圖卡 18 / 19', badge: '專案 05 · Step 2 疊加＋交接', tag: '螢幕分享／聊天／鄰座接力', tagClass: 'badge-lime',
         img: './png/18_online-classroom_疊加與接力.png', file: '18_online-classroom_疊加與接力.png',
-        title: '微實作 5（Step 2）：2 人會議室加功能與鄰座接力！',
+        title: "通話接通後，再挑一個功能加",
         note: '2 人視訊通了之後，再疊加老師線上課最常用的螢幕分享、免後端 DataChannel 聊天室或舉手搶答；也可寫好交接 Prompt 交給隔壁老師的 Codex 接手升級！',
         p2Label: '➕ Step 2 · 疊加螢幕分享／聊天室 ＋ 跨機交接 Prompt',
         p2: '2 人視訊已經連通！請幫我加上 2 個線上課堂功能：\n1. 一鍵「分享老師螢幕」切換成分享 PPT／教材畫面。\n2. 用 WebRTC DataChannel 做側邊文字聊天室與舉手按鈕。\n完成後請更新 PROGRESS.md，並寫一段給隔壁老師接手繼續升級的 Prompt！'
@@ -735,7 +735,7 @@
       {
         num: '19', cat: 'schedule', pill: '圖卡 19 / 19', badge: '一日地圖', tag: '09:00 – 16:10', tagClass: 'badge-lime',
         img: './png/19_當日流程總覽.png', file: '19_當日流程總覽.png',
-        title: '從對話到行動：一日實作流程總覽',
+        title: "一日實作路線",
         note: '收斂一整天的 4 大時段與 19 張圖卡，提醒老師把原型工具、記憶檔案模板與「先原型再加功能」的習慣帶回教室！'
       }
     ];
@@ -1358,7 +1358,7 @@
         repo: 'codex-online-classroom-guide',
         cardIdx: 16,
         labIdx: 4,
-        cardGuide: "先看自架與雲端兩條路。它們使用相同的師生介面，差別在於誰負責管理教室和轉送影音。",
+        cardGuide: "先看教室入口右邊的兩條路：一條轉送影音，另一條保存留言、課堂狀態和附件。",
         prototype: "打開兩個瀏覽器視窗，交換連線資訊，確認兩邊能看到或聽到彼此。",
         architecture: {
           "title": "線上同步教學平台架構",

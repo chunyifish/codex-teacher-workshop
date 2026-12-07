@@ -3,868 +3,494 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOIL Codex 工作坊｜20 張大字簡報級教學圖卡</title>
+  <title>SOIL 工作坊｜19 張教學圖卡</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
-      background: #e5ebe2;
-      color: #122c1e;
-      -webkit-font-smoothing: antialiased;
+    :root {
+      color-scheme: light;
+      --paper: #faf9f6;
+      --ink: #1a1a1a;
+      --muted: #5a5a5a;
+      --rule: #e2e0d8;
+      --accent: #24476e;
+      --soft: #eaf0f7;
+      --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
     }
-
-    body.capture-mode { background: transparent; overflow: hidden; }
-    body.capture-mode .viewer-toolbar { display: none !important; }
-    body.capture-mode .cards-stage { padding: 0 !important; gap: 0 !important; }
-    body.capture-mode .card-wrapper { box-shadow: none !important; border-radius: 0 !important; }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #efeeeb; color: var(--ink); font-family: var(--sans); }
+    h1, h2, p, ul, ol, dl, dd { margin: 0; }
+    button { cursor: pointer; font: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .viewer-toolbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(248, 250, 245, 0.95);
-      border-bottom: 1px solid #d1ddd0;
-      padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 2;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 18px; padding: 12px 20px; border-bottom: 1px solid var(--rule); background: var(--paper);
     }
-    .viewer-toolbar h1 { font-size: 15px; font-weight: 800; color: #0d4a2b; }
-    .toolbar-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .viewer-toolbar h1 { font-size: 16px; }
+    .toolbar-links { display: flex; flex-wrap: wrap; gap: 6px; }
     .toolbar-links a, .toolbar-links button {
-      font-family: inherit; font-size: 12px; font-weight: 700; text-decoration: none;
-      color: #1a4731; background: #ffffff; border: 1px solid #c6d6c4;
-      border-radius: 999px; padding: 4px 10px; cursor: pointer;
+      padding: 3px 7px; border: 1px solid var(--rule); color: var(--accent); font-size: 13px;
+      background: transparent; text-decoration: none;
     }
-    .toolbar-links button.primary { background: #0d5230; color: #ffffff; border-color: #0d5230; }
-
-    .cards-stage {
-      display: flex; flex-direction: column; align-items: center;
-      gap: 36px; padding: 32px 24px 64px;
-    }
-
-    /* Exact 16:9 Classroom Projector Canvas (1600x900) — BIG Typography! */
+    .toolbar-links button.primary { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+    .cards-stage { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 16px; }
     .card-wrapper {
-      width: 1600px;
-      height: 900px;
-      flex-shrink: 0;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 22px 54px rgba(15, 58, 35, 0.14);
-      position: relative;
-      background:
-        radial-gradient(circle at 92% 16%, rgba(167, 217, 130, 0.25) 0%, rgba(167, 217, 130, 0) 42%),
-        radial-gradient(circle at 8% 92%, rgba(196, 224, 178, 0.18) 0%, rgba(196, 224, 178, 0) 38%),
-        linear-gradient(125deg, #f9fbf7 0%, #f4f8f1 55%, #e8f2e2 100%);
-      padding: 36px 64px 42px;
-      display: flex;
-      flex-direction: column;
+      zoom: var(--view-scale, 1);
+      display: flex; flex-direction: column; gap: 0;
+      width: 1600px; height: 900px; padding: 53px 72px 50px;
+      background: var(--paper); overflow: hidden; flex: 0 0 auto; scroll-margin-top: 100px;
     }
+    body.capture-mode { background: var(--paper); overflow: hidden; }
+    body.capture-mode .viewer-toolbar { display: none; }
+    body.capture-mode .cards-stage { padding: 0; gap: 0; align-items: flex-start; }
 
-    /* Top Brand Bar */
     .soil-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 16px; border-bottom: 2px solid #d5e0d1;
-      margin-bottom: 24px; flex-shrink: 0;
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center; gap: 26px; border-bottom: 2px solid var(--rule);
+      padding-bottom: 16px; margin-bottom: 29px; font-size: 22px; flex: 0 0 auto;
     }
-    .soil-brand-left { display: flex; align-items: center; gap: 16px; }
-    .soil-divider { width: 2px; height: 26px; background: #c5d3c1; }
-    .soil-series { font-size: 22px; font-weight: 700; color: #44594d; letter-spacing: 0.06em; }
-    .soil-badge-right {
-      background: #0d5230; color: #ffffff;
-      font-size: 21px; font-weight: 800;
-      padding: 10px 28px; border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(13, 82, 48, 0.18);
+    .soil-wordmark { color: var(--ink); font-weight: 850; white-space: nowrap; }
+    .soil-wordmark > b { letter-spacing: .09em; }
+    .soil-series { padding-left: 24px; border-left: 2px solid var(--rule); color: var(--muted); overflow-wrap: anywhere; }
+    .soil-index { color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .soil-title-block { margin-bottom: 28px; flex: 0 0 auto; }
+    .soil-title { font: 760 59px/1.14 var(--serif); letter-spacing: -.02em; text-wrap: pretty; }
+    .soil-subtitle { color: var(--muted); margin-top: 13px; font-size: 27px; line-height: 1.42; text-wrap: pretty; }
+    .card-wrapper { padding: 48px 72px 44px; }
+    .soil-title-block { margin-bottom: 24px; }
+    .soil-title { font-size: 58px; }
+    .soil-subtitle { font-size: 28px; }
+    .card-body { flex: 1 1 auto; min-height: 0; display: grid; align-content: center; }
+    .card-caption {
+      flex: 0 0 auto; padding: 12px 19px; margin-top: 17px;
+      border-left: 4px solid var(--accent); background: var(--soft); color: var(--ink);
+      font-size: 24px; line-height: 1.34;
     }
-    .soil-badge-right.orange { background: #ea580c; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.24); }
-    .soil-badge-right.lime { background: #65a30d; box-shadow: 0 4px 14px rgba(101, 163, 13, 0.22); }
+    .flow, .trip, .workshop-map, .choice-grid, .before-after, .word-compare, .practice, .triples {
+      display: grid; min-width: 0; align-items: stretch;
+    }
+    .workshop-map { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 17px; }
+    .flow, .trip, .practice { grid-template-columns: repeat(2,minmax(0,1fr) 56px) minmax(0,1fr); }
+    .word-compare, .before-after { grid-template-columns: minmax(0,1fr) 75px minmax(0,1fr); }
+    .box, .compare-panel, .demo-window, .choice, .file-chip, .branch-dest {
+      min-width: 0; background: #fff; border: 2px solid var(--rule);
+    }
+    .box { padding: 16px 20px 19px; min-height: 300px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .box .kind { color: var(--accent); font-size: 23px; font-weight: 730; margin: 0 0 4px; }
+    .box h3, .branch-dest h3 { font-size: 31px; line-height: 1.23; margin: 4px 0; font-weight: 780; }
+    .box p, .branch-dest p { margin: 6px 0 0; line-height: 1.38; font-size: 23px; color: var(--muted); }
+    .workshop-map .box { min-height: 287px; padding-inline: 12px; }
+    .workshop-map .box h3 { font-size: 27px; }
+    .workshop-map .box p { font-size: 23px; }
+    .arrow { display: grid; place-items: center; align-self: stretch; font-size: 47px; color: var(--accent); font-weight: 690; }
+    .compare-panel { padding: 18px 24px; display: grid; align-content: start; justify-items: start; gap: 11px; }
+    .compare-panel strong { color: var(--accent); font-size: 23px; }
+    .compare-panel h3 { font-size: 31px; line-height: 1.22; margin: 0; }
+    .compare-panel p { color: var(--muted); font-size: 23px; line-height: 1.37; }
+    .compare-panel.emphasis { border-color: #8ba4bd; background: var(--soft); }
+    .file-map { display: grid; grid-template-columns: 310px 1fr; gap: 26px; align-items: center; }
+    .file-map-root { display: grid; min-height: 290px; justify-items: center; align-content: center; gap: 5px; color: var(--accent); background: var(--soft); border-left: 5px solid var(--accent); }
+    .file-map-root strong { font-size: 31px; }
+    .file-map-list { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+    .file-map-list::before { content: ""; position: absolute; left: -26px; top: 50%; width: 26px; border-top: 3px solid var(--accent); }
+    .file-chip { padding: 17px 17px 16px; min-height: 139px; }
+    .file-chip code { font-size: 24px; color: var(--accent); font-family: Consolas, var(--sans); font-weight: 750; }
+    .file-chip h3 { font-size: 26px; margin: 4px 0; line-height: 1.25; }
+    .file-chip p { font-size: 21px; line-height: 1.3; color: var(--muted); }
 
-    /* Huge Slide Titles */
-    .soil-title-block { margin-bottom: 26px; flex-shrink: 0; }
-    .soil-title {
-      font-size: 52px;
-      font-weight: 900;
-      color: #0b3d24;
-      line-height: 1.18;
-      letter-spacing: -0.01em;
+    .branch { display: grid; grid-template-columns: minmax(0,1fr) 62px minmax(0,1fr) 78px minmax(0,1.32fr); align-items: center; }
+    .branch .box { align-self: stretch; min-height: 314px; justify-content: center; }
+    .splits { display: grid; gap: 13px; }
+    .branch-dest { display: grid; grid-template-columns: 116px minmax(0,1fr); align-items: center; padding: 8px 14px; min-height: 145px; gap: 14px; }
+    .branch-dest h3 { font-size: 27px; }
+    .branch-dest p { font-size: 21px; }
+    .branch-dest .glyph { transform: scale(.8); margin-inline: -13px; }
+    .split-connector { width: 100%; height: 162px; position: relative; }
+    .split-connector::before { content: ""; position: absolute; inset: 0 4px 0 45%; border: 3px solid var(--accent); border-right: 0; }
+    .split-connector::after { content: ""; position: absolute; width: 45%; top: 50%; border-top: 3px solid var(--accent); }
+    .trip { margin-bottom: 9px; }
+    .trip .box { min-height: 266px; }
+    .return-path {
+      margin: 0 49px; padding: 4px 12px; display: flex; align-items: center; justify-content: space-between; gap: 15px;
+      border-bottom: 4px solid var(--accent); color: var(--accent); font-size: 23px; font-weight: 720;
     }
-    .soil-subtitle {
-      font-size: 26px;
-      color: #495e52;
-      margin-top: 10px;
-      font-weight: 600;
-    }
+    .return-path span:first-child, .return-path span:last-child { font-size: 35px; }
+    .demo-window { border-color: #8ba4bd; min-height: 321px; }
+    .demo-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 15px; color: var(--paper); background: var(--accent); font-size: 22px; font-weight: 740; }
+    .demo-dots { letter-spacing: .17em; font-size: 19px; }
+    .demo-content { display: grid; justify-items: center; padding: 14px 12px 16px; }
+    .demo-content .glyph { margin: 0 auto 2px; }
+    .demo-content strong { font-size: 26px; text-align: center; line-height: 1.25; }
+    .demo-action { color: var(--accent); background: var(--soft); border: 2px solid #b7c7d7; text-align: center; line-height: 1.21; padding: 6px 10px; font-size: 21px; margin-top: 10px; }
+    .choice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 22px; }
+    .choice { display: grid; grid-template-columns: 165px minmax(0,1fr); gap: 6px; align-items: center; min-height: 148px; padding: 8px 12px; }
+    .choice h3 { font-size: 29px; margin: 0 0 5px; line-height: 1.23; }
+    .choice p { font-size: 23px; color: var(--muted); line-height: 1.36; }
+    .mock-screen { width: 100%; height: 187px; border: 3px solid var(--accent); position: relative; background: #fff; overflow: hidden; }
+    .mock-screen .mock-slide { position: absolute; inset: 17px 15px 15px; background: var(--soft); padding: 10px 14px; color: var(--accent); font-size: 19px; }
+    .mock-screen .mock-slide::before, .mock-screen .mock-slide::after { content: ""; display: block; width: 44%; border-top: 3px solid #9fb2c7; margin-top: 20px; }
+    .mock-screen .mock-slide::after { width: 33%; margin-top: 12px; }
+    .mock-screen .float-panel { position: absolute; inset: 25px 21px 16px 48%; border: 3px solid var(--accent); color: var(--paper); background: var(--accent); padding: 7px 10px; font-size: 18px; }
+    .mock-screen.after .float-panel { inset: auto 18px 14px 18px; padding-block: 4px; text-align: center; }
+    .mock-screen .float-panel b { padding-inline: 3px; }
+    .agenda-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px 20px; position: relative; }
+    .agenda-stop { display: grid; min-width: 0; grid-template-columns: 97px 1fr; align-items: center; gap: 9px; padding: 10px 11px; min-height: 145px; border: 2px solid var(--rule); border-top: 4px solid var(--accent); background: #fff; }
+    .agenda-stop .glyph { transform: scale(.67); transform-origin: left center; margin-right: -38px; }
+    .agenda-stop time { font-size: 22px; color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; }
+    .agenda-stop h3 { font-size: 25px; margin: 3px 0; line-height: 1.22; }
+    .agenda-stop p { font-size: 19px; color: var(--muted); line-height: 1.3; }
 
-    /* Pills & Chips — Large */
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 22px; border-radius: 999px;
-      font-size: 22px; font-weight: 800; white-space: nowrap;
-    }
-    .pill-green { background: #0d5230; color: #ffffff; }
-    .pill-blue { background: #1c64dc; color: #ffffff; }
-    .pill-brown { background: #5e3f21; color: #ffffff; }
-    .pill-lime { background: #9be242; color: #123b1c; }
-    .pill-orange { background: #ea580c; color: #ffffff; }
-    .pill-teal { background: #0f766e; color: #ffffff; }
-
-    .chip-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .chip-code {
-      background: #ffffff; border: 1.8px solid #c3d5be;
-      border-radius: 12px; padding: 8px 18px;
-      font-size: 21px; font-weight: 800; color: #143825;
-      font-family: "Consolas", "Microsoft JhengHei", monospace;
-    }
-    .chip-orange {
-      background: #fff7ed; border: 2px solid #fb923c;
-      border-radius: 12px; padding: 9px 20px;
-      font-size: 22px; font-weight: 800; color: #9a3412;
-    }
-
-    /* 3-Column Big Flow (Intro & Architecture) */
-    .grid-3 {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-      min-height: 0;
-    }
-    .flow-3 {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 68px 1fr 68px 1fr;
-      align-items: stretch;
-      min-height: 0;
-    }
-    .flow-arrow {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; font-size: 19px; font-weight: 800; color: #4e6658; text-align: center;
-    }
-    .arrow-circle {
-      width: 48px; height: 48px; border-radius: 999px;
-      background: #ffffff; border: 2px solid #bfd2bb;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 26px; font-weight: 900; color: #0d5230;
-    }
-
-    .panel {
-      border-radius: 26px;
-      padding: 28px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .panel-green { background: rgba(252, 254, 250, 0.96); border: 2.5px solid #205c3b; }
-    .panel-blue { background: rgba(244, 249, 255, 0.96); border: 2.5px solid #8ebbf5; }
-    .panel-brown { background: rgba(252, 249, 243, 0.96); border: 2.5px solid #d1b79b; }
-    .panel-lime { background: rgba(244, 252, 234, 0.96); border: 2.5px solid #96ce5d; }
-    .panel-orange { background: rgba(255, 249, 242, 0.96); border: 2.5px solid #fb923c; }
-    .panel-teal { background: rgba(241, 251, 249, 0.96); border: 2.5px solid #59b0a0; }
-    .panel-dark {
-      background: linear-gradient(150deg, #0d5230 0%, #16653d 100%);
-      border: 2.5px solid #0b3d24;
-      color: #ffffff;
-    }
-
-    .panel-title {
-      font-size: 32px;
-      font-weight: 900;
-      color: #0b3d24;
-      line-height: 1.25;
-      margin-top: 14px;
-    }
-    .panel-dark .panel-title { color: #ffffff; }
-
-    .big-text {
-      font-size: 25px;
-      color: #263d30;
-      line-height: 1.55;
-      font-weight: 600;
-    }
-    .panel-dark .big-text { color: #e6f4ea; }
-
-    .big-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .big-bullets li {
-      font-size: 25px;
-      color: #20382b;
-      line-height: 1.42;
-      font-weight: 700;
-      padding-left: 24px;
-      position: relative;
-    }
-    .big-bullets li::before {
-      content: "•";
-      position: absolute; left: 0;
-      color: #0d5230; font-weight: 900; font-size: 26px;
-    }
-
-    .bottom-bar {
-      margin-top: 22px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 2px solid #c6d8c1;
-      border-left: 8px solid #0d5230;
-      border-radius: 16px;
-      padding: 16px 26px;
-      font-size: 25px;
-      color: #133121;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .bottom-bar.orange-bar { border-left-color: #ea580c; background: #fffaf5; border-color: #fed7aa; }
-
-    /* Dedicated Step 1 Fast Prototype Slide (Giant Readable Prompt!) */
-    .mvp-layout {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.38fr 0.72fr;
-      gap: 28px;
-      min-height: 0;
-    }
-    .giant-prompt-box {
-      background: #ffffff;
-      border: 3px dashed #ea580c;
-      border-radius: 26px;
-      padding: 34px 38px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: 0 12px 32px rgba(234, 88, 12, 0.08);
-    }
-    .giant-prompt-text {
-      font-size: 31px;
-      line-height: 1.55;
-      font-weight: 800;
-      color: #1a2e22;
-    }
-
-    /* Dedicated Step 2 Add-ons Slide (2x2 Huge Cards!) */
-    .addons-2x2 {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 22px;
-      min-height: 0;
-    }
-    .addon-big-card {
-      background: #ffffff;
-      border: 2.2px solid #a8d47b;
-      border-radius: 24px;
-      padding: 26px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 8px 22px rgba(13, 61, 36, 0.06);
-    }
-    .addon-big-title {
-      font-size: 31px;
-      font-weight: 900;
-      color: #0e3c23;
-      line-height: 1.25;
-    }
-    .addon-big-desc {
-      font-size: 24px;
-      color: #445b4e;
-      font-weight: 600;
-      line-height: 1.45;
-    }
-
-    /* Compact 3x2 Big-Type Overview Grid for 5 Projects + 1 Learning Strategy */
-    .grid-3x2 {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: 1fr 1fr;
-      gap: 20px;
-      min-height: 0;
-    }
-    .ov-card {
-      border-radius: 22px;
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ov-title {
-      font-size: 28px;
-      font-weight: 900;
-      color: #0b3d24;
-      line-height: 1.22;
-      margin-top: 6px;
-    }
-    .ov-desc {
-      font-size: 21px;
-      font-weight: 600;
-      color: #294133;
-      line-height: 1.42;
-    }
-    .ov-foot {
-      font-size: 18px;
-      font-weight: 800;
-      color: #0d5230;
-      border-top: 1.5px dashed #cad9c6;
-      padding-top: 8px;
-    }
-    .panel-dark .ov-title { color: #ffffff; }
-    .panel-dark .ov-desc { color: #e4f4e9; }
-    .panel-dark .ov-foot { color: #a7e6ba; border-top-color: rgba(255,255,255,0.24); }
-
-    /* 2-Column Large Split */
-    .grid-2 {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      min-height: 0;
-    }
-
+    /* Simple illustrations use the same navy lines and paper colors as the site. */
+    .glyph { position: relative; width: 144px; height: 121px; color: var(--accent); flex: 0 0 auto; margin: 0 0 5px; }
+    .glyph > span { position: absolute; display: block; }
+    .glyph .device { inset: 13px 7px 25px; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph .device::before { content: ""; position: absolute; height: 7px; background: var(--accent); inset: 0 0 auto; }
+    .glyph .device::after { content: ""; position: absolute; bottom: -19px; width: 58px; top: auto; left: calc(50% - 29px); height: 4px; background: var(--accent); }
+    .glyph .line1,.glyph .line2 { height: 4px; left: 28px; top: 37px; width: 66px; background: var(--accent); }
+    .glyph .line2 { top: 50px; width: 51px; opacity: .65; }
+    .glyph.captions .line1,.glyph.captions .line2 { top: 61px; left: 26px; width: 91px; }
+    .glyph.captions .line2 { top: 72px; left: 34px; width: 74px; }
+    .glyph.bar .line1 { top: 68px; left: 19px; width: 104px; height: 11px; }
+    .glyph.bar .line2 { top: 43px; left: 26px; width: 62px; }
+    .glyph.meeting .line1,.glyph.meeting .line2 { top: 37px; left: 20px; width: 46px; height: 42px; background: #9eb3c9; border: 2px solid var(--accent); }
+    .glyph.meeting .line2 { left: 74px; opacity: 1; background: #ccd9e7; }
+    .glyph.canvas .line1 { top: 36px; left: 47px; width: 50px; height: 40px; background: transparent; border: 3px dashed var(--accent); border-radius: 50%; transform: rotate(-16deg); }
+    .glyph.canvas .line2 { transform: rotate(-55deg); top: 64px; left: 87px; width: 35px; height: 7px; opacity: 1; }
+    .glyph.board .line1,.glyph.board .line2 { top: 38px; left: 24px; width: 42px; height: 33px; background: #b9ccdf; border: 2px solid var(--accent); opacity: 1; }
+    .glyph.board .line2 { left: 76px; }
+    .glyph.file .shape { width: 70px; height: 90px; inset: 13px auto auto 37px; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph.file .line1,.glyph.file .line2 { left: 51px; width: 37px; top: 49px; } .glyph.file .line2 { top: 63px; width: 32px; }
+    .glyph.folder .shape { width: 109px; height: 66px; inset: 35px auto auto 18px; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph.folder .shape::before { content: ""; position: absolute; left: -4px; top: -19px; width: 55px; height: 18px; border: 4px solid var(--accent); border-bottom: 0; background: var(--soft); }
+    .glyph.mic .shape { inset: 13px auto auto 52px; width: 39px; height: 61px; border: 4px solid var(--accent); border-radius: 21px; background: var(--soft); }
+    .glyph.mic .shape::before { content: ""; position: absolute; inset: 27px -15px -18px; border: 4px solid var(--accent); border-top: 0; border-radius: 0 0 32px 32px; }
+    .glyph.mic .shape::after { content: ""; position: absolute; top: 70px; left: 12px; width: 4px; height: 17px; background: var(--accent); }
+    .glyph.phone .shape { inset: 10px auto auto 45px; width: 55px; height: 100px; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph.phone .line1,.glyph.phone .line2 { left: 54px; width: 37px; top: 52px; } .glyph.phone .line2 { top: 67px; width: 29px; }
+    .glyph.bubble .shape { inset: 22px 14px 33px; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph.bubble .shape::after { position: absolute; bottom: -12px; left: 16px; content: ""; width: 18px; height: 18px; background: var(--soft); border-right: 4px solid var(--accent); border-bottom: 4px solid var(--accent); transform: skew(-24deg) rotate(35deg); }
+    .glyph.bubble .line1 { top: 44px; }.glyph.bubble .line2 { top: 59px; }
+    .glyph.server .shape { inset: 26px 15px 27px; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph.server .shape::before,.glyph.server .shape::after { position: absolute; content: ""; border-top: 4px solid var(--accent); left: 0; right: 0; top: 20px; }
+    .glyph.server .shape::after { top: 41px; }
+    .glyph.server .line1,.glyph.server .line2 { left: 26px; top: 37px; width: 9px; } .glyph.server .line2 { top: 59px; }
+    .glyph.cloud .shape { inset: 54px 11px 24px; background: var(--soft); border: 4px solid var(--accent); border-radius: 22px; }
+    .glyph.cloud .shape::before { position: absolute; top: -29px; left: 21px; content: ""; border: 4px solid var(--accent); border-radius: 50%; width: 62px; height: 48px; background: var(--soft); }
+    .glyph.cloud .shape::after { position: absolute; inset: 0 11px auto; height: 20px; content: ""; background: var(--soft); }
+    .glyph.camera .shape { inset: 33px 44px 33px 18px; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph.camera .shape::after { content: ""; position: absolute; left: 100%; top: 4px; border: 19px solid transparent; border-right-color: var(--accent); }
+    .glyph.timer .shape { inset: 21px auto auto 36px; width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph.timer .shape::after { position: absolute; content: ""; inset: 14px auto auto 30px; width: 18px; height: 21px; border-left: 4px solid var(--accent); border-bottom: 4px solid var(--accent); }
+    .glyph.check .shape { inset: 22px auto auto 32px; width: 79px; height: 72px; border: 4px solid var(--accent); background: var(--soft); }
+    .glyph.check .shape::after { position: absolute; content: ""; inset: 16px auto auto 16px; width: 40px; height: 24px; border-left: 5px solid var(--accent); border-bottom: 5px solid var(--accent); transform: rotate(-45deg); }
+    .glyph.wave .lines { inset: 20px 8px 23px; display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .glyph.wave i { width: 7px; height: 34px; background: var(--accent); } .glyph.wave i:nth-child(2n) { height: 54px; } .glyph.wave i:nth-child(3n) { height: 77px; }
+    .glyph.qr .tiles { inset: 13px auto auto 27px; width: 90px; height: 90px; display: grid; grid-template-columns: repeat(5,1fr); grid-template-rows: repeat(5,1fr); border: 4px solid var(--accent); padding: 6px; gap: 3px; }
+    .glyph.qr i { background: var(--soft); } .glyph.qr i:nth-child(3n+1),.glyph.qr i:nth-child(7n) { background: var(--accent); }
+    @page { size: 1600px 900px; margin: 0; }
     @media print {
-      .viewer-toolbar { display: none !important; }
-      body { background: #ffffff; }
-      .cards-stage { padding: 0; gap: 0; }
-      .card-wrapper { box-shadow: none; border-radius: 0; page-break-after: always; }
+      body { background: var(--paper); }
+      .viewer-toolbar { display: none; }
+      .cards-stage { display: block; padding: 0; }
+      .card-wrapper { zoom: 1; break-after: page; print-color-adjust: exact; }
+      .card-wrapper:last-child { break-after: auto; }
     }
   </style>
 </head>
 <body>
-  <div class="viewer-toolbar">
-    <h1>SOIL Codex 工作坊｜20 張教室大字簡報級圖卡</h1>
-    <div class="toolbar-links" id="nav-links"></div>
-  </div>
-
-  <div class="cards-stage" id="stage"></div>
-
+  <header class="viewer-toolbar">
+    <h1>SOIL 工作坊｜19 張教學圖卡</h1>
+    <nav class="toolbar-links" aria-label="圖卡導覽">
+      <a href="./index.html">返回工作坊</a>
+      <a href="#card-1" aria-label="第 1 張圖卡">01</a>
+      <a href="#card-2" aria-label="第 2 張圖卡">02</a>
+      <a href="#card-3" aria-label="第 3 張圖卡">03</a>
+      <a href="#card-4" aria-label="第 4 張圖卡">04</a>
+      <a href="#card-5" aria-label="第 5 張圖卡">05</a>
+      <a href="#card-6" aria-label="第 6 張圖卡">06</a>
+      <a href="#card-7" aria-label="第 7 張圖卡">07</a>
+      <a href="#card-8" aria-label="第 8 張圖卡">08</a>
+      <a href="#card-9" aria-label="第 9 張圖卡">09</a>
+      <a href="#card-10" aria-label="第 10 張圖卡">10</a>
+      <a href="#card-11" aria-label="第 11 張圖卡">11</a>
+      <a href="#card-12" aria-label="第 12 張圖卡">12</a>
+      <a href="#card-13" aria-label="第 13 張圖卡">13</a>
+      <a href="#card-14" aria-label="第 14 張圖卡">14</a>
+      <a href="#card-15" aria-label="第 15 張圖卡">15</a>
+      <a href="#card-16" aria-label="第 16 張圖卡">16</a>
+      <a href="#card-17" aria-label="第 17 張圖卡">17</a>
+      <a href="#card-18" aria-label="第 18 張圖卡">18</a>
+      <a href="#card-19" aria-label="第 19 張圖卡">19</a>
+      <button class="primary" type="button" onclick="window.print()">列印 / 存 PDF</button>
+    </nav>
+  </header>
+  <main class="cards-stage">
+    <section id="card-1" class="card-wrapper" aria-labelledby="title-1">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">總覽</span>
+        <span class="soil-index">01 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-1" class="soil-title">五個教室專案</h2>
+        <p class="soil-subtitle">從老師每天做的事出發，先看懂，再做出一個可操作的小版本。</p>
+      </div>
+      <div class="card-body"><div class="workshop-map"><div class="box"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">錄一段課</span><h3>螢幕錄影</h3><p>把操作示範存成影片</p></div><div class="box"><div class="glyph captions" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">讓學生聽懂</span><h3>五語口譯</h3><p>一段話變成字幕或譯音</p></div><div class="box"><div class="glyph canvas" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">看見學生想法</span><h3>推圖與畫記</h3><p>發一張圖，收回每人畫記</p></div><div class="box"><div class="glyph bar" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">把空間還給簡報</span><h3>InterAct</h3><p>把授課控制集中到工具列</p></div><div class="box"><div class="glyph meeting" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">讓兩個人連線</span><h3>線上教室</h3><p>接通視訊，確認聽得到</p></div></div></div>
+      <p class="card-caption">現場實作｜每個專案先驗證一個核心流程。</p>
+    </section>
+    <section id="card-2" class="card-wrapper" aria-labelledby="title-2">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">核心觀念</span>
+        <span class="soil-index">02 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-2" class="soil-title">跟 AI 合作，要把決定留下來</h2>
+        <p class="soil-subtitle">需求、驗收和交接有地方可找，下一次才接得上。</p>
+      </div>
+      <div class="card-body"><div class="word-compare"><div class="compare-panel"><strong>只留在對話裡</strong><div class="glyph bubble" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><h3>拉長後要翻聊天紀錄</h3><p>改過什麼、哪裡還沒驗證，交給同事也要重新找。</p></div><span class="arrow" aria-hidden="true">→</span><div class="compare-panel emphasis"><strong>寫進專案資料夾</strong><div class="glyph folder" aria-hidden="true"><span class="shape"></span></div><h3>用檔案接續工作</h3><p>規則寫進 AGENTS.md，進度寫進 PROGRESS.md，待辦與驗收放進 TODO.md。</p></div></div></div>
+      <p class="card-caption">例｜今天確認錄影能存檔，就把測法和結果一起記下來。</p>
+    </section>
+    <section id="card-3" class="card-wrapper" aria-labelledby="title-3">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">專案檔案</span>
+        <span class="soil-index">03 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-3" class="soil-title">四份檔案，讓工作接得下去</h2>
+        <p class="soil-subtitle">把資料放到同一個專案資料夾，下一次請 Codex 開工先讀它們。</p>
+      </div>
+      <div class="card-body"><div class="file-map"><div class="file-map-root"><div class="glyph folder" aria-hidden="true"><span class="shape"></span></div><strong>專案資料夾</strong></div><div class="file-map-list"><div class="file-chip"><code>AGENTS.md</code><h3>怎麼合作</h3><p>語言、範圍、修改規則</p></div><div class="file-chip"><code>TODO.md</code><h3>下一步做什麼</h3><p>待辦、優先順序、驗收條件</p></div><div class="file-chip"><code>PROGRESS.md</code><h3>今天做到哪裡</h3><p>完成項目、驗證結果、卡關處</p></div><div class="file-chip"><code>DESIGN.md</code><h3>畫面要長什麼樣</h3><p>字級、配色、版面原則</p></div></div></div></div>
+      <p class="card-caption">開工先讀檔；收工寫下實際完成和驗證的事。</p>
+    </section>
+    <section id="card-4" class="card-wrapper" aria-labelledby="title-4">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">實作節奏</span>
+        <span class="soil-index">04 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-4" class="soil-title">最小原型的三拍</h2>
+        <p class="soil-subtitle">一句話說核心需求，再實際操作一次把結果確認清楚。</p>
+      </div>
+      <div class="card-body"><div class="flow"><div class="box"><div class="glyph bubble" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">說清楚</span><h3>挑一個畫面、一個動作</h3><p>想看到什麼結果？</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">做出來</span><h3>先跑通這個動作</h3><p>用最少的頁面和功能。</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph check" aria-hidden="true"><span class="shape"></span></div><span class="kind">試過、記下來</span><h3>操作後寫下結果</h3><p>延伸點子放進 TODO.md。</p></div></div></div>
+      <p class="card-caption">課堂例｜能錄一段畫面並播放，這一輪就驗收。</p>
+    </section>
+    <section id="card-5" class="card-wrapper" aria-labelledby="title-5">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">原理 · 螢幕錄影</span>
+        <span class="soil-index">05 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-5" class="soil-title">畫面和聲音，怎麼變成 MP4？</h2>
+        <p class="soil-subtitle">跟著錄影從老師的筆電走到最後的檔案。</p>
+      </div>
+      <div class="card-body"><div class="flow"><div class="box"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">收進來</span><h3>選視窗與麥克風</h3><p>需要時可加老師鏡頭。</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph wave" aria-hidden="true"><span class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><span class="kind">邊錄邊處理</span><h3>把畫面和聲音合在一起</h3><p>桌面版由 FFmpeg 製作影片。</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph file" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><span class="kind">拿到檔案</span><h3>停止後存成 MP4</h3><p>存到老師自己的電腦。</p></div></div></div>
+      <p class="card-caption">完整版｜桌面操作由 Electron 提供，影片處理在本機完成。</p>
+    </section>
+    <section id="card-6" class="card-wrapper" aria-labelledby="title-6">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">現場原型 · 螢幕錄影</span>
+        <span class="soil-index">06 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-6" class="soil-title">錄五秒，再播一次</h2>
+        <p class="soil-subtitle">用瀏覽器完成錄製和下載即可；格式取決於瀏覽器支援。</p>
+      </div>
+      <div class="card-body"><div class="practice"><div class="demo-window"><div class="demo-bar"><span>選畫面</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><strong>選一個視窗</strong><span class="demo-action">開始錄影</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="demo-window"><div class="demo-bar"><span>錄一小段</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph timer" aria-hidden="true"><span class="shape"></span></div><strong>說一句話</strong><span class="demo-action">停止錄影</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="demo-window"><div class="demo-bar"><span>播放影片</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><strong>下載後開啟</strong><span class="demo-action">看得到、聽得到</span></div></div></div></div>
+      <p class="card-caption">驗收｜能選畫面、錄一段、下載並播放。</p>
+    </section>
+    <section id="card-7" class="card-wrapper" aria-labelledby="title-7">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">課後延伸 · 螢幕錄影</span>
+        <span class="soil-index">07 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-7" class="soil-title">錄得出來之後，還能改哪裡？</h2>
+        <p class="soil-subtitle">看教室真正需要什麼，再挑一項加。</p>
+      </div>
+      <div class="card-body"><div class="choice-grid"><div class="choice"><div class="glyph camera" aria-hidden="true"><span class="shape"></span></div><div><h3>圓形老師鏡頭</h3><p>示範時也看得到老師</p></div></div><div class="choice"><div class="glyph wave" aria-hidden="true"><span class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div><h3>收音音量條</h3><p>開錄前先確認有收到聲音</p></div></div><div class="choice"><div class="glyph timer" aria-hidden="true"><span class="shape"></span></div><div><h3>錄影倒數</h3><p>開錄前留時間準備</p></div></div><div class="choice"><div class="glyph file" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><div><h3>寫成實作規格</h3><p>下次可以照著重建</p></div></div></div></div>
+      <p class="card-caption">課後驗收｜加完再錄一段，確認原本的錄影流程仍可用。</p>
+    </section>
+    <section id="card-8" class="card-wrapper" aria-labelledby="title-8">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">原理 · 五語口譯</span>
+        <span class="soil-index">08 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-8" class="soil-title">老師說一句話，字幕和譯音從哪來？</h2>
+        <p class="soil-subtitle">聲音先送去翻譯，再回到講台或學生手機。</p>
+      </div>
+      <div class="card-body"><div class="branch"><div class="box"><div class="glyph mic" aria-hidden="true"><span class="shape"></span></div><h3>老師講話</h3><p>麥克風收音</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph cloud" aria-hidden="true"><span class="shape"></span></div><h3>雲端翻譯</h3><p>Gemini Live 參考課堂詞彙</p></div><span class="split-connector" aria-hidden="true"></span><div class="splits"><div class="branch-dest"><div class="glyph captions" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><h3>講台電腦</h3><p>顯示字幕</p></div></div><div class="branch-dest"><div class="glyph phone" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><div><h3>學生手機</h3><p>開啟手機功能後可選語言收聽</p></div></div></div></div></div>
+      <p class="card-caption">可選繁中、英、日、越、泰；手機接收由老師開啟。</p>
+    </section>
+    <section id="card-9" class="card-wrapper" aria-labelledby="title-9">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">現場原型 · 雙行字幕</span>
+        <span class="soil-index">09 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-9" class="soil-title">說一句話，看到字幕</h2>
+        <p class="soil-subtitle">先驗證瀏覽器能收音並顯示文字。</p>
+      </div>
+      <div class="card-body"><div class="practice"><div class="demo-window"><div class="demo-bar"><span>開始收音</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph mic" aria-hidden="true"><span class="shape"></span></div><strong>允許麥克風</strong><span class="demo-action">按下開始</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="demo-window"><div class="demo-bar"><span>開口說話</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph wave" aria-hidden="true"><span class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><strong>請翻到第三頁</strong><span class="demo-action">再說一句，等字幕更新</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="demo-window"><div class="demo-bar"><span>看到雙行字幕</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph captions" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><strong>請翻到第三頁</strong><span class="demo-action">我們先看第一題</span></div></div></div></div>
+      <p class="card-caption">驗收｜畫面保留最新兩行，說下一句後會更新。</p>
+    </section>
+    <section id="card-10" class="card-wrapper" aria-labelledby="title-10">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">課後延伸 · 雙行字幕</span>
+        <span class="soil-index">10 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-10" class="soil-title">字幕看得清，也要寫得準</h2>
+        <p class="soil-subtitle">從課堂用語和投影可讀性開始。</p>
+      </div>
+      <div class="card-body"><div class="choice-grid"><div class="choice"><div class="glyph bubble" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><div><h3>詞彙替換</h3><p>把常寫錯的詞修成學科用語</p></div></div><div class="choice"><div class="glyph check" aria-hidden="true"><span class="shape"></span></div><div><h3>測試按鈕</h3><p>用幾組樣例確認基本功能</p></div></div><div class="choice"><div class="glyph captions" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><h3>字級與對比</h3><p>換成投影看得清的文字</p></div></div><div class="choice"><div class="glyph file" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><div><h3>匯出逐字稿</h3><p>保留整堂課的字幕文字</p></div></div></div></div>
+      <p class="card-caption">課後驗收｜用一句常見用語測試字幕，再打開匯出的檔案。</p>
+    </section>
+    <section id="card-11" class="card-wrapper" aria-labelledby="title-11">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">原理 · 推圖與畫記</span>
+        <span class="soil-index">11 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-11" class="soil-title">老師發一張圖，學生怎麼傳回來？</h2>
+        <p class="soil-subtitle">老師電腦負責把圖發到同一間教室，也負責收回畫記。</p>
+      </div>
+      <div class="card-body"><div class="trip"><div class="box"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><h3>教師端</h3><p>截取教材、發題</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph server" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><h3>課堂主機</h3><p>轉交題圖與作答</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph canvas" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><h3>學生端</h3><p>在手機圖上畫記</p></div></div><div class="return-path"><span aria-hidden="true">↖</span><span>學生的畫記傳回教師端</span><span aria-hidden="true">↓</span></div></div>
+      <p class="card-caption">完整版｜網路通道可備援。師生在同一個可互通的網路上，也可直連。</p>
+    </section>
+    <section id="card-12" class="card-wrapper" aria-labelledby="title-12">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">現場原型 · 推圖回傳</span>
+        <span class="soil-index">12 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-12" class="soil-title">發一張圖、畫一筆、收一件作品</h2>
+        <p class="soil-subtitle">先開教師頁和學生頁，讓同一張圖完成一趟來回。</p>
+      </div>
+      <div class="card-body"><div class="practice"><div class="demo-window"><div class="demo-bar"><span>教師頁</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><strong>選一張題圖</strong><span class="demo-action">按下發布</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="demo-window"><div class="demo-bar"><span>學生頁</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph canvas" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><strong>在圖上圈一處</strong><span class="demo-action">按下送出</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="demo-window"><div class="demo-bar"><span>教師作品區</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph board" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><strong>看到學生的圈記</strong><span class="demo-action">確認回來的是這張圖</span></div></div></div></div>
+      <p class="card-caption">驗收｜教師看見有學生畫記的同一張題圖。</p>
+    </section>
+    <section id="card-13" class="card-wrapper" aria-labelledby="title-13">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">課後延伸 · 推圖與畫記</span>
+        <span class="soil-index">13 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-13" class="soil-title">從一張作品，到全班都好操作</h2>
+        <p class="soil-subtitle">四個延伸功能，分別解決加入、作答、講評和保存。</p>
+      </div>
+      <div class="card-body"><div class="choice-grid"><div class="choice"><div class="glyph qr" aria-hidden="true"><span class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div><h3>掃碼加入</h3><p>省去手打網址</p></div></div><div class="choice"><div class="glyph canvas" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><h3>多色畫筆與復原</h3><p>畫錯一筆可撤回</p></div></div><div class="choice"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><h3>放大或匿名講評</h3><p>全班一起看同一件作品</p></div></div><div class="choice"><div class="glyph folder" aria-hidden="true"><span class="shape"></span></div><div><h3>整理並保存作品</h3><p>把講評內容帶到課後</p></div></div></div></div>
+      <p class="card-caption">課後驗收｜用一台學生手機完整試一次加入、畫記與送出。</p>
+    </section>
+    <section id="card-14" class="card-wrapper" aria-labelledby="title-14">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">原理 · InterAct</span>
+        <span class="soil-index">14 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-14" class="soil-title">工具列按下開題，學生在哪裡答？</h2>
+        <p class="soil-subtitle">InterAct 用既有的雲端服務，把教師、學生與作答結果連起來。</p>
+      </div>
+      <div class="card-body"><div class="trip"><div class="box"><div class="glyph bar" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><h3>教師端</h3><p>發布題目、查看結果</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph cloud" aria-hidden="true"><span class="shape"></span></div><h3>雲端資料服務</h3><p>Supabase 同步題目與答案</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph phone" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><h3>學生端</h3><p>加入同一輪、送出答案</p></div></div><div class="return-path"><span aria-hidden="true">↖</span><span>學生作答後，結果同步到教師端</span><span aria-hidden="true">↓</span></div></div>
+      <p class="card-caption">改造焦點｜先跑通既有系統，再縮小老師使用的工具列。</p>
+    </section>
+    <section id="card-15" class="card-wrapper" aria-labelledby="title-15">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">現場實作 · InterAct</span>
+        <span class="soil-index">15 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-15" class="soil-title">把大主控台改成小工具列</h2>
+        <p class="soil-subtitle">比對改前、改後兩種授課介面。</p>
+      </div>
+      <div class="card-body"><div class="before-after"><div class="compare-panel"><strong>改前</strong><div class="mock-screen before" aria-hidden="true"><div class="mock-slide">課堂簡報</div><div class="float-panel">開題<br>投票<br>查看結果</div></div><h3>主控台蓋住一部分簡報</h3><p>老師可以開題，但佔用教材畫面。</p></div><span class="arrow" aria-hidden="true">→</span><div class="compare-panel"><strong>改後</strong><div class="mock-screen after" aria-hidden="true"><div class="mock-slide">課堂簡報</div><div class="float-panel"><b>開題</b>　投票　查看結果</div></div><h3>操作集中在下方工具列</h3><p>老師仍能開題，教材區能保留更多空間。</p></div></div></div>
+      <p class="card-caption">驗收｜走一次「老師開題 → 學生作答 → 老師看到答案」，確認原流程仍能使用。</p>
+    </section>
+    <section id="card-16" class="card-wrapper" aria-labelledby="title-16">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">原理 · 線上教室</span>
+        <span class="soil-index">16 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-16" class="soil-title">一間線上教室，影音和留言各走哪裡？</h2>
+        <p class="soil-subtitle">老師和學生從瀏覽器入班。影音、紀錄和附件分工處理。</p>
+      </div>
+      <div class="card-body"><div class="branch"><div class="box"><div class="glyph meeting" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><h3>師生瀏覽器</h3><p>進入同一間教室</p></div><span class="arrow" aria-hidden="true">→</span><div class="box"><div class="glyph server" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><h3>教室入口</h3><p>把人送進對的房間</p></div><span class="split-connector" aria-hidden="true"></span><div class="splits"><div class="branch-dest"><div class="glyph camera" aria-hidden="true"><span class="shape"></span></div><div><h3>影音轉送</h3><p>把鏡頭、聲音與教材畫面分送出去</p></div></div><div class="branch-dest"><div class="glyph folder" aria-hidden="true"><span class="shape"></span></div><div><h3>教室紀錄與附件</h3><p>保存留言、課堂狀態和文件</p></div></div></div></div></div>
+      <p class="card-caption">完整版可自架或部署到 Cloudflare。交接時記錄部署方式與驗收結果。</p>
+    </section>
+    <section id="card-17" class="card-wrapper" aria-labelledby="title-17">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">現場原型 · 線上教室</span>
+        <span class="soil-index">17 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-17" class="soil-title">兩個瀏覽器視窗，先接通一次</h2>
+        <p class="soil-subtitle">用 WebRTC 建立兩人視訊。</p>
+      </div>
+      <div class="card-body"><div class="practice"><div class="demo-window"><div class="demo-bar"><span>開兩個視窗</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph meeting" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><strong>A 和 B 各開一頁</strong><span class="demo-action">允許鏡頭與麥克風</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="demo-window"><div class="demo-bar"><span>交換連線資訊</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph bubble" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><strong>A 給邀請、B 給回應</strong><span class="demo-action">貼到另一個視窗</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="demo-window"><div class="demo-bar"><span>看到另一端</span><span class="demo-dots" aria-hidden="true">•••</span></div><div class="demo-content"><div class="glyph meeting" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><strong>測試畫面與聲音</strong><span class="demo-action">切一下靜音再確認</span></div></div></div></div>
+      <p class="card-caption">驗收｜至少能確認對方的畫面或聲音傳到另一端。</p>
+    </section>
+    <section id="card-18" class="card-wrapper" aria-labelledby="title-18">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">課後延伸 · 線上教室</span>
+        <span class="soil-index">18 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-18" class="soil-title">通話接通後，再挑一個功能加</h2>
+        <p class="soil-subtitle">也可以先寫交接說明，讓同事能從同一版開始。</p>
+      </div>
+      <div class="card-body"><div class="choice-grid"><div class="choice"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><h3>分享教材畫面</h3><p>投影簡報或瀏覽器視窗</p></div></div><div class="choice"><div class="glyph bubble" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><div><h3>文字聊天室</h3><p>在通話中傳短訊息</p></div></div><div class="choice"><div class="glyph timer" aria-hidden="true"><span class="shape"></span></div><div><h3>舉手與搶答</h3><p>把課堂操作放進會議室</p></div></div><div class="choice"><div class="glyph file" aria-hidden="true"><span class="shape"></span><span class="line1"></span><span class="line2"></span></div><div><h3>寫交接說明</h3><p>記下怎麼啟動、怎麼測、接著做什麼</p></div></div></div></div>
+      <p class="card-caption">課後驗收｜加上選定功能後，再接通一次兩人通話。</p>
+    </section>
+    <section id="card-19" class="card-wrapper" aria-labelledby="title-19">
+      <header class="soil-topbar">
+        <span class="soil-wordmark"><b>SOIL</b> 工作坊</span>
+        <span class="soil-series">當日流程</span>
+        <span class="soil-index">19 / 19</span>
+      </header>
+      <div class="soil-title-block">
+        <h2 id="title-19" class="soil-title">一日實作路線</h2>
+        <p class="soil-subtitle">2027 年 1 月 27 日（三） · 國立臺北大學人文學院語言中心 506 資訊教室</p>
+      </div>
+      <div class="card-body"><div class="agenda-grid"><div class="agenda-stop"><div class="glyph folder" aria-hidden="true"><span class="shape"></span></div><div><time>09:00–10:15</time><h3>認識 AI Agent</h3><p>最小原型、專案檔案</p></div></div><div class="agenda-stop"><div class="glyph screen" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><time>10:25–11:50</time><h3>做出螢幕錄影</h3><p>檔案工具與 MCP</p></div></div><div class="agenda-stop"><div class="glyph timer" aria-hidden="true"><span class="shape"></span></div><div><time>11:50–13:00</time><h3>午餐與交流</h3><p>用餐依行前通知</p></div></div><div class="agenda-stop"><div class="glyph captions" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><time>13:00–14:20</time><h3>做出雙行字幕</h3><p>Skills 工作流程</p></div></div><div class="agenda-stop"><div class="glyph canvas" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><time>14:30–15:20</time><h3>推圖回傳與 InterAct</h3><p>發圖、畫記、工具列小改</p></div></div><div class="agenda-stop"><div class="glyph meeting" aria-hidden="true"><span class="device"></span><span class="line1"></span><span class="line2"></span></div><div><time>15:20–16:10</time><h3>接通兩人視訊</h3><p>實測核心流程</p></div></div></div></div>
+      <p class="card-caption">講師 李俊儀教授 · 主辦 國立臺北大學師資培育中心</p>
+    </section>
+  </main>
   <script>
-    const LOGO_SVG = `
-      <svg width="112" height="36" viewBox="0 0 112 36" fill="none">
-        <text x="0" y="27" font-family="Georgia, serif" font-size="30" font-weight="900" fill="#0d5230" letter-spacing="3">SOIL</text>
-        <path d="M58 6 C62 1, 70 2, 68 8 C64 10, 59 9, 58 6 Z" fill="#6ab04c"/>
-        <path d="M12 30 Q26 35 42 30 M56 30 Q74 35 94 30" stroke="#4f6d5a" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
-      </svg>`;
-
-    function topbar(series, badge, badgeType = '') {
-      return `
-        <div class="soil-topbar">
-          <div class="soil-brand-left">
-            ${LOGO_SVG}
-            <div class="soil-divider"></div>
-            <div class="soil-series">${series}</div>
-          </div>
-          <div class="soil-badge-right ${badgeType}">${badge}</div>
-        </div>`;
-    }
-
-    function archSlide(cfg) {
-      return `
-        <section id="card-${cfg.num}" class="card-wrapper">
-          ${topbar(`原理拆解 · ${String(cfg.num).padStart(2,'0')} / 19`, cfg.badge)}
-          <div class="soil-title-block">
-            <div class="soil-title">${cfg.title}</div>
-            <div class="soil-subtitle">${cfg.subtitle}</div>
-          </div>
-          <div class="flow-3">
-            ${cfg.cols.map((c, i) => `
-              <div class="panel ${c.panelClass}">
-                <div>
-                  <span class="pill ${c.pillClass}">${c.step}</span>
-                  <div class="panel-title">${c.heading}</div>
-                </div>
-                <ul class="big-bullets">
-                  ${c.points.map(p => `<li>${p}</li>`).join('')}
-                </ul>
-                <div class="chip-row">
-                  ${c.chips.map(ch => `<span class="chip-code">${ch}</span>`).join('')}
-                </div>
-              </div>
-              ${i < 2 ? `
-                <div class="flow-arrow">
-                  <div class="arrow-circle">→</div>
-                  <span>${cfg.arrows[i]}</span>
-                </div>` : ''}
-            `).join('')}
-          </div>
-          <div class="bottom-bar">🗣️ <strong>一句話記住：</strong>${cfg.metaphor}</div>
-        </section>`;
-    }
-
-    function mvpSlide(cfg) {
-      return `
-        <section id="card-${cfg.num}" class="card-wrapper">
-          ${topbar(`微實作 Step 1 · ${String(cfg.num).padStart(2,'0')} / 19`, cfg.badge, 'orange')}
-          <div class="soil-title-block">
-            <div class="soil-title">${cfg.title}</div>
-            <div class="soil-subtitle">${cfg.subtitle}</div>
-          </div>
-          <div class="mvp-layout">
-            <div class="giant-prompt-box">
-              <div><span class="pill pill-orange">💬 第一句起手 Prompt（直接照著下給 Codex！）</span></div>
-              <div class="giant-prompt-text">${cfg.prompt}</div>
-              <div style="font-size:21px; color:#9a3412; font-weight:800;">⚡ 原則：先求 5 分鐘打開看到畫面動起來，先不追求完美！</div>
-            </div>
-            <div class="panel panel-orange">
-              <div>
-                <span class="pill pill-brown">🎯 這 5 分鐘只要確認</span>
-                <div class="panel-title" style="color:#5e3f21;">能動就過關！</div>
-              </div>
-              <ul class="big-bullets">
-                ${cfg.checks.map(c => `<li>${c}</li>`).join('')}
-              </ul>
-              <div class="chip-row">
-                <span class="chip-orange">${cfg.tag}</span>
-              </div>
-            </div>
-          </div>
-        </section>`;
-    }
-
-    function addonSlide(cfg) {
-      return `
-        <section id="card-${cfg.num}" class="card-wrapper">
-          ${topbar(`微實作 Step 2 · ${String(cfg.num).padStart(2,'0')} / 19`, cfg.badge, 'lime')}
-          <div class="soil-title-block">
-            <div class="soil-title">${cfg.title}</div>
-            <div class="soil-subtitle">${cfg.subtitle}</div>
-          </div>
-          <div class="addons-2x2">
-            ${cfg.addons.map(a => `
-              <div class="addon-big-card">
-                <div class="addon-big-title">${a.title}</div>
-                <div class="addon-big-desc">${a.desc}</div>
-              </div>`).join('')}
-          </div>
-          <div class="bottom-bar orange-bar">🏁 <strong>收工口令：</strong>${cfg.wrapUp}</div>
-        </section>`;
-    }
-
-    const SLIDES = [
-      // 01: 五大專案總覽（合併成單張大字版！）
-      `
-      <section id="card-1" class="card-wrapper">
-        ${topbar('開場導覽 · 01 / 19', '五大教室專案總覽')}
-        <div class="soil-title-block" style="margin-bottom:20px;">
-          <div class="soil-title">用 AI Agent 解決教室痛點：五大專案一次看懂</div>
-          <div class="soil-subtitle">從單機工具、AI 口譯、雙向互動到開源改造與線上教室，一頁看懂今日五個實戰藍本。</div>
-        </div>
-        <div class="grid-3x2">
-          <div class="ov-card panel-green">
-            <div>
-              <span class="pill pill-green" style="padding:5px 16px; font-size:17px;">01 · screen-recorder</span>
-              <div class="ov-title">即時 MP4 螢幕錄影</div>
-            </div>
-            <p class="ov-desc">免裝大軟體、邊錄邊轉 MP4，後續再疊加圓形鏡頭與音量條。</p>
-            <div class="ov-foot">焦點：規格驅動開發</div>
-          </div>
-          <div class="ov-card panel-blue">
-            <div>
-              <span class="pill pill-blue" style="padding:5px 16px; font-size:17px;">02 · MicInterpreter</span>
-              <div class="ov-title">麥克風五語即時口譯</div>
-            </div>
-            <p class="ov-desc">真人收音即時雙行字幕、課堂詞彙表與手機 QR 口譯。</p>
-            <div class="ov-foot" style="color:#1c64dc;">焦點：AI ＋ 冒煙測試</div>
-          </div>
-          <div class="ov-card panel-lime">
-            <div>
-              <span class="pill pill-lime" style="padding:5px 16px; font-size:17px;">03 · SOIL-Class</span>
-              <div class="ov-title">零備課・截圖即出題</div>
-            </div>
-            <p class="ov-desc">師生雙向推圖畫畫回傳大銀幕，具三層斷網備援。</p>
-            <div class="ov-foot" style="color:#2b6a1e;">焦點：設計 ＋ 斷網備援</div>
-          </div>
-          <div class="ov-card panel-teal">
-            <div>
-              <span class="pill pill-teal" style="padding:5px 16px; font-size:17px;">04 · InterAct</span>
-              <div class="ov-title">InterAct 互動系統改造</div>
-            </div>
-            <p class="ov-desc">安裝開源大系統，用 Agent 把佔滿螢幕的版面改成精巧瀏覽列。</p>
-            <div class="ov-foot" style="color:#0f766e;">焦點：Fork 安全改造</div>
-          </div>
-          <div class="ov-card panel-brown">
-            <div>
-              <span class="pill pill-brown" style="padding:5px 16px; font-size:17px;">05 · online-classroom</span>
-              <div class="ov-title">線上同步教學平台</div>
-            </div>
-            <p class="ov-desc">先做 2 人視訊開會原型，再疊加螢幕分享、聊天室與跨機交接。</p>
-            <div class="ov-foot" style="color:#5e3f21;">焦點：跨機交接文件</div>
-          </div>
-          <div class="ov-card panel-dark">
-            <div>
-              <span class="pill pill-orange" style="padding:5px 16px; font-size:17px;">今天的實作節奏</span>
-              <div class="ov-title">拆原理 → 極速原型<br>→ 自由疊加功能</div>
-            </div>
-            <p class="ov-desc">5 分鐘先讓原型動起來，再依教室需求一步步加料！</p>
-            <div class="ov-foot">地基：project-workflow-skills</div>
-          </div>
-        </div>
-      </section>`,
-
-      // 02: 為何不能只用聊天寫程式
-      `
-      <section id="card-2" class="card-wrapper">
-        ${topbar('核心心法 · 02 / 19', '告別聊天式 Vibe Coding')}
-        <div class="soil-title-block">
-          <div class="soil-title">為什麼「一直跟 AI 聊天」最後都會越改越亂？</div>
-          <div class="soil-subtitle">只靠對話視窗硬撐記憶，通常在第 20 輪就會踩到這三個坑。</div>
-        </div>
-        <div class="grid-3">
-          <div class="panel panel-brown">
-            <div>
-              <span class="pill pill-brown">痛點 01</span>
-              <div class="panel-title" style="color:#5e3f21;">聊一長就失憶</div>
-            </div>
-            <p class="big-text">上下文塞滿後，AI 忘記一開始的教學需求與限制，開始亂加不要的東西。</p>
-            <div class="chip-row"><span class="chip-code">解藥：AGENTS.md</span></div>
-          </div>
-          <div class="panel panel-orange">
-            <div>
-              <span class="pill pill-orange">痛點 02</span>
-              <div class="panel-title" style="color:#9a3412;">改 A 壞 B 沒發現</div>
-            </div>
-            <p class="big-text">沒有驗收清單與自動測試，修了新功能卻把原本好用的按鈕改壞。</p>
-            <div class="chip-row"><span class="chip-code">解藥：TODO ＋ 測試</span></div>
-          </div>
-          <div class="panel panel-blue">
-            <div>
-              <span class="pill pill-blue">痛點 03</span>
-              <div class="panel-title" style="color:#1c64dc;">換台電腦接不上</div>
-            </div>
-            <p class="big-text">隔天重開視窗或交給同事，沒人知道昨天改了哪裡、踩過什麼雷。</p>
-            <div class="chip-row"><span class="chip-code">解藥：PROGRESS.md</span></div>
-          </div>
-        </div>
-        <div class="bottom-bar">💡 <strong>核心轉換：</strong>不要把記憶留在聊天室，要把記憶存進「專案資料夾裡的檔案」！</div>
-      </section>`,
-
-      // 03: 四大專案記憶檔案
-      `
-      <section id="card-3" class="card-wrapper">
-        ${topbar('核心心法 · 03 / 19', 'project-workflow-skills')}
-        <div class="soil-title-block">
-          <div class="soil-title">當 Agent 專案經理：只需管好這 4 份檔案</div>
-          <div class="soil-subtitle">開工先讀檔（project-start），收工寫日誌（project-end），AI 立刻變守規矩的隊友。</div>
-        </div>
-        <div class="addons-2x2">
-          <div class="addon-big-card" style="border-color:#205c3b;">
-            <div class="addon-big-title" style="font-family:Consolas,monospace; color:#0d5230;">1. AGENTS.md（團隊規矩）</div>
-            <div class="addon-big-desc">寫明語言、技術邊界與「不准亂動舊功能」的紅線。</div>
-          </div>
-          <div class="addon-big-card" style="border-color:#1c64dc;">
-            <div class="addon-big-title" style="font-family:Consolas,monospace; color:#1c64dc;">2. TODO.md（加功能清單）</div>
-            <div class="addon-big-desc">原型做出來後，把想加的功能一項一項列在這裡。</div>
-          </div>
-          <div class="addon-big-card" style="border-color:#ea580c;">
-            <div class="addon-big-title" style="font-family:Consolas,monospace; color:#ea580c;">3. PROGRESS.md（交班日誌）</div>
-            <div class="addon-big-desc">記錄今天完成了什麼、踩過什麼坑，明天或別人無縫接手。</div>
-          </div>
-          <div class="addon-big-card" style="border-color:#5e3f21;">
-            <div class="addon-big-title" style="font-family:Consolas,monospace; color:#5e3f21;">4. DESIGN.md（視覺與規格）</div>
-            <div class="addon-big-desc">定調大銀幕字級、高對比配色與斷網降級行為。</div>
-          </div>
-        </div>
-      </section>`,
-
-      // 04: 極速原型再加功能三拍節奏
-      `
-      <section id="card-4" class="card-wrapper">
-        ${topbar('實作心法 · 04 / 19', '先極速原型，再加功能', 'orange')}
-        <div class="soil-title-block">
-          <div class="soil-title">微實作三拍節奏：越快做出原型越好！</div>
-          <div class="soil-subtitle">別一開始就想寫完美規格——先把軟體當黏土，捏出形狀再慢慢加料。</div>
-        </div>
-        <div class="flow-3">
-          <div class="panel panel-orange">
-            <div>
-              <span class="pill pill-orange">第 1 拍 · 5 分鐘</span>
-              <div class="panel-title" style="color:#9a3412;">先出極速原型</div>
-            </div>
-            <ul class="big-bullets">
-              <li>只講 1 個畫面＋1 個動作</li>
-              <li>純本機單檔 HTML</li>
-              <li>5 分鐘內看到它動起來！</li>
-            </ul>
-            <div class="chip-row"><span class="chip-orange">先求有，不求全</span></div>
-          </div>
-          <div class="flow-arrow"><div class="arrow-circle" style="border-color:#fb923c; color:#ea580c;">→</div><span>看著畫面<br>提需求</span></div>
-          <div class="panel panel-lime">
-            <div>
-              <span class="pill pill-lime">第 2 拍 · 10 分鐘</span>
-              <div class="panel-title">疊加你要的功能</div>
-            </div>
-            <ul class="big-bullets">
-              <li>挑你教室真的要的點子</li>
-              <li>一次只加 1 個功能</li>
-              <li>加完立刻點測確認</li>
-            </ul>
-            <div class="chip-row"><span class="chip-code">小步快跑</span></div>
-          </div>
-          <div class="flow-arrow"><div class="arrow-circle">→</div><span>寫進檔案<br>收工</span></div>
-          <div class="panel panel-green">
-            <div>
-              <span class="pill pill-green">第 3 拍 · 2 分鐘</span>
-              <div class="panel-title">驗收並交班</div>
-            </div>
-            <ul class="big-bullets">
-              <li>確認舊功能沒被改壞</li>
-              <li>更新 PROGRESS.md</li>
-              <li>工具直接帶回教室用！</li>
-            </ul>
-            <div class="chip-row"><span class="chip-code">可持續長大</span></div>
-          </div>
-        </div>
-      </section>`,
-
-      // 05: screen-recorder 原理
-      archSlide({
-        num: 5, badge: '專案 01 · screen-recorder',
-        title: 'screen-recorder：即時 MP4 螢幕錄影原理',
-        subtitle: '不懂 FFmpeg 沒關係，只要看懂這三塊積木如何接力。',
-        arrows: ['即時串流', '免等轉檔'],
-        cols: [
-          { step: '① 輸入層', pillClass: 'pill-green', panelClass: 'panel-green', heading: '畫面＋聲音＋鏡頭', points: ['擷取全螢幕或視窗', '麥克風音量測試條', '圓形鏡頭拖曳縮放'], chips: ['快捷鍵操控'] },
-          { step: '② 轉碼層', pillClass: 'pill-blue', panelClass: 'panel-blue', heading: '邊錄邊轉 MP4', points: ['Electron 串流畫面', 'FFmpeg 即時壓 H.264', '免錄完苦等轉檔'], chips: ['內建 FFmpeg'] },
-          { step: '③ 輸出層', pillClass: 'pill-brown', panelClass: 'panel-brown', heading: '純本機＋規格書', points: ['免網路、免 API Key', '打包單檔安裝程式', '附給 Agent 的規格書'], chips: ['實作說明.md'] }
-        ],
-        metaphor: '就像「迷你導播室」：前面收畫面聲音、中間即時壓片、按下停止秒拿 MP4！'
-      }),
-
-      // 06: screen-recorder Step 1 極速原型
-      mvpSlide({
-        num: 6, badge: '專案 01 · 5 分鐘極速原型',
-        title: '微實作 1（Step 1）：先做出「螢幕錄影」極速原型',
-        subtitle: '免裝 FFmpeg！用瀏覽器內建 API，5 分鐘做出能錄螢幕並下載影片的原型！',
-        prompt: '「請幫我做一個單檔 HTML 螢幕錄影原型：按下『開始錄影』可選擇螢幕或視窗開始錄製（含聲音），按下『停止錄影』就自動下載影片檔，並可在頁面上直接播放確認。越快能錄出影片越好！」',
-        checks: ['按開始能選螢幕／視窗錄影', '按停止自動下載影片檔', '頁面上可直接回放確認'],
-        tag: '5 分鐘做出真錄影工具'
-      }),
-
-      // 07: screen-recorder Step 2 疊加功能
-      addonSlide({
-        num: 7, badge: '專案 01 · 自由疊加功能',
-        title: '微實作 1（Step 2）：能錄影了！加上鏡頭與你要的功能',
-        subtitle: '已經能錄出影片了！挑 1～2 個功能（如加上圓形鏡頭）請 Codex 一步步加上去：',
-        addons: [
-          { title: '📷 疊加圓形老師鏡頭（PiP）', desc: '在錄影畫面右下角合成可拖曳縮放的圓形老師鏡頭' },
-          { title: '🎙️ 錄前麥克風音量測試條', desc: '開錄前先確認麥克風有收音，不再白錄一整堂課' },
-          { title: '⏱️ 3-2-1 倒數與錄影計時', desc: '按下開始先倒數三秒，並即時顯示已錄製時間' },
-          { title: '📝 反推整理成規格書', desc: '叫 Codex 把成品寫成一份「實作規格.md」' }
-        ],
-        wrapUp: '請依剛剛加好的功能更新 TODO.md 與 PROGRESS.md！'
-      }),
-
-      // 08: MicInterpreter 原理
-      archSlide({
-        num: 8, badge: '專案 02 · MicInterpreter',
-        title: 'MicInterpreter：麥克風五語口譯原理',
-        subtitle: '看懂語音怎麼變成置底字幕與外籍生手機口譯，並加上防呆測試。',
-        arrows: ['即時翻譯', 'QR 廣播'],
-        cols: [
-          { step: '① 收音層', pillClass: 'pill-green', panelClass: 'panel-green', heading: '麥克風＋詞彙表', points: ['擷取老師授課語音', '載入專有名詞小抄', '本機加密保護 API Key'], chips: ['Glossary'] },
-          { step: '② AI＋測試', pillClass: 'pill-blue', panelClass: 'panel-blue', heading: 'Gemini＋冒煙測試', points: ['即時轉譯五語字幕', '支援繁中潤飾更通順', '改版自動跑冒煙測試'], chips: ['smoke-test'] },
-          { step: '③ 呈現層', pillClass: 'pill-brown', panelClass: 'panel-brown', heading: '雙行字幕＋手機聽', points: ['銀幕底端兩行不擋字', 'Tunnel 開臨時網址', '學生掃碼選母語收聽'], chips: ['Quick Tunnel'] }
-        ],
-        metaphor: '就像替教室請了一位「同聲傳譯員」：看你的名詞小抄翻譯，還內建開課前自動健檢！'
-      }),
-
-      // 09: MicInterpreter Step 1 極速原型
-      mvpSlide({
-        num: 9, badge: '專案 02 · 5 分鐘極速原型',
-        title: '微實作 2（Step 1）：先做出「即時語音雙行字幕」原型',
-        subtitle: '用瀏覽器內建語音辨識，免 API Key 5 分鐘讓麥克風聽你講話即時出字幕！',
-        prompt: '「請做一個單檔 HTML 即時語音字幕原型：按下『開始收音』開啟麥克風（Web Speech API，繁體中文連續辨識），即時聽講者聲音並在螢幕底部固定顯示最新 2 行高對比大字字幕！」',
-        checks: ['按開始收音、開口講話即時出字', '固定只顯示最新 2 行自動捲動', '支援連續辨識不因停頓中斷'],
-        tag: '真人開口即出字幕'
-      }),
-
-      // 10: MicInterpreter Step 2 疊加功能
-      addonSlide({
-        num: 10, badge: '專案 02 · 自由疊加功能',
-        title: '微實作 2（Step 2）：幫字幕原型加上你要的功能！',
-        subtitle: '體驗「專有名詞修正」與「叫 AI 自己寫測試防呆」的威力：',
-        addons: [
-          { title: '📖 課堂專有名詞小抄表', desc: '自動把常辨識錯的詞換成你學科的正確術語' },
-          { title: '🧪 一鍵自動冒煙測試鈕', desc: '叫 Codex 寫 3 組自動測試，一鍵顯示綠燈／紅燈' },
-          { title: '🎨 字級與高對比底色切換', desc: '依教室投影亮度秒切黑底白字／黃字' },
-          { title: '💾 下課一鍵匯出逐字稿', desc: '將整堂課字幕存成 .txt 檔提供學生複習' }
-        ],
-        wrapUp: '按一次「自動測試」確認全綠燈，並更新 PROGRESS.md！'
-      }),
-
-      // 11: SOIL-Class 原理
-      archSlide({
-        num: 11, badge: '專案 03 · SOIL-Class',
-        title: 'SOIL-Class：零備課截圖互動與三層備援',
-        subtitle: '解決教室兩大噩夢：備課沒時間、上課網路突然斷線！',
-        arrows: ['AI / 直推', '三層備援'],
-        cols: [
-          { step: '① 零備課層', pillClass: 'pill-green', panelClass: 'panel-green', heading: 'Alt+A 跨軟體截圖', points: ['先寫 DESIGN.md 定美學', 'PPT／PDF 隨截即出題', '沒金鑰也能免 AI 直推'], chips: ['7 種題型'] },
-          { step: '② 本機核心', pillClass: 'pill-blue', panelClass: 'panel-blue', heading: '老師電腦即伺服器', points: ['內嵌 Socket.IO 即時同步', '零月租費、資料留本機', '可選接 AI 歸納簡答'], chips: ['Local-First'] },
-          { step: '③ 斷網備援', pillClass: 'pill-brown', panelClass: 'panel-brown', heading: '三層自動降級連線', points: ['① Cloudflare 主通道', '② 失敗切 localhost.run', '③ 全斷退回教室 Wi-Fi'], chips: ['絕不冷場'] }
-        ],
-        metaphor: '就像「隨拍即投影互動板」：看到好題按一下就出題，連外網都準備了三條備用路線！'
-      }),
-
-      // 12: SOIL-Class Step 1 極速原型
-      mvpSlide({
-        num: 12, badge: '專案 03 · 5 分鐘極速原型',
-        title: '微實作 3（Step 1）：師生雙向「推圖畫畫回傳」原型',
-        subtitle: '老師選圖出題 → 學生在圖上畫畫作答 → 交卷即時傳回老師大銀幕作品牆！',
-        prompt: '「請幫我做一個最精簡的本機『師生圖片手繪互動』原型（老師頁＋學生頁）：老師上傳圖片並輸入問題按推送 → 學生打開網址（可另開分頁或同區網連線）直接在圖上畫畫並按送出 → 老師畫面即時顯示收到的學生作品！越快能測試雙向傳送越好！」',
-        checks: ['老師選圖輸入問題一鍵推送', '學生頁看到題圖能畫畫交卷', '老師大銀幕即時收到作品'],
-        tag: '真正雙向課堂互動'
-      }),
-
-      // 13: SOIL-Class Step 2 疊加功能
-      addonSlide({
-        num: 13, badge: '專案 03 · 自由疊加功能',
-        title: '微實作 3（Step 2）：升級雙向畫板與老師控場功能！',
-        subtitle: '已經能推圖收件了！挑 1～2 個課堂最實用的師生功能加上去：',
-        addons: [
-          { title: '📱 自動產生 QR Code 掃碼連線', desc: '老師頁自動抓本機區網 IP 產生 QR Code，手機一掃即畫' },
-          { title: '🖍️ 學生端多色畫筆與復原', desc: '加上紅藍綠筆、黃色螢光筆與 Undo，畫錯不必整張重來' },
-          { title: '🔍 點擊放大講評 ＋ 匿名切換', desc: '點開單一作品全螢幕講評，可一鍵隱藏姓名安心討論' },
-          { title: '🎨 DESIGN.md 美化牆面與存檔', desc: '優化大銀幕作品格線排版，並支援一鍵下載全班畫作' }
-        ],
-        wrapUp: '把你喜歡的師生介面風格寫進 DESIGN.md，並更新 PROGRESS.md！'
-      }),
-
-      // 14: InterAct 原理
-      archSlide({
-        num: 14, badge: '專案 04 · InterAct (Fork)',
-        title: 'InterAct：為何不重寫，而是 Fork 改造？',
-        subtitle: '遇到功能超完整的開源好工具，學會站在巨人肩膀上只改關鍵 10%！',
-        arrows: ['雲端大腦', '安全改造'],
-        cols: [
-          { step: '① 完整系統', pillClass: 'pill-green', panelClass: 'panel-green', heading: '13 種題型＋隨身版', points: ['手寫、排序、拍照、口說', '彈幕文字雲與 AI 批改', '匯出 14 頁 Excel 報表'], chips: ['Fork 開源'] },
-          { step: '② 雲端架構', pillClass: 'pill-blue', panelClass: 'panel-blue', heading: 'Supabase 即時同步', points: ['資料庫＋圖檔儲存合一', '撐起大班級同時互動', '重寫太耗時，改寫最省力'], chips: ['Supabase'] },
-          { step: '③ 改造鐵律', pillClass: 'pill-brown', panelClass: 'panel-brown', heading: '先讀後改、最小變更', points: ['用 AGENTS.md 當導遊', '第一輪「禁止改碼」先懂', '鎖定檔案只改局部功能'], chips: ['不亂重構'] }
-        ],
-        metaphor: '就像「接手裝潢好的智慧教室」：水電結構不動，只請建築導遊幫你換看板或加按鈕！'
-      }),
-
-      // 15: InterAct 微實作
-      `
-      <section id="card-15" class="card-wrapper">
-        ${topbar('微實作 · 15 / 19', '專案 04 · 真實安裝改造：大版面 → 瀏覽列', 'orange')}
-        <div class="soil-title-block">
-          <div class="soil-title">微實作 4：安裝 InterAct，用 Agent 改造成「精巧瀏覽列」</div>
-          <div class="soil-subtitle">直接把 GitHub 上的 InterAct 裝起來跑通，再指揮 Codex 把大主控台改成不佔螢幕的瀏覽列！</div>
-        </div>
-        <div class="grid-2">
-          <div class="panel panel-orange">
-            <div>
-              <span class="pill pill-orange">STEP 1 · 安裝啟動 InterAct ＋ 定位版面</span>
-              <div class="panel-title" style="color:#9a3412;">先讓專案跑起來，再找出 UI 元件</div>
-            </div>
-            <div style="background:#ffffff; border:2px dashed #ea580c; border-radius:18px; padding:22px 24px; font-size:23px; font-weight:800; line-height:1.5; color:#1c3325;">
-              「請幫我讀懂這個 InterAct 專案的 README.md 與 AGENTS.md，協助安裝相依套件並在本機啟動。跑起來後先『不改任何功能邏輯』，找出佔太多螢幕的主控台版面寫在哪幾個檔案！」
-            </div>
-            <div class="chip-row"><span class="chip-orange">真實開源專案安裝啟動</span></div>
-          </div>
-
-          <div class="panel panel-lime">
-            <div>
-              <span class="pill pill-lime">STEP 2 · 指揮 Agent 改造成精巧瀏覽列</span>
-              <div class="panel-title">只改版面呈現，把空間還給簡報！</div>
-            </div>
-            <ul class="big-bullets">
-              <li>📐 將大主控台收斂成細長不佔空間的瀏覽列</li>
-              <li>↔️ 加上一鍵展開／收合，要互動時再打開</li>
-              <li>👻 閒置自動半透明、支援頂部／底部停靠</li>
-              <li>✅ 確認原互動功能全正常（用 git diff 檢查）</li>
-            </ul>
-            <div class="chip-row"><span class="chip-code">只改 UI 版面・不動原有邏輯</span></div>
-          </div>
-        </div>
-      </section>`,
-
-      // 16: online-classroom 原理
-      archSlide({
-        num: 16, badge: '專案 05 · online-classroom',
-        title: '線上同步教學平台：雙架構與跨機交接系統',
-        subtitle: '大專案如何換台電腦、換位老師繼續長大？秘訣全在「交接文件」！',
-        arrows: ['共用前端', '跨機交接'],
-        cols: [
-          { step: '① 模組前端', pillClass: 'pill-green', panelClass: 'panel-green', heading: '獨立課堂互動元件', points: ['畫面共享與分組討論室', '點名、搶答器、靜音加分', '本機錄影與課後封存'], chips: ['搶答器 Buzzer'] },
-          { step: '② 雙版後端', pillClass: 'pill-blue', panelClass: 'panel-blue', heading: '本機版 ＆ 雲端版', points: ['本機：Node ＋ Go SFU', '雲端：Cloudflare Workers', '一套前端跨兩種部署'], chips: ['WebRTC/SFU'] },
-          { step: '③ 交接系統', pillClass: 'pill-brown', panelClass: 'panel-brown', heading: '貼上 Prompt 就接手', points: ['README 內建接手指令', '附「重建與排錯.md」', '分開記錄本機／跨網驗收'], chips: ['接手 Prompt'] }
-        ],
-        metaphor: '就像「跨國轉播站的交班手冊」：交班口令寫清楚，換哪台電腦的 Codex 都能秒接手！'
-      }),
-
-      // 17: online-classroom Step 1
-      mvpSlide({
-        num: 17, badge: '專案 05 · 5 分鐘極速原型',
-        title: '微實作 5（Step 1）：先做出「2 人線上開會」原型',
-        subtitle: '免架 Go SFU、免 Cloudflare！先用純 WebRTC 做出 2 人視訊通話原型（開兩分頁或跟鄰座都能馬上測）！',
-        prompt: '「請幫我做一個最精簡的『2 人線上開會』單檔 HTML 原型：用 WebRTC 透過『複製貼上邀請碼（Offer / Answer）』建立連線，連上後馬上看到雙方視訊畫面與聲音，附開關麥克風與鏡頭按鈕。越快能連通越好！」',
-        checks: ['開兩個分頁就能馬上實測連通', '看到雙方視訊畫面並聽到聲音', '可一鍵靜音與開關鏡頭'],
-        tag: '免伺服器 5 分鐘視訊通話'
-      }),
-
-      // 18: online-classroom Step 2
-      addonSlide({
-        num: 18, badge: '專案 05 · 疊加功能 ＋ 跨機接力',
-        title: '微實作 5（Step 2）：2 人會議室加功能與鄰座接力！',
-        subtitle: '2 人視訊連通了！挑 1～2 個線上教學功能加上去，或寫好交接 Prompt 交給隔壁老師接手升級：',
-        addons: [
-          { title: '🖥️ 一鍵分享老師螢幕畫面', desc: '切換成分享 PPT／瀏覽器教材，秒變線上授課室' },
-          { title: '💬 側邊文字聊天室（免後端）', desc: '直接用 WebRTC DataChannel 互傳文字訊息與連結' },
-          { title: '✋ 舉手、計時與課堂搶答鈕', desc: '把課堂互動小元件直接疊加進視訊會議室' },
-          { title: '🤝 寫交接 Prompt 給鄰座接手', desc: '更新 PROGRESS.md 傳給隔壁老師，讓對方 Codex 接著升級' }
-        ],
-        wrapUp: '把 2 人會議室進度與「接手 Prompt」寫進 PROGRESS.md，體驗跨機無縫接力！'
-      }),
-
-      // 19: 當日流程總覽
-      `
-      <section id="card-19" class="card-wrapper">
-        ${topbar('一日地圖 · 19 / 19', '2027/01/27（三）09:00–16:10')}
-        <div class="soil-title-block">
-          <div class="soil-title">從對話到行動：一日實作流程總覽</div>
-          <div class="soil-subtitle">國立臺北大學 師資培育中心 ｜ 語言中心 506 資訊教室 ｜ 李俊儀 教授</div>
-        </div>
-        <div class="addons-2x2">
-          <div class="addon-big-card" style="border-left:10px solid #0d5230; border-color:#c4d8be;">
-            <div style="font-size:20px; font-weight:800; color:#5e3f21;">09:00 – 10:15 ｜ 主軸 1（圖卡 01–04）</div>
-            <div class="addon-big-title">認識 AI Agent 與「極速原型」心法</div>
-            <div class="addon-big-desc">環境確認、五大專案總覽、4 份記憶檔案與三拍節奏</div>
-          </div>
-          <div class="addon-big-card" style="border-left:10px solid #1c64dc; border-color:#b5d1f7;">
-            <div style="font-size:20px; font-weight:800; color:#1c64dc;">10:25 – 11:50 ｜ 主軸 2（圖卡 05–07）</div>
-            <div class="addon-big-title">檔案工具與 MCP × 螢幕錄影實作</div>
-            <div class="addon-big-desc">拆解 screen-recorder，5 分鐘先能錄影再加圓形鏡頭</div>
-          </div>
-          <div class="addon-big-card" style="border-left:10px solid #ea580c; border-color:#fdba74;">
-            <div style="font-size:20px; font-weight:800; color:#ea580c;">13:00 – 14:20 ｜ 主軸 3（圖卡 08–10）</div>
-            <div class="addon-big-title">建立 Skills 工作流 × 即時語音字幕</div>
-            <div class="addon-big-desc">MicInterpreter 真人收音雙行字幕 → 加詞彙表與冒煙測試</div>
-          </div>
-          <div class="addon-big-card" style="border-left:10px solid #65a30d; border-color:#a8d47b;">
-            <div style="font-size:20px; font-weight:800; color:#2b6a1e;">14:30 – 16:10 ｜ 主軸 4（圖卡 11–18）</div>
-            <div class="addon-big-title">雙向畫畫 × InterAct 改造 × 2 人開會</div>
-            <div class="addon-big-desc">推圖畫畫回傳、InterAct 瀏覽列改造，壓軸做 2 人視訊開會！</div>
-          </div>
-        </div>
-      </section>`
-    ];
-
-    document.getElementById('stage').innerHTML = SLIDES.join('');
-    document.getElementById('nav-links').innerHTML =
-      SLIDES.map((_, i) => `<a href="#card-${i+1}">${String(i+1).padStart(2,'0')}</a>`).join('') +
-      `<button class="primary" onclick="window.print()">列印 / 存 PDF</button>`;
-
-    const params = new URLSearchParams(window.location.search);
-    const cardParam = params.get('card');
-    if (cardParam) {
+    const selected = Number(new URLSearchParams(location.search).get('card'));
+    const cards = document.querySelectorAll('.card-wrapper');
+    const singleCard = Number.isInteger(selected) && selected > 0 && selected <= cards.length;
+    if (singleCard) {
       document.body.classList.add('capture-mode');
-      document.querySelectorAll('.card-wrapper').forEach(el => {
-        if (el.id !== 'card-' + cardParam) el.style.display = 'none';
+      cards.forEach(card => {
+        card.hidden = card.id !== 'card-' + selected;
+        if (card.hidden) card.style.display = 'none';
       });
     }
+    function fitCards() {
+      const margin = singleCard ? 0 : 32;
+      document.body.style.setProperty('--view-scale',
+        Math.min(1, (document.documentElement.clientWidth - margin) / 1600));
+    }
+    fitCards();
+    window.addEventListener('resize', fitCards);
   </script>
 </body>
 </html>
