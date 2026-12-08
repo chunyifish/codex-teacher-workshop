@@ -90,6 +90,38 @@
     .section-title { font-size: clamp(25px, 3.2vw, 35px); line-height: 1.2; font-weight: 800; letter-spacing: -0.035em; }
     .section-sub { max-width: 43em; margin-top: 8px; color: var(--muted); }
 
+    .git-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, .85fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+    .git-place, .git-publish, .git-branch { padding: clamp(14px, 2.4vw, 23px); border: 1px solid var(--line); background: var(--surface); }
+    .git-place:last-child { background: var(--accent-soft); }
+    .git-place h4, .git-publish h4 { font-size: 18px; line-height: 1.35; }
+    .git-place p, .git-publish p, .git-branch dd, .git-check p { margin-top: 5px; color: var(--muted); }
+    .git-arrows { display: grid; align-content: center; gap: 7px; }
+    .git-arrow { display: grid; grid-template-columns: 1.3em 1fr; align-items: center; gap: 6px; padding: 6px 8px; background: var(--surface-soft); color: var(--accent); font-size: .875rem; line-height: 1.45; }
+    .git-arrow-symbol { font-size: 1.15rem; font-weight: 750; text-align: center; }
+    .git-arrow-narrow { display: none; }
+    .git-lesson-block { margin-top: 26px; }
+    .git-lesson-block h3 { margin-bottom: 10px; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.35; }
+    .git-lesson-block h3 + p { margin: -3px 0 12px; color: var(--muted); }
+    .git-lesson-block .architecture-stage p { font-size: 1rem; }
+    .git-lesson-block .architecture-flow { margin-bottom: 10px; }
+    .git-branch { margin-top: 12px; }
+    .git-branch > div { display: grid; grid-template-columns: minmax(105px, .32fr) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+    .git-branch > div + div { border-top: 1px solid var(--line); margin-top: 9px; padding-top: 9px; }
+    .git-branch dt { color: var(--accent); font-weight: 750; }
+    .git-branch dd { margin-top: 0; }
+    .git-publish { margin-top: 12px; border-left: 3px solid var(--accent); }
+    .git-check { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .git-check summary { color: var(--accent); font-weight: 700; }
+    .git-lesson-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 17px; }
+    @media (max-width: 680px) {
+      .git-map { grid-template-columns: minmax(0, 1fr); }
+      .git-arrow-wide { display: none; }
+      .git-arrow-narrow { display: inline; }
+    }
+    @media (max-width: 420px) {
+      .git-branch > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    }
+
     .plain-shell, .kit-lab-shell { min-width: 0; }
     .plain-tabs, .kit-lab-tabs { display: flex; flex-wrap: wrap; row-gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 23px; }
     .plain-tab-btn, .kit-tab-btn {
@@ -331,6 +363,7 @@
     <div class="container navbar-inner">
       <a href="#top" class="brand"><span>SOIL</span><span class="brand-sub">工作坊</span></a>
       <nav class="nav-links" aria-label="網站導覽">
+        <a href="#git-basics">Git 先備知識</a>
         <a href="#plain-guide">五個專案</a>
         <a href="#prompt-kit">實作指令</a>
         <a href="#cards-journey">教學圖卡</a>
@@ -348,8 +381,9 @@
         <h1 id="workshop-title">從對話到行動<span>Codex AI Agent 教師實作工作坊</span></h1>
         <p class="hero-desc">從五個真實教室專案，認識 AI Agent 如何協助備課與教學。看懂完整架構後，<strong>現場只做能跑通核心流程的最小原型。</strong></p>
         <div class="hero-actions">
-          <a href="#plain-guide" class="btn btn-primary">看五個專案 <span aria-hidden="true">↓</span></a>
-          <a href="#prompt-kit" class="text-link">查看實作指令 <span aria-hidden="true">→</span></a>
+          <a href="#git-basics" class="btn btn-primary">先認識 Git 與 GitHub</a>
+          <a href="#plain-guide" class="text-link">看五個專案</a>
+          <a href="#prompt-kit" class="text-link">查看實作指令</a>
         </div>
       </div>
       <dl class="event-facts" aria-label="活動資訊">
@@ -358,6 +392,77 @@
         <div><dt>講師</dt><dd>李俊儀教授</dd></div>
         <div><dt>主辦</dt><dd>國立臺北大學 師資培育中心</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section id="git-basics" aria-labelledby="git-lesson-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="git-lesson-title" class="section-title">實作前先認識 Git 與 GitHub</h2>
+        <p class="section-sub">想像你和同事一起改一份課堂活動網頁。你需要知道改了什麼、怎麼把新版交給同事，以及學生什麼時候看得到。先跟著圖走一遍，這一節可以只看概念。</p>
+      </div>
+
+      <figure class="git-lesson-block" aria-labelledby="git-map-title">
+        <figcaption><h3 id="git-map-title">檔案放哪裡？看箭頭就知道</h3></figcaption>
+        <div class="git-map">
+          <div class="git-place">
+            <h4>你的電腦 · Git</h4>
+            <p>Git 是記錄版本的工具。你可以先在自己的電腦改檔案，用 Git 記下一個進度。</p>
+          </div>
+          <div class="git-arrows">
+            <div class="git-arrow"><span class="git-arrow-symbol" aria-hidden="true"><span class="git-arrow-wide">←</span><span class="git-arrow-narrow">↑</span></span><span>第一次把專案下載到電腦（<strong>Clone</strong>）</span></div>
+            <div class="git-arrow"><span class="git-arrow-symbol" aria-hidden="true"><span class="git-arrow-wide">→</span><span class="git-arrow-narrow">↓</span></span><span>把已記錄的版本送到 GitHub（<strong>Push</strong>）</span></div>
+            <div class="git-arrow"><span class="git-arrow-symbol" aria-hidden="true"><span class="git-arrow-wide">←</span><span class="git-arrow-narrow">↑</span></span><span>把 GitHub 上的更新帶回電腦（<strong>Pull</strong>）</span></div>
+          </div>
+          <div class="git-place">
+            <h4>網路上 · GitHub</h4>
+            <p>GitHub 是放專案、跟同事一起工作的網站。每個專案的檔案和修改歷史放在專案庫（<strong>Repository</strong>，常寫成 <strong>repo</strong>）。</p>
+          </div>
+        </div>
+      </figure>
+
+      <div class="git-lesson-block">
+        <h3>跟著改一次「活動說明」</h3>
+        <p>你第一次把專案下載到電腦（Clone），想幫活動網頁加上「每組討論 3 分鐘」。</p>
+        <ol class="architecture-flow" role="list">
+          <li class="architecture-stage"><h4>開一條試改路線（Branch）</h4><p>在分支上加上活動說明。大家平常用的主分支（通常叫 <code>main</code>）此時仍是原版。</p></li>
+          <li class="architecture-stage"><h4>留下一筆版本紀錄（Commit）</h4><p>用 Git 記下這次改了什麼，例如寫上「補上小組討論時間」。這筆紀錄先留在電腦裡。</p></li>
+          <li class="architecture-stage"><h4>送到網路上的專案庫（Push）</h4><p>把試改分支的版本紀錄送到 GitHub，同事就能在專案庫看到。</p></li>
+          <li class="architecture-stage"><h4>請同事確認（Pull Request）</h4><p>在 GitHub 提出合併請求（PR）。同事看過內容，確認後把修改合進主分支（Merge）。</p></li>
+        </ol>
+        <div class="git-publish">
+          <h4>合進主分支後，學生在哪裡看？</h4>
+          <p>專案庫網址給老師看檔案和修改歷史。GitHub Pages 是把網站發出去的服務，頁面部署完成後，學生用網站網址看成果。就像這個工作坊，有專案庫網址，也有你正在閱讀的網頁。</p>
+          <div class="git-lesson-links">
+            <a class="text-link" href="https://github.com/chunyifish/codex-teacher-workshop">看工作坊的專案庫</a>
+            <a class="text-link" href="https://chunyifish.github.io/codex-teacher-workshop/">看 GitHub Pages 網頁</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="git-lesson-block">
+        <h3>打開別人的專案，先認得兩個詞</h3>
+        <dl class="git-branch">
+          <div><dt>使用說明（README）</dt><dd>像教材封面的導讀，通常寫著這個工具做什麼、怎麼開始，以及需要準備什麼。</dd></div>
+          <div><dt>在自己帳號下建立副本（Fork）</dt><dd>想在自己的 GitHub 帳號下保留一份專案，就用 Fork。之後可以再把這個副本下載到電腦（Clone）。</dd></div>
+        </dl>
+      </div>
+
+      <div class="git-lesson-block">
+        <h3>試著回答，再點開看答案</h3>
+        <details class="git-check">
+          <summary>我已經 Commit 了，同事現在能在 GitHub 看到嗎？</summary>
+          <p>如果你在自己的電腦做 Commit，還要 Push 才會把這筆紀錄送上 GitHub。</p>
+        </details>
+        <details class="git-check">
+          <summary>同事的修改已合進主分支，我怎麼更新自己的電腦？</summary>
+          <p>切回你的主分支，再 Pull，把 GitHub 上主分支的新紀錄帶回電腦。</p>
+        </details>
+        <div class="git-lesson-links">
+          <a class="text-link" href="#plain-guide">接著看五個教室專案</a>
+          <a class="text-link" href="https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git">GitHub 官方入門</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -524,6 +629,7 @@
         <div>
           <h2 class="section-title">課前準備</h2>
           <p class="section-sub">請在上課前確認筆電、瀏覽器和帳號。</p>
+          <a class="text-link" href="#git-basics">先看 Git 與 GitHub 的圖解</a>
         </div>
       </div>
 
