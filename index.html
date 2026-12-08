@@ -1662,6 +1662,7 @@
       {
         tab: '實作 2 · 雙行字幕與測試',
         repo: 'MicInterpreter',
+        repoUrl: 'https://github.com/chunyifish/MicInterpreter',
         cardIdx: 9,
         title: '即時語音雙行字幕（真人收音 ＋ 詞彙表 ＋ 冒煙測試）',
         goal: '開啟麥克風說一句話，確認網頁出現雙行字幕。',
@@ -1765,6 +1766,7 @@
         <div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
             <span class="badge badge-forest">對應專案：${esc(lab.repo)}</span>
+            ${lab.repoUrl ? `<a class="text-link" href="${esc(lab.repoUrl)}">${esc(lab.repo)} 公開 GitHub 專案庫</a>` : ''}
             <button class="card-ref-btn" onclick="openLightbox(${lab.cardIdx})">查看對應圖卡 →</button>
           </div>
           <h3 style="font-size:21px; font-weight:900; color:var(--forest-900); margin-bottom:6px;">${esc(lab.title)}</h3>
