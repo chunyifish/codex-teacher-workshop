@@ -473,7 +473,7 @@
           <p>切回你的主分支，再 Pull，把 GitHub 上主分支的新紀錄帶回電腦。</p>
         </details>
         <div class="git-lesson-links">
-          <a class="text-link" href="#tool-connections">接著連 GitHub、準備工具</a>
+          <a class="text-link" href="#tool-connections">接著練習三站工具連結</a>
           <a class="text-link" href="#plain-guide">看五個教室專案</a>
           <a class="text-link" href="https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git">GitHub 官方入門</a>
         </div>
@@ -484,44 +484,94 @@
   <section id="tool-connections" aria-labelledby="tool-connections-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="tool-connections-title" class="section-title">工具連結 · 先連好 GitHub</h2>
-        <p class="section-sub">把下方提示詞貼給 Agent。先讓它帶你連好 GitHub，再由它查看你選的課堂專案需要哪些工具，幫你把缺的補齊。</p>
+        <h2 id="tool-connections-title" class="section-title">工具連結 · 三站逐步實作</h2>
+        <p class="section-sub">跟著 Agent 連上 GitHub、Cloudflare 和 Supabase。每站依你後續想做的事，選一種官方接法練習。</p>
       </div>
 
       <figure class="git-lesson-block" aria-labelledby="connection-flow-title">
-        <figcaption><h3 id="connection-flow-title">從登入到工具就緒</h3></figcaption>
+        <figcaption><h3 id="connection-flow-title">每一站都這樣走</h3></figcaption>
         <ol class="architecture-flow connection-flow" role="list">
-          <li class="architecture-stage connection-person"><h4>先連好 GitHub</h4><p>Agent 檢查連線。需要登入或授權時，老師到官方頁面操作。完成後，Agent 核對帳號和課堂專案。</p></li>
-          <li class="architecture-stage"><h4>Agent 找出缺的工具</h4><p>Agent 讀課堂專案的說明和設定，檢查這台電腦已經裝了什麼、還缺什麼。</p></li>
-          <li class="architecture-stage"><h4>Agent 安裝並驗證</h4><p>能代做的交給 Agent。需要你點選時，它一次只帶你做一步。每裝好一項，Agent 就確認能不能用。</p></li>
+          <li class="architecture-stage"><h4>Agent 檢查並準備</h4><p>先看現在有哪些工具和連線，再安裝缺少的 CLI，或在 Agent 裡加入官方 MCP。</p></li>
+          <li class="architecture-stage connection-person"><h4>老師登入與授權</h4><p>輪到你時，Agent 一次只帶一步。到官方頁面核對帳號和權限，完成後再回到 Agent。</p></li>
+          <li class="architecture-stage"><h4>Agent 用工具測一次</h4><p>請 Agent 用剛接好的工具，查到你指定的帳號或練習專案。每站都能獨立確認。</p></li>
         </ol>
       </figure>
-
-      <article class="connection-card" aria-labelledby="connect-github-title">
-        <h3 id="connect-github-title">複製這一份提示詞就能開始</h3>
-        <p>請在 Agent 裡開啟課堂專案資料夾。若手上只有 GitHub 網址，先把網址交給 Agent，請它帶你開到正確的專案。</p>
-        <details class="connection-prompt">
-          <summary>開啟 GitHub 連線與工具準備提示詞</summary>
-          <pre id="connect-github-prompt">我第一次用 GitHub。請先帶我連好 GitHub，確認現在用的是我的帳號、能開到我選的課堂專案。如果我還沒告訴你要做哪個專案，先問我專案名稱或網址。需要登入或同意授權時，請帶我到官方頁面，由我親自操作。
-
-GitHub 連好後，請接著查看這個專案的說明和設定，比對我的電腦已經有哪些工具、還缺哪些、哪些版本不合。請用白話說明每個要補的工具是做什麼的，再從官方來源安裝專案需要的工具。你能做的就直接做，每裝好一項就檢查能不能用。
-
-輪到我時，一次只給我一個步驟，說清楚要在哪個畫面、按哪裡、做完會看到什麼。等我回報再繼續。如果一定得用到專有名詞，先說它是什麼意思。如果你無法操作我的電腦，請一步一步帶我在自己的電腦完成。
-
-最後告訴我 GitHub 連到哪個帳號和專案、哪些工具已經驗證可用，以及我還需要完成什麼。</pre>
-          <button type="button" class="btn-copy" onclick="copyStr(document.getElementById('connect-github-prompt').textContent.trim(), 'GitHub 連線與工具準備提示詞')">複製 GitHub 連線與工具準備提示詞</button>
-        </details>
-      </article>
-
-      <div class="connection-card">
-        <h3>老師要操作時，Agent 會怎麼說？</h3>
-        <p><strong>Agent</strong>　請先到 GitHub 登入頁，用你上課要用的帳號登入。看到自己的頭像後，回我「登入了」。</p>
-        <p><strong>老師</strong>　登入了。</p>
-        <p><strong>Agent</strong>　我來核對你選的專案，接著看看它還缺哪些工具。等需要你按按鈕時，我會告訴你要按哪裡。</p>
+      <p class="section-sub"><strong>CLI</strong> 是 Agent 可以替你在電腦上執行的指令工具。<strong>MCP</strong> 讓 Agent 連到平台，直接使用平台提供的功能。先連好用得到的一種，有其他任務時再補。密碼和一次性驗證碼由老師依官方流程自行輸入。</p>
+      <div class="git-lesson-links">
+        <a class="text-link" href="#connect-github">GitHub</a>
+        <a class="text-link" href="#connect-cloudflare">Cloudflare</a>
+        <a class="text-link" href="#connect-supabase">Supabase</a>
+        <a class="text-link" href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli">Codex 的 MCP 設定說明</a>
       </div>
 
+      <article id="connect-github" class="connection-card" aria-labelledby="connect-github-title">
+        <h3 id="connect-github-title">GitHub · 存放專案和版本</h3>
+        <dl class="git-branch">
+          <div><dt>電腦上的工具（CLI）</dt><dd>用 GitHub CLI（gh）在電腦上操作專案庫。Agent 檢查並從官方來源安裝後，帶老師登入 GitHub。</dd></div>
+          <div><dt>Agent 的連接方式（MCP）</dt><dd>用 GitHub 官方 MCP 讓 Agent 直接查看專案資訊。若你用的 Codex 接法需要存取憑證（PAT），由老師依官方方式在自己的電腦設定，只給練習專案需要的權限。</dd></div>
+          <div><dt>連好後怎麼確認</dt><dd>用 CLI 核對登入帳號和專案庫，或用 MCP 讀取指定專案的使用說明（README）。</dd></div>
+        </dl>
+        <details class="connection-prompt">
+          <summary>開啟 GitHub 的逐步引導提示詞</summary>
+          <pre id="connect-github-prompt">我第一次用 GitHub，請依照我的任務選一種官方連接方式，從檢查、安裝或設定到確認連線，一步一步帶我做。
+
+先問我要用的課堂專案庫網址，核對這次要使用的 GitHub 帳號。若要從電腦操作專案庫，請檢查並從官方來源準備 GitHub CLI。若要讓你直接查看專案資訊，請按 GitHub 的 Codex 官方說明加入 GitHub MCP。最後用選定的工具確認能看到指定的專案庫。
+
+能由你檢查或設定的部分，請你先做。需要登入或授權時，帶我到官方頁面，讓我親自操作。輪到我時，一次只給我一個步驟，說清楚要在哪個畫面、按哪裡、做完會看到什麼。等我回報再繼續。最後請用你剛設定的工具實測，說清楚哪一項已經可用。</pre>
+          <button type="button" class="btn-copy" onclick="copyStr(document.getElementById('connect-github-prompt').textContent.trim(), 'GitHub 逐步引導提示詞')">複製 GitHub 提示詞</button>
+        </details>
+        <div class="git-lesson-links">
+          <a class="text-link" href="https://cli.github.com/">GitHub CLI</a>
+          <a class="text-link" href="https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-codex.md">GitHub MCP 的 Codex 安裝說明</a>
+        </div>
+      </article>
+
+      <article id="connect-cloudflare" class="connection-card" aria-labelledby="connect-cloudflare-title">
+        <h3 id="connect-cloudflare-title">Cloudflare · 讓學生開啟網頁</h3>
+        <dl class="git-branch">
+          <div><dt>電腦上的工具（CLI）</dt><dd>要從電腦測試或發佈網頁，可用 Cloudflare 的 Wrangler。Agent 準備工具和開啟登入流程。</dd></div>
+          <div><dt>Agent 的連接方式（MCP）</dt><dd>要讓 Agent 查看雲端帳號和設定，可加入 Cloudflare 官方遠端 MCP，由老師在瀏覽器授權。</dd></div>
+          <div><dt>連好後怎麼確認</dt><dd>用選定的工具查登入身分和可用的練習帳號。這一步先確認連線。</dd></div>
+        </dl>
+        <details class="connection-prompt">
+          <summary>開啟 Cloudflare 的逐步引導提示詞</summary>
+          <pre id="connect-cloudflare-prompt">我第一次用 Cloudflare，請依照我的任務選一種官方連接方式，從檢查、安裝或設定到確認連線，一步一步帶我做。
+
+若我要從電腦測試或發佈網頁，請檢查並從官方來源準備 Wrangler。若我要讓你查看雲端設定，請按官方說明加入 Cloudflare MCP。最後用選定的工具查身分並核對練習用的 Cloudflare 帳號。發佈留到實作時再進行。
+
+能由你檢查或設定的部分，請你先做。需要登入或授權時，帶我到官方頁面，讓我親自操作。輪到我時，一次只給我一個步驟，說清楚要在哪個畫面、按哪裡、做完會看到什麼。等我回報再繼續。最後請用你剛設定的工具實測，說清楚哪一項已經可用。</pre>
+          <button type="button" class="btn-copy" onclick="copyStr(document.getElementById('connect-cloudflare-prompt').textContent.trim(), 'Cloudflare 逐步引導提示詞')">複製 Cloudflare 提示詞</button>
+        </details>
+        <div class="git-lesson-links">
+          <a class="text-link" href="https://developers.cloudflare.com/workers/wrangler/install-and-update/">Wrangler 安裝說明</a>
+          <a class="text-link" href="https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/">Cloudflare 官方 MCP</a>
+        </div>
+      </article>
+
+      <article id="connect-supabase" class="connection-card" aria-labelledby="connect-supabase-title">
+        <h3 id="connect-supabase-title">Supabase · 保存課堂資料</h3>
+        <dl class="git-branch">
+          <div><dt>電腦上的工具（CLI）</dt><dd>要從電腦管理專案，可用 Supabase CLI。Agent 選擇適合這台電腦的官方安裝方式，再帶老師登入。</dd></div>
+          <div><dt>Agent 的連接方式（MCP）</dt><dd>要讓 Agent 查看資料庫有哪些表格，可加入 Supabase 官方 MCP，先限定在一個練習專案，將資料庫查詢設成唯讀。</dd></div>
+          <div><dt>連好後怎麼確認</dt><dd>用 CLI 找到練習專案的名稱和代號，或用 MCP 查看指定練習專案的表格名稱。</dd></div>
+        </dl>
+        <details class="connection-prompt">
+          <summary>開啟 Supabase 的逐步引導提示詞</summary>
+          <pre id="connect-supabase-prompt">我第一次用 Supabase，請依照我的任務選一種官方連接方式，從檢查、安裝或設定到確認連線，一步一步帶我做。
+
+先請我選練習專案，核對名稱和專案代號。若要從電腦管理專案，請檢查並從官方來源準備 Supabase CLI。若要讓你直接查資料庫，請按官方說明加入 Supabase MCP，限定在這個練習專案，先開啟唯讀模式。最後用 CLI 核對專案，或用 MCP 列出表格名稱。
+
+能由你檢查或設定的部分，請你先做。需要登入或授權時，帶我到官方頁面，讓我親自操作。輪到我時，一次只給我一個步驟，說清楚要在哪個畫面、按哪裡、做完會看到什麼。等我回報再繼續。最後請用你剛設定的工具實測，說清楚哪一項已經可用。</pre>
+          <button type="button" class="btn-copy" onclick="copyStr(document.getElementById('connect-supabase-prompt').textContent.trim(), 'Supabase 逐步引導提示詞')">複製 Supabase 提示詞</button>
+        </details>
+        <div class="git-lesson-links">
+          <a class="text-link" href="https://supabase.com/docs/guides/local-development/cli/getting-started">Supabase CLI 官方入門</a>
+          <a class="text-link" href="https://supabase.com/docs/guides/ai-tools/mcp">Supabase 官方 MCP</a>
+        </div>
+      </article>
+
       <div class="git-lesson-links">
-        <a class="text-link" href="#plain-guide">開始前，先選一個教室專案</a>
+        <a class="text-link" href="#plain-guide">接著看五個教室專案</a>
       </div>
     </div>
   </section>
@@ -690,7 +740,7 @@ GitHub 連好後，請接著查看這個專案的說明和設定，比對我的�
           <h2 class="section-title">課前準備</h2>
           <p class="section-sub">請在上課前確認筆電、瀏覽器和帳號。</p>
           <a class="text-link" href="#git-basics">先看 Git 與 GitHub 的圖解</a>
-          <a class="text-link" href="#tool-connections">先連 GitHub，再讓 Agent 準備工具</a>
+          <a class="text-link" href="#tool-connections">讓 Agent 帶你連 GitHub、Cloudflare、Supabase</a>
         </div>
       </div>
 
