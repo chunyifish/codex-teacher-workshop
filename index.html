@@ -114,7 +114,6 @@
     }
     .project-reference h3 { margin: 4px 0 2px; color: var(--ink); font-size: 16px; }
     .project-source-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
-    .project-source-links small { font-size: 13px; }
     .project-reference h3 span { color: var(--accent); font-weight: 650; }
     .plain-hero-line code { color: var(--accent); font-size: 13px; font-weight: 720; }
     .architecture {
@@ -1668,7 +1667,7 @@
         tab: '五語口譯',
         repo: 'MicInterpreter',
         cardIdx: 8,
-        reference: {"link": "https://github.com/chunyifish/MicInterpreter", "label": "GitHub · MicInterpreter", "restricted": true, "state": "即時翻譯與譯音", "detail": "完整五語版把麥克風收到的聲音送到 Google 的即時翻譯服務（Gemini Live），回傳譯文字幕和可在手機播放的譯音。老師也可填入人名或課堂用語供翻譯參考。現場原型只用瀏覽器的語音辨識，把說話轉成文字。"},
+        reference: {"link": "https://github.com/chunyifish/MicInterpreter", "label": "GitHub · MicInterpreter", "state": "即時翻譯與譯音", "detail": "完整五語版把麥克風收到的聲音送到 Google 的即時翻譯服務（Gemini Live），回傳譯文字幕和可在手機播放的譯音。老師也可填入人名或課堂用語供翻譯參考。現場原型只用瀏覽器的語音辨識，把說話轉成文字。"},
         labIdx: 1,
         cardGuide: "先看翻譯完成後的兩個去處：教室螢幕顯示字幕，學生也能用手機選語言收聽。",
         prototype: "開啟麥克風，對著它說一句話，確認網頁顯示雙行字幕。",
@@ -1717,7 +1716,7 @@
         tab: '推圖與畫記',
         repo: 'SOIL-Class',
         cardIdx: 11,
-        reference: {"link": "https://github.com/chunyifish/SOIL-Class", "label": "GitHub · SOIL-Class", "restricted": true, "state": "選用的看圖出題與簡答整理", "detail": "老師可用 Gemini 讀取截圖裡的題目與選項，也可請它看圖產生題目。收齊簡答後，還可用 Gemini 整理全班的觀點和常見迷思。發圖、學生畫記和回傳可獨立運作。"},
+        reference: {"link": "https://github.com/chunyifish/SOIL-Class", "label": "GitHub · SOIL-Class", "state": "選用的看圖出題與簡答整理", "detail": "老師可用 Gemini 讀取截圖裡的題目與選項，也可請它看圖產生題目。收齊簡答後，還可用 Gemini 整理全班的觀點和常見迷思。發圖、學生畫記和回傳可獨立運作。"},
         labIdx: 2,
         cardGuide: "先找老師電腦上的課堂主機。老師發圖給學生、學生畫完回傳，都由它轉交。",
         prototype: "開教師頁和學生頁，發一張圖、畫一筆、送出，確認老師端看得到。",
@@ -1944,7 +1943,6 @@
         <aside class="project-reference" aria-label="專案來源與 AI 用途">
           <div class="project-source-links">
             <a class="file-link" href="${esc(p.reference.link)}" target="_blank" rel="noopener">${esc(p.reference.label)}</a>
-            ${p.reference.restricted ? '<small>需 GitHub 存取權</small>' : ''}
             ${p.reference.upstream ? `<a class="file-link" href="${esc(p.reference.upstream)}" target="_blank" rel="noopener">GitHub · 上游原專案</a>` : ''}
           </div>
           <h3>工具運行時的 AI 用途 <span>｜${esc(p.reference.state)}</span></h3>
