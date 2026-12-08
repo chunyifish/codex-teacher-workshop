@@ -473,7 +473,7 @@
           <p>切回你的主分支，再 Pull，把 GitHub 上主分支的新紀錄帶回電腦。</p>
         </details>
         <div class="git-lesson-links">
-          <a class="text-link" href="#tool-connections">接著看如何連結工具</a>
+          <a class="text-link" href="#tool-connections">接著連 GitHub、準備工具</a>
           <a class="text-link" href="#plain-guide">看五個教室專案</a>
           <a class="text-link" href="https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git">GitHub 官方入門</a>
         </div>
@@ -484,84 +484,44 @@
   <section id="tool-connections" aria-labelledby="tool-connections-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="tool-connections-title" class="section-title">工具連結 · 讓 Agent 帶你完成</h2>
-        <p class="section-sub">用一份「課堂回饋表」來想像。GitHub 放程式和版本，Cloudflare 讓學生打開網頁，Supabase 保存回饋資料。先練習確認連線，等專案需要時再部署或接上資料庫。</p>
+        <h2 id="tool-connections-title" class="section-title">工具連結 · 先連好 GitHub</h2>
+        <p class="section-sub">把下方提示詞貼給 Agent。先讓它帶你連好 GitHub，再由它查看你選的課堂專案需要哪些工具，幫你把缺的補齊。</p>
       </div>
 
       <figure class="git-lesson-block" aria-labelledby="connection-flow-title">
-        <figcaption><h3 id="connection-flow-title">遇到登入畫面，輪到誰操作？</h3></figcaption>
+        <figcaption><h3 id="connection-flow-title">從登入到工具就緒</h3></figcaption>
         <ol class="architecture-flow connection-flow" role="list">
-          <li class="architecture-stage"><h4>Agent 先檢查</h4><p>從目前的專案資料夾檢查工具和登入狀態。若需要登入，帶你到官方頁面。</p></li>
-          <li class="architecture-stage connection-person"><h4>老師親自登入與授權</h4><p>確認自己用的是哪個帳號，檢查授權畫面，再用瀏覽器完成登入與驗證。</p></li>
-          <li class="architecture-stage"><h4>Agent 驗證連得對不對</h4><p>回到原本的執行環境，查帳號、專案庫或練習專案。答得出「現在連到哪裡」才算通過。</p></li>
+          <li class="architecture-stage connection-person"><h4>先連好 GitHub</h4><p>Agent 檢查連線。需要登入或授權時，老師到官方頁面操作。完成後，Agent 核對帳號和課堂專案。</p></li>
+          <li class="architecture-stage"><h4>Agent 找出缺的工具</h4><p>Agent 讀課堂專案的說明和設定，檢查這台電腦已經裝了什麼、還缺什麼。</p></li>
+          <li class="architecture-stage"><h4>Agent 安裝並驗證</h4><p>能代做的交給 Agent。需要你點選時，它一次只帶你做一步。每裝好一項，Agent 就確認能不能用。</p></li>
         </ol>
       </figure>
-      <p class="section-sub">先選一個平台，把提示詞貼給 Agent。它會一次帶你做一件事，等你說看到什麼，再說下一步。密碼、驗證碼和私密金鑰請依官方登入流程自行輸入。</p>
-      <div class="connection-card">
-        <h3>對話會像這樣</h3>
-        <p><strong>Agent</strong>　請在 GitHub 登入頁確認右上角的頭像是你的帳號。確認後回我「是我的帳號」。</p>
-        <p><strong>老師</strong>　我看到的是學校的帳號，這次想用自己的帳號。</p>
-        <p><strong>Agent</strong>　請先切換到你想用的帳號，再告訴我畫面有沒有顯示你的頭像。</p>
-      </div>
 
       <article class="connection-card" aria-labelledby="connect-github-title">
-        <h3 id="connect-github-title">GitHub · 確認專案程式要放哪裡</h3>
-        <p><strong>老師做的事</strong>　登入自己的 GitHub 帳號，確認這次要用的練習專案庫網址。</p>
-        <p><strong>連線檢查</strong>　Agent 說得出登入帳號、目前資料夾設定的 GitHub 專案庫，以及這個帳號是否看得到指定專案庫。</p>
+        <h3 id="connect-github-title">複製這一份提示詞就能開始</h3>
+        <p>請在 Agent 裡開啟課堂專案資料夾。若手上只有 GitHub 網址，先把網址交給 Agent，請它帶你開到正確的專案。</p>
         <details class="connection-prompt">
-          <summary>開啟 GitHub 的 Agent 提示詞</summary>
-          <pre id="connect-github-prompt">我第一次用 GitHub，請帶我確認這份課堂專案在 GitHub 上放在哪裡。
+          <summary>開啟 GitHub 連線與工具準備提示詞</summary>
+          <pre id="connect-github-prompt">我第一次用 GitHub。請先帶我連好 GitHub，確認現在用的是我的帳號、能開到我選的課堂專案。如果我還沒告訴你要做哪個專案，先問我專案名稱或網址。需要登入或同意授權時，請帶我到官方頁面，由我親自操作。
 
-你能在我的電腦上檢查的部分，請先幫我查。輪到我時，一次只給我一個步驟，說清楚要在哪個畫面、按哪裡、做完會看到什麼。等我回報再繼續。如果一定得用到專有名詞，先說它是什麼意思。
+GitHub 連好後，請接著查看這個專案的說明和設定，比對我的電腦已經有哪些工具、還缺哪些、哪些版本不合。請用白話說明每個要補的工具是做什麼的，再從官方來源安裝專案需要的工具。你能做的就直接做，每裝好一項就檢查能不能用。
 
-需要登入或同意授權時，請帶我到官方頁面，讓我親自操作。如果你無法從目前的環境檢查，請教我在自己的電腦上怎麼看。最後告訴我現在用的是哪個帳號、能不能看到我選的課堂專案。今天先確認到這裡。</pre>
-          <button type="button" class="btn-copy" onclick="copyStr(document.getElementById('connect-github-prompt').textContent.trim(), 'GitHub 連結提示詞')">複製 GitHub 提示詞</button>
+輪到我時，一次只給我一個步驟，說清楚要在哪個畫面、按哪裡、做完會看到什麼。等我回報再繼續。如果一定得用到專有名詞，先說它是什麼意思。如果你無法操作我的電腦，請一步一步帶我在自己的電腦完成。
+
+最後告訴我 GitHub 連到哪個帳號和專案、哪些工具已經驗證可用，以及我還需要完成什麼。</pre>
+          <button type="button" class="btn-copy" onclick="copyStr(document.getElementById('connect-github-prompt').textContent.trim(), 'GitHub 連線與工具準備提示詞')">複製 GitHub 連線與工具準備提示詞</button>
         </details>
-        <div class="git-lesson-links"><a class="text-link" href="https://cli.github.com/manual/gh_auth_login">GitHub 官方登入說明</a></div>
       </article>
 
-      <article class="connection-card" aria-labelledby="connect-cloudflare-title">
-        <h3 id="connect-cloudflare-title">Cloudflare · 確認將來從哪裡發佈網頁</h3>
-        <p><strong>老師做的事</strong>　到 Cloudflare 官方頁面登入。若要從 GitHub 自動發佈，再在官方授權畫面只選課堂用的專案庫。</p>
-        <p><strong>連線檢查</strong>　Agent 確認你登入的是哪個 Cloudflare 帳號。如果要設定自動發佈，再一起核對要從 GitHub 上哪個專案、哪條更新路線（分支）取用程式。</p>
-        <details class="connection-prompt">
-          <summary>開啟 Cloudflare 的 Agent 提示詞</summary>
-          <pre id="connect-cloudflare-prompt">我第一次用 Cloudflare，請帶我確認這個帳號之後能不能用來發佈課堂網頁。
+      <div class="connection-card">
+        <h3>老師要操作時，Agent 會怎麼說？</h3>
+        <p><strong>Agent</strong>　請先到 GitHub 登入頁，用你上課要用的帳號登入。看到自己的頭像後，回我「登入了」。</p>
+        <p><strong>老師</strong>　登入了。</p>
+        <p><strong>Agent</strong>　我來核對你選的專案，接著看看它還缺哪些工具。等需要你按按鈕時，我會告訴你要按哪裡。</p>
+      </div>
 
-你能在我的電腦上檢查的部分，請先幫我查。輪到我時，一次只給我一個步驟，說清楚要在哪個畫面、按哪裡、做完會看到什麼。等我回報再繼續。如果一定得用到專有名詞，先說它是什麼意思。
-
-需要登入或同意授權時，請帶我到官方頁面，讓我親自操作。如果你無法從目前的環境檢查，請教我在自己的電腦上怎麼看。最後說明你確認到了哪個 Cloudflare 帳號。若有要連到 GitHub 或按下發佈的按鈕，先停下來告訴我按下去會發生什麼。</pre>
-          <button type="button" class="btn-copy" onclick="copyStr(document.getElementById('connect-cloudflare-prompt').textContent.trim(), 'Cloudflare 連結提示詞')">複製 Cloudflare 提示詞</button>
-        </details>
-        <div class="git-lesson-links">
-          <a class="text-link" href="https://developers.cloudflare.com/workers/wrangler/commands/general/">Wrangler 官方指令</a>
-          <a class="text-link" href="https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/">Cloudflare 連結 GitHub 的官方步驟</a>
-        </div>
-      </article>
-
-      <article class="connection-card" aria-labelledby="connect-supabase-title">
-        <h3 id="connect-supabase-title">Supabase · 確認課堂資料要去哪個資料庫</h3>
-        <p><strong>老師做的事</strong>　登入 Supabase，從控制台選一個練習專案，和 Agent 核對專案名稱與專案代號（Project Ref）。</p>
-        <p><strong>連線檢查</strong>　Agent 先核對你的電腦連到哪個練習專案。等到實作時，再用一筆假資料測試網頁能不能存進去、讀回來。</p>
-        <details class="connection-prompt">
-          <summary>開啟 Supabase 的 Agent 提示詞</summary>
-          <pre id="connect-supabase-prompt">我第一次用 Supabase，請帶我找到這次練習要用的資料庫，並確認這個課堂專案可以連到哪裡。
-
-你能在我的電腦上檢查的部分，請先幫我查。輪到我時，一次只給我一個步驟，說清楚要在哪個畫面、按哪裡、做完會看到什麼。等我回報再繼續。如果一定得用到專有名詞，先說它是什麼意思。
-
-需要登入或同意授權時，請帶我到官方頁面，讓我親自操作。如果你無法從目前的環境檢查，請教我在自己的電腦上怎麼看。請先讓我確認練習專案，再檢查這個資料夾是否連到它。最後說清楚目前確認到哪一步，等正式實作再測試存資料。</pre>
-          <button type="button" class="btn-copy" onclick="copyStr(document.getElementById('connect-supabase-prompt').textContent.trim(), 'Supabase 連結提示詞')">複製 Supabase 提示詞</button>
-        </details>
-        <div class="git-lesson-links">
-          <a class="text-link" href="https://supabase.com/docs/guides/local-development/cli/getting-started">Supabase 官方工具入門</a>
-          <a class="text-link" href="https://supabase.com/docs/guides/getting-started/api-keys">Supabase 網頁和伺服器的金鑰設定</a>
-        </div>
-      </article>
-
-      <div class="git-lesson-block">
-        <h3>請 Agent 用一句話交代每個結果</h3>
-        <p>例如「GitHub 已看到我的練習專案庫」「Cloudflare 已核對帳號，尚未發佈」「Supabase 已連到練習專案，尚未測資料讀寫」。這樣下一步要做什麼，一眼就看得出來。</p>
-        <a class="text-link" href="#plain-guide">連線檢查後，接著看五個教室專案</a>
+      <div class="git-lesson-links">
+        <a class="text-link" href="#plain-guide">開始前，先選一個教室專案</a>
       </div>
     </div>
   </section>
@@ -730,7 +690,7 @@
           <h2 class="section-title">課前準備</h2>
           <p class="section-sub">請在上課前確認筆電、瀏覽器和帳號。</p>
           <a class="text-link" href="#git-basics">先看 Git 與 GitHub 的圖解</a>
-          <a class="text-link" href="#tool-connections">練習連結 GitHub、Cloudflare 和 Supabase</a>
+          <a class="text-link" href="#tool-connections">先連 GitHub，再讓 Agent 準備工具</a>
         </div>
       </div>
 
