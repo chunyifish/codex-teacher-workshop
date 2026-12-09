@@ -159,6 +159,7 @@
     }
     .project-reference h3 { margin: 4px 0 2px; color: var(--ink); font-size: 16px; }
     .project-source-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+    .kit-lab-body .project-resources { margin-top: 12px; }
     .project-reference h3 span { color: var(--accent); font-weight: 650; }
     .plain-hero-line code { color: var(--accent); font-size: 13px; font-weight: 720; }
     .architecture {
@@ -614,10 +615,13 @@
               <span>① 開工建骨架（每個新資料夾貼一次）</span>
               <button class="btn-copy" onclick="copyUniversal('init')">複製</button>
             </div>
-            <pre id="u-init">請在目前空資料夾建立三份起手檔：
-  1. AGENTS.md：一律使用繁體中文溝通、優先做純本機單檔 HTML、未經同意不擅自改壞舊功能。
-  2. TODO.md：保留「接下來要加的功能」清單。
-  3. PROGRESS.md：記錄今天開工進度。</pre>
+            <pre id="u-init">請在目前的專案資料夾建立或補齊四份起手檔，保留原有內容：
+  1. README.md：說明這個專案做什麼、怎麼啟動。
+  2. AGENTS.md：用繁體中文記下協作規則和這次改動的範圍。
+  3. TODO.md：列出接下來要做的事。
+  4. PROGRESS.md：記錄已完成的事、測試結果和目前卡住的地方。</pre>
+            <p>開始設計畫面時，再用 <code>DESIGN.md</code> 記下字級、配色和按鈕位置。</p>
+            <a class="text-link" href="https://github.com/chunyifish/project-workflow-skills">查看初始化、開工與收工技能</a>
           </div>
 
           <div class="kit-mini-card">
@@ -789,6 +793,10 @@
   <footer>
     <div class="container footer-inner">
       <div><strong>從對話到行動：Codex AI Agent 教師實作工作坊</strong> · 國立臺北大學 師資培育中心 · 主講：李俊儀 教授</div>
+      <div id="project-usage">
+        <strong>原創程式作者：李俊儀</strong>。本頁的錄影工具、MicInterpreter、SOIL-Class、線上教室及專案流程技能可用於教學。商業使用請先<a class="text-link" href="https://github.com/chunyifish">聯絡李俊儀洽談</a>。
+        InterAct 原專案由 Yujen Lien 開發，工作坊工具列示範由李俊儀改作。InterAct 的使用依<a class="text-link" href="https://github.com/chunyifish/InterAct/blob/main/LICENSE">原專案的授權條款</a>。
+      </div>
       <div id="repo-links" class="repo-links">
         <a href="https://github.com/chunyifish/project-workflow-skills" target="_blank" rel="noopener">project-workflow-skills</a>
         <a href="https://github.com/chunyifish/screen-recorder" target="_blank" rel="noopener">screen-recorder</a>
@@ -868,9 +876,9 @@
         num: '03', cat: 'intro', pill: '圖卡 03 / 19', badge: '核心心法 2', tag: 'project-workflow-skills', tagClass: 'badge-brown',
         img: './png/03_四大專案記憶檔案.png', file: '03_四大專案記憶檔案.png',
         title: "四份檔案，讓工作接得下去",
-        note: '認識 AGENTS.md、TODO.md、PROGRESS.md 與 DESIGN.md 分工，搭配 project-start / project-end 節奏。',
+        note: '初始化會建立 README.md（專案用途與啟動方式）、AGENTS.md（協作規則）、TODO.md（下一步）和 PROGRESS.md（進度與測試）。圖卡上的 DESIGN.md 用於設計畫面時約定字級、配色與版面。',
         p1Label: '⚡ 初始化專案記憶骨架 Prompt',
-        p1: '請在目前空資料夾建立三份精簡起手檔：\n1. AGENTS.md：規定繁體中文、優先做純本機單檔 HTML、不擅自改動舊功能。\n2. TODO.md：保留「接下來要加的功能」清單。\n3. PROGRESS.md：記錄今天開工狀態。'
+        p1: '請在這個專案資料夾建立或補齊四份起手檔，保留原有內容：\n1. README.md：寫下專案用途與啟動方式。\n2. AGENTS.md：用繁體中文記下協作規則與修改範圍。\n3. TODO.md：列出接下來要做的事。\n4. PROGRESS.md：記錄已完成的事、測試結果和目前卡住的地方。'
       },
       {
         num: '04', cat: 'intro', pill: '圖卡 04 / 19', badge: '實作心法 3', tag: '三拍節奏', tagClass: 'badge-orange',
@@ -1719,15 +1727,15 @@
         repo: 'InterAct',
         cardIdx: 15,
         title: '真實安裝 InterAct → 用 Agent 改造成精巧瀏覽列',
-        goal: '完整演練「下載別人的開源大專案 → 叫 Agent 協助安裝跑通 → 只改 UI 版面成不佔螢幕的瀏覽列，不破壞既有功能」！',
+        goal: '從公開的 InterAct 程式碼開始，請 Agent 協助啟動，再把講師工具列縮小，保留開題、作答和看結果的流程。',
         steps: [
-          '下載專案：在終端機執行 <code>git clone https://github.com/chunyifish/InterAct.git</code>（或開啟講師事先準備好的專案資料夾），用 Codex 打開該資料夾。',
+          '從工作坊示範庫的 <code>main</code> 開始。可請 Codex 執行 <code>git clone -b main https://github.com/chunyifish/InterAct.git</code>，或開啟講師準備好的資料夾。完成後可對照「工具列收合完成版」。',
           '複製右側 <strong>Step 1 Prompt</strong> 貼給 Codex，請它依 <code>README.md / AGENTS.md</code> 協助安裝套件並在本機啟動，先親眼看到原版 InterAct 佔滿版面的樣子。',
           '確認原版跑通後，請 Codex 找出主控台 UI 所在的檔案，接著貼上「<strong>📐 改造成細長瀏覽列</strong>」指令進行精準版面改造！',
           '完成工具列的小改動後，確認仍能開題、作答與查看結果，再用 <code>git diff</code> 查看變更。'
         ],
         tip: '實戰小技巧：若研習現場網路較慢，講師可預先提供已下載好 <code>node_modules</code> 的專案資料夾，學員一打開就能直接啟動 InterAct 並進入「叫 Codex 改瀏覽列」的精華環節！',
-        mvpPrompt: '請幫我讀取這個 InterAct 專案的 README.md 與 AGENTS.md，協助安裝相依套件並在本機啟動起來（若環境缺少變數請先讓我能在本機預覽講師端介面）。\n啟動後先「禁止修改任何檔案」，用白話文告訴我：原本佔據太多螢幕空間的主控台／功能按鈕版面是寫在哪幾個檔案？',
+        mvpPrompt: '請先確認這份 InterAct 專案是從工作坊示範庫的 main 分支開始，再讀取 README.md 與 AGENTS.md，協助安裝需要的工具並在本機啟動。\n啟動後先「禁止修改任何檔案」，用白話文告訴我：原本佔據太多螢幕空間的主控台／功能按鈕版面是寫在哪幾個檔案？',
         addons: [
           { title: '📐 核心改造：大版面 → 精巧瀏覽列', prompt: '我已確認原本畫面與檔案位置！請在「絕對不改壞原有互動功能邏輯」的前提下，把原本佔太多螢幕的主控台版面，改造成細長不佔空間的「瀏覽列」呈現，點擊功能鈕才展開對應操作面板！' },
           { title: '↔️ 一鍵展開／收合小膠囊', prompt: '請在改造後的 InterAct 瀏覽列右側加一顆收合按鈕：講課時可一鍵縮成極小膠囊，要發動互動時再點一下展開！' },
@@ -1765,6 +1773,50 @@
       if (el) copyStr(el.textContent, '萬用指令');
     }
 
+    const PROJECT_RESOURCES = {
+      'screen-recorder': {
+        links: [['下載 Windows x64 離線安裝版', 'https://github.com/chunyifish/screen-recorder/releases/tag/v0.1.1']],
+        note: '完整版可用 Ctrl+Alt+F7 開始錄影、Ctrl+Alt+F8 停止並儲存，也會記住上一次的錄影設定。'
+      },
+      MicInterpreter: {
+        links: [
+          ['下載 Windows x64 免安裝版', 'https://github.com/chunyifish/MicInterpreter/releases/tag/v0.1.0'],
+          ['五語字幕與手機收聽操作說明', 'https://github.com/chunyifish/MicInterpreter#readme']
+        ],
+        note: '完整版需要網路和自己的 Gemini 金鑰。已發行的 v0.1.0 可用手機收聽。手機連線的備援改進已更新至原始碼。'
+      },
+      'SOIL-Class': {
+        links: [
+          ['下載 Windows 免安裝版', 'https://github.com/chunyifish/SOIL-Class/releases/tag/v0.4.3'],
+          ['看實際畫面操作手冊', 'https://github.com/chunyifish/SOIL-Class/blob/main/docs/USER-GUIDE.md'],
+          ['課後延伸：七種題型簡報標章', 'https://github.com/chunyifish/SOIL-Class/tree/main/assets/badges'],
+          ['課後延伸：Windows PowerPoint 增益集', 'https://github.com/chunyifish/SOIL-Class/tree/main/ppt-addin']
+        ]
+      },
+      InterAct: {
+        links: [
+          ['工作坊從 main 開始', 'https://github.com/chunyifish/InterAct/tree/main'],
+          ['看工具列收合完成版', 'https://github.com/chunyifish/InterAct/tree/feat/compact-presenter-toolbar'],
+          ['下載原作者的正式版', 'https://github.com/lienyujen/InterAct/releases']
+        ]
+      },
+      'codex-online-classroom-guide': {
+        links: [['課後建立自己的雲端教室', 'https://github.com/chunyifish/codex-online-classroom-guide/blob/main/docs/新老師AI建置指南.md']],
+        note: '用自己的 Cloudflare 帳號開一間獨立教室。指南會帶你設定教師與學生入口。'
+      }
+    };
+
+    function renderProjectResources(repo) {
+      const { links, note } = PROJECT_RESOURCES[repo];
+      return `<div class="project-reference project-resources">
+        <h3>${repo === 'InterAct' ? '實作版本與下載' : '課後試用完整版'}</h3>
+        <div class="project-source-links">
+          ${links.map(([label, url]) => `<a class="file-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join('')}
+        </div>
+        ${note ? `<p>${esc(note)}</p>` : ''}
+      </div>`;
+    }
+
     function renderLabKit(idx) {
       activeLabIdx = idx;
       const lab = LAB_KITS[idx];
@@ -1796,6 +1848,7 @@
           <div class="kit-tip-box">
             <strong>現場操作小抄：</strong>${lab.tip}
           </div>
+          ${renderProjectResources(lab.repo)}
         </div>
 
         <div style="display:flex; flex-direction:column; gap:14px;">
@@ -1996,7 +2049,7 @@
         prototype: "先把既有系統跑起來，再只做授課工具列的一處小改動，確認仍能開題、作答並看到結果。",
         architecture: {
           "title": "InterAct 即時互動與工具列架構",
-          "scope": "完整版 · 既有開源互動教學系統。沿著箭頭看從老師開題、學生作答到老師收看結果。",
+          "scope": "完整版 · InterAct 互動教學系統。沿著箭頭看從老師開題、學生作答到老師收看結果。",
           "stages": [
             [
               "教師端",
@@ -2165,12 +2218,14 @@
           <div class="project-source-links">
             <a class="file-link" href="${esc(p.reference.link)}" target="_blank" rel="noopener">${esc(p.reference.label)}</a>
             ${p.reference.upstream ? `<a class="file-link" href="${esc(p.reference.upstream)}" target="_blank" rel="noopener">GitHub · 上游原專案</a>` : ''}
+            <a class="text-link" href="#project-usage">${p.reference.upstream ? '原作者 Yujen Lien · 工作坊改作 李俊儀' : '作者 李俊儀 · 使用說明'}</a>
           </div>
           <h3>工具運行時的 AI 用途 <span>｜${esc(p.reference.state)}</span></h3>
           <p>${esc(p.reference.detail)}</p>
         </aside>
 
         ${renderArchitecture(p.architecture)}
+        ${renderProjectResources(p.repo)}
         ${renderPlainTerms(PROJECT_TERM_IDS[idx], "架構圖的名詞怎麼看？")}
 
         <figure class="architecture-guide" aria-labelledby="architecture-guide-title">
